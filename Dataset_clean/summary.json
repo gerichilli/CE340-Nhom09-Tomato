@@ -1,0 +1,67 @@
+{
+  "source": "/Users/tuyennguyen/Documents/UIT/AI for IOT/Project/Dataset/Tomato.v4i.folder",
+  "input_images": 7500,
+  "input_class_counts": {
+    "Ripe": 2500,
+    "Rotten": 2500,
+    "Unripe": 2500
+  },
+  "output_images": 6493,
+  "removed_counts": {
+    "near_or_source_duplicate": 997,
+    "exact_duplicate": 10
+  },
+  "split_counts": {
+    "train": {
+      "Unripe": 1114,
+      "Ripe": 1742,
+      "Rotten": 1690
+    },
+    "val": {
+      "Unripe": 239,
+      "Ripe": 373,
+      "Rotten": 362
+    },
+    "test": {
+      "Unripe": 238,
+      "Ripe": 373,
+      "Rotten": 362
+    }
+  },
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "phash_distance": 8,
+  "min_ssim": 0.95,
+  "max_rgb_mae": 0.04,
+  "candidate_pairs_checked": 24562,
+  "duplicate_links": 1088,
+  "conflict_groups": 0,
+  "compared_orientations": [
+    "identity",
+    "rotate90",
+    "rotate180",
+    "rotate270",
+    "flip",
+    "flip_rotate90",
+    "flip_rotate180",
+    "flip_rotate270"
+  ],
+  "verification": {
+    "output_byte_hashes_match": true,
+    "unique_file_hashes": true,
+    "unique_pixel_hashes": true,
+    "unique_source_keys": true,
+    "unique_groups": true,
+    "residual_near_duplicate_pairs": 0
+  },
+  "versions": {
+    "python": "3.9.6",
+    "pillow": "11.3.0",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1"
+  }
+}

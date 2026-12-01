@@ -1,0 +1,59 @@
+{
+ "tong_goc": 7500,
+ "tong_sach": 6493,
+ "goc": {
+  "train": {
+   "Ripe": 1750,
+   "Rotten": 1750,
+   "Unripe": 1750
+  },
+  "valid": {
+   "Ripe": 500,
+   "Rotten": 500,
+   "Unripe": 500
+  },
+  "test": {
+   "Ripe": 250,
+   "Rotten": 250,
+   "Unripe": 250
+  }
+ },
+ "sach": {
+  "train": {
+   "Ripe": 1742,
+   "Rotten": 1690,
+   "Unripe": 1114
+  },
+  "val": {
+   "Ripe": 373,
+   "Rotten": 362,
+   "Unripe": 239
+  },
+  "test": {
+   "Ripe": 373,
+   "Rotten": 362,
+   "Unripe": 238
+  }
+ },
+ "loai_theo_lop": {
+  "Ripe": 12,
+  "Rotten": 86,
+  "Unripe": 909
+ },
+ "ly_do_loai": {
+  "near_or_source_duplicate": 997,
+  "exact_duplicate": 10
+ },
+ "nguong": {
+  "phash": 8,
+  "ssim": 0.95,
+  "mae": 0.04
+ },
+ "ti_le": [
+  0.7,
+  0.15,
+  0.15
+ ],
+ "seed": 42,
+ "so_huong_so_sanh": 8
+}

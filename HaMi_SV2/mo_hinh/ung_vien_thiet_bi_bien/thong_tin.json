@@ -1,0 +1,53 @@
+{
+  "ghi_chu": "Cac mo hinh (seed 42, huan luyen tren bo du lieu SV1 lam sach) de SV3 do do tre va RAM tren dien thoai. Dau vao RGB 0-255, chuan hoa nam trong mo hinh. Nhan: Ripe, Rotten, Unripe.",
+  "mo_hinh": [
+    {
+      "ten": "V2a050_96",
+      "vai_tro": "it phep tinh nhat trong so cau hinh dat muc tieu",
+      "anh": 96,
+      "mac_trieu": 17.6,
+      "kb_int8": 969.7,
+      "kb_float32": 2767.7,
+      "test_int8_seed42": 0.9373,
+      "test_float32_seed42": 0.9671,
+      "test_int8_tb_3seed": 0.9356,
+      "test_int8_min_3seed": 0.9301
+    },
+    {
+      "ten": "V2a035_128",
+      "vai_tro": "file nho nhat, RAM vua",
+      "anh": 128,
+      "mac_trieu": 19.0,
+      "kb_int8": 628.5,
+      "kb_float32": 1637.8,
+      "test_int8_seed42": 0.9363,
+      "test_float32_seed42": 0.964,
+      "test_int8_tb_3seed": 0.9445,
+      "test_int8_min_3seed": 0.9363
+    },
+    {
+      "ten": "V2a035_160",
+      "vai_tro": "cau hinh dang dung (C5)",
+      "anh": 160,
+      "mac_trieu": 29.6,
+      "kb_int8": 628.5,
+      "kb_float32": 1637.8,
+      "test_int8_seed42": 0.9692,
+      "test_float32_seed42": 0.9784,
+      "test_int8_tb_3seed": 0.9541,
+      "test_int8_min_3seed": 0.9373
+    },
+    {
+      "ten": "V2a050_160",
+      "vai_tro": "chinh xac nhat",
+      "anh": 160,
+      "mac_trieu": 48.9,
+      "kb_int8": 969.9,
+      "kb_float32": 2767.9,
+      "test_int8_seed42": 0.9774,
+      "test_float32_seed42": 0.9784,
+      "test_int8_tb_3seed": 0.9777,
+      "test_int8_min_3seed": 0.9764
+    }
+  ]
+}

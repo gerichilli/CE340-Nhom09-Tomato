@@ -1,0 +1,156 @@
+{
+ "project": "Tomato-Nhom09-CE340",
+ "project_id": 1177209,
+ "ngay": "2026-12-01 (huan luyen lai tren bo du lieu SV1 lam sach)",
+ "du_lieu": {
+  "training": 5520,
+  "testing": 973,
+  "training_theo_lop": {
+   "Ripe": 2115,
+   "Rotten": 2052,
+   "Unripe": 1353
+  }
+ },
+ "impulse": {
+  "anh": "160x160",
+  "resize": "Squash",
+  "dsp": "Image (RGB)",
+  "learn": "Transfer Learning (Images)"
+ },
+ "cai_dat": {
+  "model": "MobileNetV2 160x160 0.35 (no final dense layer, 0.1 dropout)",
+  "training_cycles": 20,
+  "learning_rate": 0.0005,
+  "data_augmentation": true,
+  "validation_set_size": "20%",
+  "batch_size": 32,
+  "auto_weight_classes": true,
+  "processor": "CPU"
+ },
+ "validation": {
+  "float32": {
+   "accuracy": 0.9918478260869565,
+   "loss": 0.045,
+   "cm": [
+    [
+     403,
+     5,
+     0
+    ],
+    [
+     4,
+     415,
+     0
+    ],
+    [
+     0,
+     0,
+     277
+    ]
+   ],
+   "f1": [
+    0.99,
+    0.99,
+    1.0
+   ]
+  },
+  "int8": {
+   "accuracy": 0.9619565217391305,
+   "loss": 0.226,
+   "cm": [
+    [
+     370,
+     38,
+     0
+    ],
+    [
+     2,
+     417,
+     0
+    ],
+    [
+     1,
+     1,
+     275
+    ]
+   ],
+   "f1": [
+    0.95,
+    0.95,
+    1.0
+   ]
+  }
+ },
+ "testing": {
+  "float32": {
+   "accuracy": 0.9733,
+   "weighted_f1": 0.98,
+   "cm_pct": [
+    [
+     96.5,
+     2.4,
+     0,
+     1.1
+    ],
+    [
+     1.9,
+     96.4,
+     0.6,
+     1.1
+    ],
+    [
+     0,
+     0,
+     100,
+     0
+    ]
+   ],
+   "f1": [
+    0.97,
+    0.97,
+    1.0
+   ]
+  },
+  "int8": {
+   "accuracy": 0.9455,
+   "weighted_f1": 0.95,
+   "cm_pct": [
+    [
+     88.7,
+     8.6,
+     0,
+     2.7
+    ],
+    [
+     1.4,
+     98.3,
+     0.3,
+     0
+    ],
+    [
+     0,
+     0.8,
+     97.9,
+     1.3
+    ]
+   ],
+   "f1": [
+    0.93,
+    0.95,
+    0.99
+   ]
+  }
+ },
+ "on_device_uoc_tinh_cortex_m4f_80mhz": {
+  "float32": {
+   "inferencing_ms": 4265,
+   "peak_ram": "1.1M",
+   "flash": "1.9M"
+  },
+  "int8": {
+   "inferencing_ms": 2587,
+   "peak_ram": "400.4K",
+   "flash": "619.1K"
+  }
+ }
+}

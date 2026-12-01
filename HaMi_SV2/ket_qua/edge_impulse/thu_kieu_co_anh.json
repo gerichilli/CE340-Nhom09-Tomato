@@ -1,0 +1,23 @@
+{
+ "ghi_chu": "Accuracy (argmax) cua 2 file tflite tai tu Edge Impulse tren tap kiem tra, khi co anh 224->160 bang cac kieu noi suy khac nhau (PIL)",
+ "nearest": {
+  "float32": 0.9692,
+  "int8": 0.9188
+ },
+ "bilinear": {
+  "float32": 0.9774,
+  "int8": 0.9692
+ },
+ "bicubic": {
+  "float32": 0.9794,
+  "int8": 0.9599
+ },
+ "lanczos": {
+  "float32": 0.9784,
+  "int8": 0.9579
+ },
+ "box": {
+  "float32": 0.9784,
+  "int8": 0.9517
+ }
+}

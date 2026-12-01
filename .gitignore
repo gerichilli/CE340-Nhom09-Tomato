@@ -1,0 +1,10 @@
+# bi mat - khong bao gio dua len
+.env
+*.env
+# rac he thong va file tam cua Word
+.DS_Store
+~$*
+__pycache__/
+# bo goc Tomato v4 (tai lai duoc tu Roboflow) va ket qua tren bo du lieu cu
+/Dataset/
+/HaMi_SV2/luu_tru_bo_cu/

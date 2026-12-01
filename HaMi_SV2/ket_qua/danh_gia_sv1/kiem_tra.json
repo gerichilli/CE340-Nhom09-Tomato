@@ -1,0 +1,158 @@
+{
+ "so_anh": 6493,
+ "anh_hong": 0,
+ "kich_thuoc": {
+  "(224, 224) RGB": 6493
+ },
+ "phan_bo": {
+  "train": {
+   "Ripe": 1742,
+   "Rotten": 1690,
+   "Unripe": 1114
+  },
+  "val": {
+   "Ripe": 373,
+   "Rotten": 362,
+   "Unripe": 239
+  },
+  "test": {
+   "Ripe": 373,
+   "Rotten": 362,
+   "Unripe": 238
+  }
+ },
+ "manifest_status": {
+  "kept": 6493,
+  "excluded": 1007
+ },
+ "manifest_reason": {
+  "": 6493,
+  "near_or_source_duplicate": 997,
+  "exact_duplicate": 10
+ },
+ "manifest_thieu_tren_dia": 0,
+ "tren_dia_thieu_manifest": 0,
+ "sha_khong_khop": 0,
+ "nhan_bi_doi": 0,
+ "nhan_thu_muc_khac_manifest": 0,
+ "bo_goc_so_anh": 7501,
+ "khong_co_trong_bo_goc": 0,
+ "noi_dung_khac_bo_goc": 0,
+ "nhan_khac_bo_goc": 0,
+ "trung_md5": 0,
+ "ten_nguon_trung_trong_bo": 0,
+ "ten_nguon_nam_o_nhieu_tap": 0,
+ "group_id_nam_o_nhieu_tap": 0,
+ "so_group": 6493,
+ "cap_gan_trung": {
+  "<=4": {
+   "tat_ca": 828,
+   "khac_tap": 392,
+   "khac_nhan": 159
+  },
+  "<=6": {
+   "tat_ca": 3174,
+   "khac_tap": 1495,
+   "khac_nhan": 919
+  },
+  "<=8": {
+   "tat_ca": 11312,
+   "khac_tap": 5205,
+   "khac_nhan": 4131
+  },
+  "<=10": {
+   "tat_ca": 36225,
+   "khac_tap": 16610,
+   "khac_nhan": 15316
+  },
+  "<=12": {
+   "tat_ca": 105224,
+   "khac_tap": 48597,
+   "khac_nhan": 49954
+  }
+ },
+ "val_co_anh_train_gan": {
+  "<=4": 131,
+  "<=6": 297,
+  "<=8": 575,
+  "<=10": 807,
+  "<=12": 931,
+  "tong": 974
+ },
+ "test_co_anh_train_gan": {
+  "<=4": 106,
+  "<=6": 295,
+  "<=8": 566,
+  "<=10": 797,
+  "<=12": 921,
+  "tong": 973
+ },
+ "chat_luong_Ripe": {
+  "sang_tb": 148.5,
+  "toi_duoi_40": 0,
+  "sang_tren_215": 0,
+  "net_trung_vi": 41.6,
+  "mo_duoi_50": 1462
+ },
+ "chat_luong_Rotten": {
+  "sang_tb": 141.0,
+  "toi_duoi_40": 11,
+  "sang_tren_215": 133,
+  "net_trung_vi": 116.7,
+  "mo_duoi_50": 364
+ },
+ "chat_luong_Unripe": {
+  "sang_tb": 145.5,
+  "toi_duoi_40": 0,
+  "sang_tren_215": 129,
+  "net_trung_vi": 141.0,
+  "mo_duoi_50": 571
+ },
+ "so_voi_SV2": {
+  "sv2_so_anh": 6558,
+  "chung": 6163,
+  "chi_sv1": 330,
+  "chi_sv2": 395,
+  "cung_anh_khac_tap": {
+   "SV1 test / SV2 valid": 176,
+   "SV1 train / SV2 test": 433,
+   "SV1 train / SV2 valid": 845,
+   "SV1 val / SV2 train": 628,
+   "SV1 test / SV2 train": 654,
+   "SV1 val / SV2 test": 85
+  }
+ },
+ "SV2_cap_gan_trung": {
+  "<=4": {
+   "tat_ca": 797,
+   "khac_tap": 362
+  },
+  "<=6": {
+   "tat_ca": 2945,
+   "khac_tap": 1130
+  },
+  "<=8": {
+   "tat_ca": 10742,
+   "khac_tap": 4701
+  },
+  "<=10": {
+   "tat_ca": 35323,
+   "khac_tap": 16202
+  },
+  "<=12": {
+   "tat_ca": 104809,
+   "khac_tap": 48476
+  }
+ },
+ "SV2_test_co_anh_train_gan": {
+  "<=4": 74,
+  "<=6": 176,
+  "<=8": 351,
+  "<=10": 520,
+  "<=12": 613,
+  "tong": 657
+ },
+ "SV2_ten_nguon_nam_o_nhieu_tap": 0,
+ "test_SV1_nam_trong_train_SV2": 654,
+ "test_SV2_nam_trong_train_SV1": 433
+}

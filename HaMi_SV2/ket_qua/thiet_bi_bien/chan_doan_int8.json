@@ -1,0 +1,17 @@
+{
+ "ghi_chu": "Accuracy tren tap kiem dinh (974 anh), seed 42, huan luyen lai bang 07_chan_doan_int8.py (so lay tu ket_qua/chan_doan.log); float32 lay tu ket_qua/thiet_bi_bien/<cau hinh>_s42/metrics.json",
+ "V3Smin_160": {
+  "int8_300_anh": 0.6468,
+  "int8_1500_anh": 0.615,
+  "kich_hoat_16bit_trong_so_8bit": 0.9312,
+  "chi_luong_tu_hoa_trong_so": 0.9671,
+  "float32": 0.9743
+ },
+ "V2a035_96": {
+  "int8_300_anh": 0.6951,
+  "int8_1500_anh": 0.7002,
+  "kich_hoat_16bit_trong_so_8bit": 0.7084,
+  "chi_luong_tu_hoa_trong_so": 0.9446,
+  "float32": 0.9671
+ }
+}

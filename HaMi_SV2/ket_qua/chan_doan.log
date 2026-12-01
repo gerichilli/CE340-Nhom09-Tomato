@@ -1,0 +1,74 @@
+/Users/mivu/.venvs/ce340/lib/python3.11/site-packages/keras/src/applications/mobilenet_v3.py:454: UserWarning: `input_shape` is undefined or non-square, or `rows` is not 224. Weights for input shape (224, 224) will be loaded as the default.
+  return MobileNetV3(
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x3027b04a0> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x303d17420> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x303d17a60> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+/Users/mivu/.venvs/ce340/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+V3Smin_160 GAP feat: max 15.897469 p99 4.285485157966616 mean 0.36946627
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796061792.837179 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061792.837215 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+V3Smin_160 int8 300 val acc 0.6468 610 KB
+W0000 00:00:1796061800.446590 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061800.446619 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+V3Smin_160 int8 1500 val acc 0.615 610 KB
+W0000 00:00:1796061827.027440 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061827.027462 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+V3Smin_160 16x8 300 val acc 0.9312 684 KB
+W0000 00:00:1796061844.881893 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061844.881910 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+V3Smin_160 dyn 0 val acc 0.9671 542 KB
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519d800> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519d800> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519d760> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519d760> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519e020> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x30519e020> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+/Users/mivu/.venvs/ce340/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+V2a035_96 GAP feat: max 6.0 p99 3.734365587234504 mean 0.29690078
+W0000 00:00:1796061918.137093 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061918.137140 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+V2a035_96 int8 300 val acc 0.6951 628 KB
+W0000 00:00:1796061924.867195 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061924.867212 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+V2a035_96 int8 1500 val acc 0.7002 628 KB
+W0000 00:00:1796061943.279742 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061943.279759 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+V2a035_96 16x8 300 val acc 0.7084 713 KB
+W0000 00:00:1796061956.152382 55772976 tf_tfl_flatbuffer_helpers.cc:390] Ignored output_format.
+W0000 00:00:1796061956.152416 55772976 tf_tfl_flatbuffer_helpers.cc:393] Ignored drop_control_dependency.
+V2a035_96 dyn 0 val acc 0.9446 555 KB
