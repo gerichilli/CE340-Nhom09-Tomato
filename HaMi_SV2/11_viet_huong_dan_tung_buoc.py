@@ -628,7 +628,7 @@ step("Co ảnh bằng kiểu bilinear, như lúc huấn luyện (xem Bảng 12).
 step("Với bản int8: lấy scale và zero_point từ mô hình rồi đổi ảnh sang int8, thực tế là lấy điểm ảnh trừ 128.")
 step("Đầu ra là 3 số theo thứ tự Ripe, Rotten, Unripe. Lấy vị trí của số lớn nhất.")
 step("Hai file của Edge Impulse thì khác: đầu vào là ảnh đã chia về khoảng 0–1.")
-para("Từ 09/12 có thêm file Nhom09_SV2_HaMi_Huong_dan_cho_SV3_SV4.docx (hướng dẫn riêng cho hai bạn), công cụ mo_hinh/chay_thu.py, 12 ảnh mẫu kèm đáp án và các bản int8 đã sửa; script 18 tạo ra các thứ này.", italic=True)
+para("Từ 09/12 có thêm hai file Nhom09_SV2_HaMi_Huong_dan_cho_SV3.docx và Nhom09_SV2_HaMi_Huong_dan_cho_SV4.docx (mỗi bạn một file hướng dẫn), công cụ mo_hinh/chay_thu.py, 12 ảnh mẫu kèm đáp án và các bản int8 đã sửa; script 18 tạo ra các thứ này.", italic=True)
 para("Đoạn mã mẫu để chạy bản int8 trên máy tính, SV3 và SV4 dùng làm điểm xuất phát:")
 code(f"""import numpy as np, tensorflow as tf
 from PIL import Image
@@ -730,7 +730,7 @@ for k, v in [
     bullet(v, k + ":")
 
 h("Những gì chưa làm và phải nói thật khi báo cáo")
-bullet("Các bước 5 đến 9 dùng cách chia theo ảnh; con số thực tế hơn ở Bước 12. Vẫn chưa có tập kiểm tra độc lập do nhóm tự chụp (chờ SV4).")
+bullet("Các bước 5 đến 9 dùng cách chia theo ảnh; con số thực tế hơn ở Bước 12. Vẫn chưa có kết quả trên một bộ dữ liệu cà chua khác nguồn (chờ SV4).")
 bullet("Mô hình có dựa vào nền ảnh (Bước 12); chưa huấn luyện lại với tăng cường nền.")
 bullet("Chưa rà toàn bộ nhãn bằng mắt, chưa xem có hệ thống các ảnh bị đoán sai.")
 bullet("Chưa đo RAM và độ trễ trên điện thoại (SV3).")

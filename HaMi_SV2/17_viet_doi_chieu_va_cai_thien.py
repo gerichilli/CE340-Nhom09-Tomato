@@ -111,7 +111,7 @@ hinh(os.path.join(KQ, "grad_cam", "doi_nen_mau.jpg"), "Ví dụ đổi nền: h�
 para("Giới hạn của phép thử: mặt nạ nền được tách bằng ngưỡng màu nên chỉ thay được một phần nền và để lại bóng đổ; che viền cũng cắt mất một phần của quả to. Các con số vì vậy cho biết mô hình có phụ thuộc nền, chưa cho biết chính xác phụ thuộc bao nhiêu.")
 
 h("6. Việc còn lại")
-bullet("Chụp 50–100 ảnh cà chua của chính nhóm trên nhiều nền khác nhau làm tập kiểm tra độc lập.")
+bullet("Chấm các mô hình trên một bộ dữ liệu cà chua khác nguồn làm tập kiểm tra độc lập (SV4 làm, có file hướng dẫn riêng).")
 bullet("Huấn luyện có tăng cường nền (thay nền ngẫu nhiên) rồi lặp lại mục 5.")
 bullet("Đo độ trễ trên thiết bị thật; hiện chỉ có ước lượng của Edge Impulse.")
 bullet("Chạy lại bảy cấu hình C1–C7 với 3 seed; thử cách sửa lớp đầu ra cho MobileNetV3.")

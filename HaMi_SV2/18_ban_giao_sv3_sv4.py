@@ -1,9 +1,9 @@
 """
-CE340 - Nhom 09 - SV2 - Buoc 18: gom goi ban giao cho SV3 (do tren dien thoai) va SV4 (bo anh doc lap).
+CE340 - Nhom 09 - SV2 - Buoc 18: gom goi ban giao cho SV3 (do tren dien thoai) va SV4 (cham tren bo du lieu ca chua khac).
 - chep cac ban int8 da sua (buoc 15) vao mo_hinh/ung_vien_thiet_bi_bien/
 - cham lai MOI file .tflite trong mo_hinh/ bang chinh cong cu mo_hinh/chay_thu.py -> mo_hinh/danh_sach_mo_hinh.csv
 - mo_hinh/anh_mau/ + dap_an.csv (de SV3 doi chieu ket qua tren dien thoai), mo_hinh/phieu_do_SV3.csv
-- Nhom09_SV2_HaMi_Huong_dan_cho_SV3_SV4.docx
+- Nhom09_SV2_HaMi_Huong_dan_cho_SV3.docx va ..._cho_SV4.docx (moi ban mot file)
    ~/.venvs/ce340/bin/python 18_ban_giao_sv3_sv4.py
 """
 import os, sys, json, csv, shutil
@@ -86,9 +86,12 @@ json.dump({"ghi_chu": "Cham lai bang mo_hinh/chay_thu.py tren Dataset_clean/test
 # ================= file Word =================
 pct = lambda x, d=1: f"{100 * float(x):.{d}f}".replace(".", ",") + "%"
 so = lambda x, d=1: f"{float(x):.{d}f}".replace(".", ",")
-doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(13); st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-for s in doc.sections: s.left_margin = Cm(3); s.right_margin = Cm(2); s.top_margin = Cm(2); s.bottom_margin = Cm(2)
-_b = [0]; _n = [0]
+doc = None; _b = [0]; _n = [0]
+def tai_lieu_moi():
+    global doc
+    doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(13); st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    for s in doc.sections: s.left_margin = Cm(3); s.right_margin = Cm(2); s.top_margin = Cm(2); s.bottom_margin = Cm(2)
+    _b[0] = 0; _n[0] = 0
 def para(t="", bold=False, italic=False, align=None, size=None):
     p = doc.add_paragraph(); r = p.add_run(t); r.bold = bold; r.italic = italic
     if size: r.font.size = Pt(size)
@@ -124,178 +127,136 @@ def bang_(ten, dau, dong, rong=None, size=10.5):
 
 B = {b["file"]: b for b in bang}; c5 = B["tomato_mobilenetv2_int8.tflite"]; n96 = B["ung_vien_thiet_bi_bien/V2a035_96_int8_sua.tflite"]
 C = json.load(open(os.path.join(KQ, "chia_theo_qua", "ket_qua_huan_luyen.json"))); N = json.load(open(os.path.join(KQ, "grad_cam", "ket_qua.json")))
-para("HƯỚNG DẪN DÙNG MÔ HÌNH CHO SV3 VÀ SV4", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=15)
-para("Nhóm 09 – CE340 – Nhận dạng và phân loại quả cà chua · SV2 (Hà Mi) bàn giao", align=WD_ALIGN_PARAGRAPH.CENTER)
+def viet(AI):
+    tai_lieu_moi()
+    para(f"HƯỚNG DẪN DÙNG MÔ HÌNH CHO {AI}", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=15)
+    para("Nhóm 09 – CE340 – Nhận dạng và phân loại quả cà chua · SV2 (Hà Mi) bàn giao", align=WD_ALIGN_PARAGRAPH.CENTER)
 
-h("1. Đọc trước: mỗi bạn cần làm gì")
-bullet(f"đo độ trễ và RAM của các mô hình trong Bảng 2 trên điện thoại, ghi vào mo_hinh/phieu_do_SV3.csv, rồi chọn một mô hình cho ứng dụng. Đọc mục 2, 3, 4.", "SV3:")
-bullet("chụp bộ ảnh cà chua độc lập, chấm các mô hình trên bộ đó bằng một lệnh, gửi lại file kết quả. Đọc mục 2, 3, 5.", "SV4:")
-bullet("mọi thứ nằm trong thư mục HaMi_SV2/mo_hinh/ của repo. Không cần huấn luyện lại gì.", "Cả hai:")
-bang_("Nội dung thư mục mo_hinh/", ["File hoặc thư mục", "Nội dung"], [
-    ["tomato_mobilenetv2_int8.tflite, tomato_mobilenetv2_float32.tflite", "Mô hình chính (C5): MobileNetV2 alpha 0,35, ảnh 160×160"],
-    ["ung_vien_thiet_bi_bien/", f"{len(bang) - 2} mô hình khác để so sánh, kèm thong_tin.json"],
-    ["labels.txt", "Thứ tự nhãn: Ripe, Rotten, Unripe"],
-    ["chay_thu.py", "Công cụ đoán một ảnh, chấm một thư mục ảnh, đo độ trễ trên máy tính"],
-    ["danh_sach_mo_hinh.csv", "Bảng 2 ở dạng file"],
-    ["anh_mau/ và anh_mau/dap_an.csv", "12 ảnh mẫu và kết quả đúng của từng mô hình ưu tiên 1, để kiểm tra ứng dụng"],
-    ["phieu_do_SV3.csv", "Phiếu để SV3 điền số đo"],
-], [7.5, 8.5])
+    h("1. Đọc trước: bạn cần làm gì")
+    if AI == "SV3":
+        bullet("đo độ trễ và RAM của các mô hình trong Bảng 2 trên điện thoại, ghi vào mo_hinh/phieu_do_SV3.csv, rồi chọn một mô hình cho ứng dụng.", "Việc của SV3:")
+        bullet("mục 2 và 3 để biết có những mô hình nào và đưa ảnh vào thế nào; mục 4 để chạy thử trên máy tính; mục 5 là phần đo trên điện thoại.", "Thứ tự đọc:")
+    else:
+        bullet("lấy một bộ dữ liệu cà chua khác với bộ nhóm đã dùng để huấn luyện, xếp ảnh về ba lớp Ripe, Rotten, Unripe, chấm các mô hình trên bộ đó bằng một lệnh, rồi gửi lại file kết quả.", "Việc của SV4:")
+        bullet("mục 2 để biết có những mô hình nào; mục 4 để chạy thử trên máy tính; mục 5 là phần chấm trên bộ dữ liệu khác. Mục 3 chỉ cần khi bạn tự viết mã đọc ảnh.", "Thứ tự đọc:")
+    bullet("Mọi thứ nằm trong thư mục HaMi_SV2/mo_hinh/ của repo. Không cần huấn luyện lại gì.")
+    bang_("Nội dung thư mục mo_hinh/", ["File hoặc thư mục", "Nội dung"], [
+        ["tomato_mobilenetv2_int8.tflite, tomato_mobilenetv2_float32.tflite", "Mô hình chính (C5): MobileNetV2 alpha 0,35, ảnh 160×160"],
+        ["ung_vien_thiet_bi_bien/", f"{len(bang) - 2} mô hình khác để so sánh, kèm thong_tin.json"],
+        ["labels.txt", "Thứ tự nhãn: Ripe, Rotten, Unripe"],
+        ["chay_thu.py", "Công cụ đoán một ảnh, chấm một thư mục ảnh, đo độ trễ trên máy tính"],
+        ["danh_sach_mo_hinh.csv", "Bảng 2 ở dạng file"],
+        ["anh_mau/ và anh_mau/dap_an.csv", "12 ảnh mẫu và kết quả đúng của từng mô hình ưu tiên 1, để kiểm tra ứng dụng"],
+        ["phieu_do_SV3.csv", "Phiếu để SV3 điền số đo trên điện thoại"],
+    ], [7.5, 8.5])
 
-h("2. Danh sách mô hình")
-para("Tất cả là MobileNetV2 huấn luyện trên bộ dữ liệu SV1 làm sạch. Tên file cho biết cấu hình: a035 là alpha 0,35; số sau là cạnh ảnh; đuôi _sua là bản int8 đã huấn luyện lại lớp đầu ra để hợp với mạng nền int8.")
-bang_(f"Các mô hình bàn giao. Accuracy chấm lại bằng chay_thu.py trên {bang[0] and len(anh)} ảnh của Dataset_clean/test", ["Ưu tiên đo", "File", "Ảnh vào", "KB", "Triệu phép nhân", "Accuracy", "ms trên máy tính"],
-      [[b["uu_tien_do"], os.path.basename(b["file"]).replace(".tflite", ""), f"{b['anh_vao']}×{b['anh_vao']}", so(b["kb"], 0), so(b["mac_trieu"]), pct(b["test_accuracy"]), so(b["ms_may_tinh_1_luong"], 2)]
-       for b in sorted(bang, key=lambda b: (b["uu_tien_do"], b["anh_vao"], b["kb"]))], [1.4, 6.6, 1.8, 1.3, 1.7, 1.8, 1.7], size=9.5)
-bullet("Ưu tiên 1 là bắt buộc đo. Ưu tiên 2 đo nếu còn thời gian. Ưu tiên 3 chỉ để đối chiếu.")
-bullet("Tên file bỏ đuôi .tflite; hai file tomato_… nằm ngay trong mo_hinh/, các file còn lại nằm trong ung_vien_thiet_bi_bien/. Cột ms là độ trễ trên CPU máy tính với 1 luồng, chỉ dùng để xếp hạng; số trên điện thoại sẽ lớn hơn nhiều.")
-bullet(f"Accuracy trong bảng đo trên tập kiểm tra chia theo ảnh nên hơi lạc quan. Khi chia theo nhóm quả, mô hình chính đạt khoảng {pct(C['K']['test_float32_tb'], 0)}–{pct(C['G']['test_float32_tb'], 0)} (float32). Với ảnh tự chụp có thể thấp hơn nữa.")
-bullet("Bản _sua và bản float32 cùng tên không dùng chung lớp đầu ra. Đừng lấy trọng số của bản này ghép với bản kia.")
+    h("2. Danh sách mô hình")
+    para("Tất cả là MobileNetV2 huấn luyện trên bộ dữ liệu SV1 làm sạch. Tên file cho biết cấu hình: a035 là alpha 0,35; số sau là cạnh ảnh; đuôi _sua là bản int8 đã huấn luyện lại lớp đầu ra để hợp với mạng nền int8.")
+    bang_(f"Các mô hình bàn giao. Accuracy chấm lại bằng chay_thu.py trên {bang[0] and len(anh)} ảnh của Dataset_clean/test", ["Ưu tiên đo", "File", "Ảnh vào", "KB", "Triệu phép nhân", "Accuracy", "ms trên máy tính"],
+          [[b["uu_tien_do"], os.path.basename(b["file"]).replace(".tflite", ""), f"{b['anh_vao']}×{b['anh_vao']}", so(b["kb"], 0), so(b["mac_trieu"]), pct(b["test_accuracy"]), so(b["ms_may_tinh_1_luong"], 2)]
+           for b in sorted(bang, key=lambda b: (b["uu_tien_do"], b["anh_vao"], b["kb"]))], [1.4, 6.6, 1.8, 1.3, 1.7, 1.8, 1.7], size=9.5)
+    bullet("Ưu tiên 1 là bắt buộc đo. Ưu tiên 2 đo nếu còn thời gian. Ưu tiên 3 chỉ để đối chiếu.")
+    bullet("Tên file bỏ đuôi .tflite; hai file tomato_… nằm ngay trong mo_hinh/, các file còn lại nằm trong ung_vien_thiet_bi_bien/. Cột ms là độ trễ trên CPU máy tính với 1 luồng, chỉ dùng để xếp hạng; số trên điện thoại sẽ lớn hơn nhiều.")
+    bullet(f"Accuracy trong bảng đo trên tập kiểm tra chia theo ảnh nên hơi lạc quan. Khi chia theo nhóm quả, mô hình chính đạt khoảng {pct(C['K']['test_float32_tb'], 0)}–{pct(C['G']['test_float32_tb'], 0)} (float32). Với ảnh từ nguồn khác có thể thấp hơn nữa.")
+    bullet("Bản _sua và bản float32 cùng tên không dùng chung lớp đầu ra. Đừng lấy trọng số của bản này ghép với bản kia.")
 
-h("3. Quy ước đầu vào và đầu ra (cả hai bạn phải làm đúng)")
-step("Ảnh màu RGB (không phải BGR). Nếu ảnh có kênh alpha thì bỏ kênh alpha.", "Màu:")
-step("co ảnh về đúng cạnh mô hình cần (96, 128 hoặc 160) bằng kiểu bilinear. Ảnh không vuông thì cắt vuông ở giữa trước khi co.", "Kích thước:")
-step("giữ giá trị điểm ảnh 0–255. Không chia cho 255, không trừ trung bình. Việc chuẩn hoá đã nằm trong mô hình.", "Giá trị:")
-step("với mô hình float32, đưa vào số thực 0–255. Với mô hình int8, đưa vào (điểm ảnh − 128) kiểu int8, tức khoảng −128…127.", "Kiểu số:")
-step("3 số theo thứ tự Ripe, Rotten, Unripe. Với mô hình int8, đầu ra cũng là int8; xác suất = (giá trị + 128) / 256. Nếu chỉ cần nhãn thì lấy vị trí của số lớn nhất, không cần đổi.", "Đầu ra:")
-bang_("Lỗi thường gặp và dấu hiệu", ["Làm sai", "Dấu hiệu"], [
-    ["Chia ảnh cho 255", "Mô hình gần như luôn đoán một lớp"],
-    ["Đưa 0–255 vào mô hình int8 mà không trừ 128", "Kết quả sai nhiều, ảnh sáng bị bão hoà"],
-    ["Dùng BGR thay RGB", "Ripe và Unripe bị đoán lẫn lộn"],
-    ["Sai thứ tự nhãn", "Accuracy rất thấp nhưng ổn định"],
-    ["Co ảnh kiểu nearest", "Accuracy int8 giảm khoảng 3–5 điểm"],
-    ["Dùng sai cạnh ảnh", "Lỗi kích thước tensor khi chạy"],
-], [7.5, 8.5])
+    h("3. Quy ước đầu vào và đầu ra")
+    if AI == "SV4": para("Công cụ chay_thu.py đã làm sẵn mọi bước dưới đây. Bạn chỉ cần đọc mục này nếu tự viết mã để chạy mô hình.")
+    step("Ảnh màu RGB (không phải BGR). Nếu ảnh có kênh alpha thì bỏ kênh alpha.", "Màu:")
+    step("co ảnh về đúng cạnh mô hình cần (96, 128 hoặc 160) bằng kiểu bilinear. Ảnh không vuông thì cắt vuông ở giữa trước khi co.", "Kích thước:")
+    step("giữ giá trị điểm ảnh 0–255. Không chia cho 255, không trừ trung bình. Việc chuẩn hoá đã nằm trong mô hình.", "Giá trị:")
+    step("với mô hình float32, đưa vào số thực 0–255. Với mô hình int8, đưa vào (điểm ảnh − 128) kiểu int8, tức khoảng −128…127.", "Kiểu số:")
+    step("3 số theo thứ tự Ripe, Rotten, Unripe. Với mô hình int8, đầu ra cũng là int8; xác suất = (giá trị + 128) / 256. Nếu chỉ cần nhãn thì lấy vị trí của số lớn nhất, không cần đổi.", "Đầu ra:")
+    bang_("Lỗi thường gặp và dấu hiệu", ["Làm sai", "Dấu hiệu"], [
+        ["Chia ảnh cho 255", "Mô hình gần như luôn đoán một lớp"],
+        ["Đưa 0–255 vào mô hình int8 mà không trừ 128", "Kết quả sai nhiều, ảnh sáng bị bão hoà"],
+        ["Dùng BGR thay RGB", "Ripe và Unripe bị đoán lẫn lộn"],
+        ["Sai thứ tự nhãn", "Accuracy rất thấp nhưng ổn định"],
+        ["Co ảnh kiểu nearest", "Accuracy int8 giảm khoảng 3–5 điểm"],
+        ["Dùng sai cạnh ảnh", "Lỗi kích thước tensor khi chạy"],
+    ], [7.5, 8.5])
 
-h("4. Chạy thử trên máy tính (cả hai bạn)")
-step("Cài Python 3.9 trở lên, rồi cài thư viện:")
-code("pip install tensorflow pillow numpy")
-step("Lấy repo về (hoặc cập nhật), vào thư mục mô hình:")
-code("git pull\ncd HaMi_SV2/mo_hinh")
-step("Đoán thử một ảnh mẫu. Kết quả phải là Rotten:")
-code("python chay_thu.py --mo_hinh tomato_mobilenetv2_int8.tflite --anh anh_mau/Rotten_1.jpg")
-step(f"Chấm mô hình chính trên tập kiểm tra của nhóm. Kết quả phải là {pct(c5['test_accuracy'], 2)} trên {len(anh)} ảnh. Nếu ra số khác, môi trường của bạn có vấn đề, báo SV2:")
-code("python chay_thu.py --mo_hinh tomato_mobilenetv2_int8.tflite --thu_muc ../../Dataset_clean/test")
-step("Chấm tất cả mô hình trên cùng một bộ ảnh và ghi ra file:")
-code("python chay_thu.py --tat_ca --thu_muc ../../Dataset_clean/test --ghi ket_qua.csv")
-para("Lệnh cuối ghi hai file: ket_qua.csv (mỗi mô hình một dòng) và ket_qua_anh_sai.csv (danh sách ảnh bị đoán sai của từng mô hình).")
+    h("4. Chạy thử trên máy tính")
+    step("Cài Python 3.9 trở lên, rồi cài thư viện:")
+    code("pip install tensorflow pillow numpy")
+    step("Lấy repo về (hoặc cập nhật), vào thư mục mô hình:")
+    code("git pull\ncd HaMi_SV2/mo_hinh")
+    step("Đoán thử một ảnh mẫu. Kết quả phải là Rotten:")
+    code("python chay_thu.py --mo_hinh tomato_mobilenetv2_int8.tflite --anh anh_mau/Rotten_1.jpg")
+    step(f"Chấm mô hình chính trên tập kiểm tra của nhóm. Kết quả phải là {pct(c5['test_accuracy'], 2)} trên {len(anh)} ảnh. Nếu ra số khác, môi trường của bạn có vấn đề, báo SV2:")
+    code("python chay_thu.py --mo_hinh tomato_mobilenetv2_int8.tflite --thu_muc ../../Dataset_clean/test")
+    step("Chấm tất cả mô hình trên cùng một bộ ảnh và ghi ra file:")
+    code("python chay_thu.py --tat_ca --thu_muc ../../Dataset_clean/test --ghi ket_qua.csv")
+    para("Lệnh cuối ghi hai file: ket_qua.csv (mỗi mô hình một dòng) và ket_qua_anh_sai.csv (danh sách ảnh bị đoán sai của từng mô hình).")
 
-h("5. Phần của SV3: đo trên điện thoại")
-h("5.1. Đo gì", 2)
-bullet("Độ trễ một lần suy luận: trung vị và phân vị 90, tính bằng mili giây, với 1 luồng và 4 luồng CPU.")
-bullet("RAM khi chạy mô hình (MB).")
-bullet("Mô hình có cho kết quả đúng trên điện thoại không: chạy 12 ảnh trong anh_mau/ và so với dap_an.csv.")
-h("5.2. Cách đo để số so sánh được", 2)
-step("Đo mọi mô hình trên cùng một điện thoại, cùng một lần. Ghi tên máy, chip, phiên bản Android.")
-step("Tắt các ứng dụng khác, không cắm sạc, để máy nguội. Máy nóng sẽ tự giảm tốc.")
-step("Mỗi mô hình chạy 10 lượt làm nóng rồi bỏ, sau đó chạy ít nhất 50 lượt và lấy trung vị.")
-step("Chỉ tính thời gian gọi mô hình, không tính thời gian đọc và co ảnh. Nếu muốn, ghi riêng thời gian tiền xử lý.")
-step("Đo trên CPU trước. GPU hoặc NNAPI chỉ thử thêm sau khi đã có số CPU.")
-h("5.3. Cách A: công cụ benchmark của TensorFlow Lite (nhanh, không cần viết ứng dụng)", 2)
-para("TensorFlow Lite (nay gọi là LiteRT) có sẵn công cụ benchmark_model cho Android, tải ở trang tài liệu “Performance measurement” của LiteRT. Cần bật USB debugging và cài adb.")
-code("""adb push tomato_mobilenetv2_int8.tflite /data/local/tmp/
-adb push android_aarch64_benchmark_model /data/local/tmp/benchmark_model
-adb shell chmod +x /data/local/tmp/benchmark_model
-adb shell /data/local/tmp/benchmark_model \\
-    --graph=/data/local/tmp/tomato_mobilenetv2_int8.tflite \\
-    --num_threads=1 --warmup_runs=10 --num_runs=50""")
-para("Công cụ in thời gian suy luận trung bình (micro giây) và mức bộ nhớ. Chạy lại với --num_threads=4. Công cụ này dùng dữ liệu ngẫu nhiên nên chỉ đo tốc độ, không kiểm tra được kết quả đúng sai. SV2 chưa chạy được công cụ này vì không có điện thoại Android nối máy; tên file tải về có thể khác tuỳ phiên bản.")
-h("5.4. Cách B: đo trong ứng dụng Android", 2)
-para("Đoạn mã Kotlin dưới đây dùng thư viện org.tensorflow:tensorflow-lite. Mã viết theo đúng quy ước ở mục 3 nhưng SV2 chưa biên dịch và chạy thử trên điện thoại, SV3 cần kiểm tra bằng 12 ảnh mẫu.")
-code("""// build.gradle:  implementation "org.tensorflow:tensorflow-lite:2.16.1"
-val opt = Interpreter.Options().apply { setNumThreads(1) }
-val tflite = Interpreter(loadModelFile("tomato_mobilenetv2_int8.tflite"), opt)
-val size = tflite.getInputTensor(0).shape()[1]   // 96, 128 hoac 160
-val laInt8 = tflite.getInputTensor(0).dataType() == DataType.INT8
+    if AI == "SV3":
+        h("5. Đo trên điện thoại")
+        h("5.1. Đo gì", 2)
+        bullet("Độ trễ một lần suy luận: trung vị và phân vị 90, tính bằng mili giây, với 1 luồng và 4 luồng CPU.")
+        bullet("RAM khi chạy mô hình (MB).")
+        bullet("Mô hình có cho kết quả đúng trên điện thoại không: chạy 12 ảnh trong anh_mau/ và so với dap_an.csv.")
+        h("5.2. Cách đo để số so sánh được", 2)
+        step("Đo mọi mô hình trên cùng một điện thoại, cùng một lần. Ghi tên máy, chip, phiên bản Android.")
+        step("Tắt các ứng dụng khác, không cắm sạc, để máy nguội. Máy nóng sẽ tự giảm tốc.")
+        step("Mỗi mô hình chạy 10 lượt làm nóng rồi bỏ, sau đó chạy ít nhất 50 lượt và lấy trung vị.")
+        step("Chỉ tính thời gian gọi mô hình, không tính thời gian đọc và co ảnh. Nếu muốn, ghi riêng thời gian tiền xử lý.")
+        step("Đo trên CPU trước. GPU hoặc NNAPI chỉ thử thêm sau khi đã có số CPU.")
+        h("5.3. Cách A: công cụ benchmark của TensorFlow Lite (nhanh, không cần viết ứng dụng)", 2)
+        para("TensorFlow Lite (nay gọi là LiteRT) có sẵn công cụ benchmark_model cho Android, tải ở trang tài liệu “Performance measurement” của LiteRT. Cần bật USB debugging và cài adb.")
+        code('adb push tomato_mobilenetv2_int8.tflite /data/local/tmp/\nadb push android_aarch64_benchmark_model /data/local/tmp/benchmark_model\nadb shell chmod +x /data/local/tmp/benchmark_model\nadb shell /data/local/tmp/benchmark_model \\\n    --graph=/data/local/tmp/tomato_mobilenetv2_int8.tflite \\\n    --num_threads=1 --warmup_runs=10 --num_runs=50')
+        para("Công cụ in thời gian suy luận trung bình (micro giây) và mức bộ nhớ. Chạy lại với --num_threads=4. Công cụ này dùng dữ liệu ngẫu nhiên nên chỉ đo tốc độ, không kiểm tra được kết quả đúng sai. SV2 chưa chạy được công cụ này vì không có điện thoại Android nối máy; tên file tải về có thể khác tuỳ phiên bản.")
+        h("5.4. Cách B: đo trong ứng dụng Android", 2)
+        para("Đoạn mã Kotlin dưới đây dùng thư viện org.tensorflow:tensorflow-lite. Mã viết theo đúng quy ước ở mục 3 nhưng SV2 chưa biên dịch và chạy thử trên điện thoại, SV3 cần kiểm tra bằng 12 ảnh mẫu.")
+        code('// build.gradle:  implementation "org.tensorflow:tensorflow-lite:2.16.1"\nval opt = Interpreter.Options().apply { setNumThreads(1) }\nval tflite = Interpreter(loadModelFile("tomato_mobilenetv2_int8.tflite"), opt)\nval size = tflite.getInputTensor(0).shape()[1]   // 96, 128 hoac 160\nval laInt8 = tflite.getInputTensor(0).dataType() == DataType.INT8\n\nfun tienXuLy(bmp: Bitmap): ByteBuffer {\n    // true = co anh kieu bilinear\n    val b = Bitmap.createScaledBitmap(bmp, size, size, true)\n    val px = IntArray(size * size)\n    b.getPixels(px, 0, size, 0, 0, size, size)\n    val soByte = size * size * 3 * (if (laInt8) 1 else 4)\n    val buf = ByteBuffer.allocateDirect(soByte)\n    buf.order(ByteOrder.nativeOrder())\n    for (p in px) {\n        val r = (p shr 16) and 0xFF\n        val g = (p shr 8) and 0xFF\n        val bl = p and 0xFF\n        if (laInt8) {\n            buf.put((r - 128).toByte())\n            buf.put((g - 128).toByte())\n            buf.put((bl - 128).toByte())\n        } else {\n            buf.putFloat(r.toFloat())\n            buf.putFloat(g.toFloat())\n            buf.putFloat(bl.toFloat())\n        }\n    }\n    buf.rewind(); return buf\n}\n\n// tra ve 0 = Ripe, 1 = Rotten, 2 = Unripe\nfun doan(bmp: Bitmap): Int {\n    val vao = tienXuLy(bmp)\n    return if (laInt8) {\n        val ra = Array(1) { ByteArray(3) }\n        tflite.run(vao, ra)\n        ra[0].indices.maxByOrNull { ra[0][it] }!!\n    } else {\n        val ra = Array(1) { FloatArray(3) }\n        tflite.run(vao, ra)\n        ra[0].indices.maxByOrNull { ra[0][it] }!!\n    }\n}\n\n// do do tre: 10 luot lam nong, 50 luot do, lay trung vi\n// (voi mo hinh float32 thi doi ByteArray thanh FloatArray)\nval vao = tienXuLy(anhBatKy)\nval ra = Array(1) { ByteArray(3) }\nrepeat(10) { vao.rewind(); tflite.run(vao, ra) }\nval ms = (1..50).map {\n    vao.rewind()\n    val t = SystemClock.elapsedRealtimeNanos()\n    tflite.run(vao, ra)\n    (SystemClock.elapsedRealtimeNanos() - t) / 1e6\n}.sorted()\nLog.d("DoTre", "trung vi ${ms[25]} ms, p90 ${ms[45]} ms")')
+        para("RAM: đọc Debug.getNativeHeapAllocatedSize() trước khi tạo Interpreter và sau khi chạy vài lượt, lấy hiệu; hoặc xem trong Android Studio Profiler.")
+        h("5.5. Kiểm tra kết quả đúng trước khi tin số đo", 2)
+        para("Cho ứng dụng đoán 12 ảnh trong anh_mau/ với từng mô hình ưu tiên 1, so cột du_doan trong dap_an.csv. Phải khớp 12/12 hoặc 11/12 (co ảnh trên Android và trên máy tính khác nhau một chút). Nếu khớp ít hơn, xem Bảng 3.")
+        h("5.6. Gửi lại", 2)
+        bullet("File phieu_do_SV3.csv đã điền (mỗi mô hình hai dòng: 1 luồng và 4 luồng).")
+        bullet(f"Mô hình bạn chọn cho ứng dụng và lý do. Gợi ý: bản 96×96 đã sửa ({pct(n96['test_accuracy'])}) cần ít phép tính hơn mô hình chính khoảng {so(c5['mac_trieu'] / n96['mac_trieu'])} lần; nếu trên điện thoại nó nhanh hơn rõ thì đáng chọn.")
 
-fun tienXuLy(bmp: Bitmap): ByteBuffer {
-    // true = co anh kieu bilinear
-    val b = Bitmap.createScaledBitmap(bmp, size, size, true)
-    val px = IntArray(size * size)
-    b.getPixels(px, 0, size, 0, 0, size, size)
-    val soByte = size * size * 3 * (if (laInt8) 1 else 4)
-    val buf = ByteBuffer.allocateDirect(soByte)
-    buf.order(ByteOrder.nativeOrder())
-    for (p in px) {
-        val r = (p shr 16) and 0xFF
-        val g = (p shr 8) and 0xFF
-        val bl = p and 0xFF
-        if (laInt8) {
-            buf.put((r - 128).toByte())
-            buf.put((g - 128).toByte())
-            buf.put((bl - 128).toByte())
-        } else {
-            buf.putFloat(r.toFloat())
-            buf.putFloat(g.toFloat())
-            buf.putFloat(bl.toFloat())
-        }
-    }
-    buf.rewind(); return buf
-}
+    else:
+        h("5. Chấm mô hình trên một bộ dữ liệu cà chua khác")
+        h("5.1. Vì sao cần", 2)
+        dn = N["doi_nen"]["ket_qua"]
+        para(f"Tập kiểm tra hiện tại cùng nguồn với tập huấn luyện, nên điểm trên đó chưa nói được mô hình chạy thế nào với ảnh lạ. SV2 đã thấy mô hình có dùng nền ảnh để đoán: đổi nền sáng thành nền đỏ làm accuracy trên {N['doi_nen']['so_anh']} ảnh thử giảm từ {pct(dn['goc (trang)']['accuracy'])} xuống {pct(dn['do']['accuracy'])}. Chấm trên một bộ dữ liệu cà chua do người khác thu thập cho biết mô hình còn đúng bao nhiêu khi quả, nền và máy ảnh đều khác.")
+        h("5.2. Chọn bộ dữ liệu", 2)
+        step("Là một bộ ảnh cà chua công khai khác với bộ nhóm đang dùng (Tomato v4 trên Roboflow). Nhóm đã đề xuất ở báo cáo tuần 5: Tomato Fruits Dataset trên Mendeley Data, 2.400 ảnh từ 600 quả, nhãn Ripe, Unripe, Reject. Nếu bộ đó không dùng được thì tìm bộ khác trên Kaggle, Mendeley Data, Roboflow Universe.")
+        step("Không phải bản sao của bộ nhóm đang dùng. Nhiều bộ trên mạng là ảnh cũ được đăng lại dưới tên khác: đọc phần mô tả nguồn và mở vài chục ảnh so với Dataset_clean/. Nếu thấy ảnh giống hệt thì chọn bộ khác.")
+        step("Có ảnh của cả ba trạng thái chín, hỏng, xanh. Nếu bộ chỉ có hai trạng thái thì vẫn dùng được, nhưng phải ghi rõ lớp nào thiếu; có thể lấy thêm một bộ thứ hai cho lớp thiếu và ghi riêng nguồn.")
+        step("Mỗi ảnh là một quả (bộ dữ liệu phân loại). Nếu bộ thuộc loại phát hiện vật thể, tức một ảnh có nhiều quả kèm khung, thì phải cắt từng quả theo khung trước khi chấm; báo SV2 nếu cần công cụ cắt.")
+        step("Ít nhất 50 ảnh mỗi lớp. Nếu bộ lớn thì dùng hết, hoặc lấy ngẫu nhiên một phần. Không chọn ảnh bằng tay.")
+        step("Ghi lại: tên bộ, đường dẫn, tác giả, giấy phép, ngày tải, số ảnh mỗi lớp. Báo cáo cần các thông tin này.")
+        h("5.3. Đổi nhãn về ba lớp của nhóm", 2)
+        para("Bộ dữ liệu khác thường đặt tên lớp khác. Đổi về ba lớp của nhóm theo Bảng 4. Trường hợp không có trong bảng thì mở ảnh xem rồi quyết định, và ghi lại cách đổi. Nếu bộ dữ liệu có nhiều ảnh của cùng một quả, ghi thêm số quả của mỗi lớp.")
+        bang_("Đổi nhãn của bộ dữ liệu khác về ba lớp của nhóm", ["Nhãn trong bộ dữ liệu khác", "Xếp vào"], [
+            ["ripe, red, mature, fully ripe", "Ripe"],
+            ["unripe, green, immature", "Unripe"],
+            ["rotten, spoiled, damaged, old, bad", "Rotten (xem ảnh trước: quả chỉ trầy nhẹ thì không tính là hỏng)"],
+            ["reject", "Xem từng ảnh: quả thối, mốc, dập nát thì vào Rotten; quả chỉ bị loại vì nhỏ, méo, trầy nhẹ thì để vào kho_phan_biet"],
+            ["half-ripe, turning, breaker, pink, orange", "Không thuộc ba lớp. Để riêng trong thư mục kho_phan_biet, không chấm"],
+            ["Ảnh lá, cây, bệnh trên lá, loại quả khác", "Bỏ"],
+        ], [7.5, 8.5])
+        para("Mô hình chỉ biết ba lớp, nên quả đang chuyển màu không có đáp án đúng. Đưa các ảnh đó vào ba lớp sẽ làm điểm thấp đi vì lý do không liên quan đến mô hình.")
+        h("5.4. Xếp thư mục", 2)
+        code("bo_du_lieu_khac/\n    Ripe/\n    Rotten/\n    Unripe/\nkho_phan_biet/          <- de ngoai, khong cham")
+        para("Tên ba thư mục con phải viết đúng như trên, kể cả chữ hoa. Lớp nào không có ảnh thì để thư mục trống. Ảnh dạng jpg hoặc png, kích thước bất kỳ; công cụ tự co ảnh về cạnh mô hình cần. Ảnh không vuông sẽ bị co méo, nên nếu ảnh dài hẳn một chiều thì cắt vuông quanh quả trước.")
+        para("Nếu bộ dữ liệu có nhiều kiểu nền rõ rệt (nền trắng trong phòng, ảnh ngoài vườn), nên chia thêm bản sao theo nền thành nen_sang/ và nen_tu_nhien/, mỗi thư mục cũng có ba thư mục con, rồi chấm riêng. Phần này không bắt buộc.")
+        h("5.5. Chấm", 2)
+        code("cd HaMi_SV2/mo_hinh\npython chay_thu.py --tat_ca --thu_muc DUONG_DAN/bo_du_lieu_khac --ghi sv4.csv")
+        para("Lệnh chấm tất cả mô hình và ghi hai file: sv4.csv (mỗi mô hình một dòng, có accuracy và recall từng lớp) và sv4_anh_sai.csv (ảnh bị đoán sai của từng mô hình). Nếu chỉ muốn chấm mô hình chính thì thay --tat_ca bằng --mo_hinh tomato_mobilenetv2_int8.tflite.")
+        h("5.6. Đọc kết quả và gửi lại", 2)
+        bullet("Cột accuracy và ba cột recall là số cần báo cáo, kèm số ảnh mỗi lớp. Với ít ảnh, mỗi ảnh sai làm đổi 1–2 điểm phần trăm.")
+        bullet("Mở sv4_anh_sai.csv để xem mô hình sai ở ảnh nào; chọn vài ảnh tiêu biểu đưa vào báo cáo.")
+        bullet("Gửi lại cho SV2: hai file csv, thông tin bộ dữ liệu ở bước 6 mục 5.2, cách đổi nhãn đã dùng và số ảnh bị để vào kho_phan_biet.")
+        bullet("Bộ dữ liệu này chỉ dùng để chấm. Không đưa ảnh của nó vào huấn luyện hay dùng nó để chỉnh mô hình, vì khi đó nó không còn độc lập.")
+        bullet("Nếu accuracy thấp hơn nhiều so với Bảng 2 thì đó là kết quả thật, cứ báo đúng như vậy. Đừng lọc lại ảnh cho đẹp số.")
+    h("6. Liên hệ khi gặp lỗi")
+    bullet("Chạy bước 4 mục 4 không ra đúng con số: gửi SV2 toàn bộ dòng lệnh và phần chữ in ra.")
+    if AI == "SV3": bullet("Ứng dụng trên điện thoại không khớp ảnh mẫu: gửi kèm đoạn mã tiền xử lý ảnh.")
+    else: bullet("Không chắc một nhãn của bộ dữ liệu khác nên xếp vào lớp nào: gửi SV2 tên nhãn và vài ảnh ví dụ.")
+    out = os.path.join(HERE, f"Nhom09_SV2_HaMi_Huong_dan_cho_{AI}.docx"); doc.save(out); print(out)
 
-// tra ve 0 = Ripe, 1 = Rotten, 2 = Unripe
-fun doan(bmp: Bitmap): Int {
-    val vao = tienXuLy(bmp)
-    return if (laInt8) {
-        val ra = Array(1) { ByteArray(3) }
-        tflite.run(vao, ra)
-        ra[0].indices.maxByOrNull { ra[0][it] }!!
-    } else {
-        val ra = Array(1) { FloatArray(3) }
-        tflite.run(vao, ra)
-        ra[0].indices.maxByOrNull { ra[0][it] }!!
-    }
-}
-
-// do do tre: 10 luot lam nong, 50 luot do, lay trung vi
-// (voi mo hinh float32 thi doi ByteArray thanh FloatArray)
-val vao = tienXuLy(anhBatKy)
-val ra = Array(1) { ByteArray(3) }
-repeat(10) { vao.rewind(); tflite.run(vao, ra) }
-val ms = (1..50).map {
-    vao.rewind()
-    val t = SystemClock.elapsedRealtimeNanos()
-    tflite.run(vao, ra)
-    (SystemClock.elapsedRealtimeNanos() - t) / 1e6
-}.sorted()
-Log.d("DoTre", "trung vi ${ms[25]} ms, p90 ${ms[45]} ms")""")
-para("RAM: đọc Debug.getNativeHeapAllocatedSize() trước khi tạo Interpreter và sau khi chạy vài lượt, lấy hiệu; hoặc xem trong Android Studio Profiler.")
-h("5.5. Kiểm tra kết quả đúng trước khi tin số đo", 2)
-para("Cho ứng dụng đoán 12 ảnh trong anh_mau/ với từng mô hình ưu tiên 1, so cột du_doan trong dap_an.csv. Phải khớp 12/12 hoặc 11/12 (co ảnh trên Android và trên máy tính khác nhau một chút). Nếu khớp ít hơn, xem Bảng 3.")
-h("5.6. Gửi lại", 2)
-bullet("File phieu_do_SV3.csv đã điền (mỗi mô hình hai dòng: 1 luồng và 4 luồng).")
-bullet(f"Mô hình bạn chọn cho ứng dụng và lý do. Gợi ý: bản 96×96 đã sửa ({pct(n96['test_accuracy'])}) cần ít phép tính hơn mô hình chính khoảng {so(c5['mac_trieu'] / n96['mac_trieu'])} lần; nếu trên điện thoại nó nhanh hơn rõ thì đáng chọn.")
-
-h("6. Phần của SV4: bộ ảnh độc lập")
-h("6.1. Vì sao cần", 2)
-dn = N["doi_nen"]["ket_qua"]
-para(f"Tập kiểm tra hiện tại cùng nguồn với tập huấn luyện. SV2 đã thấy mô hình có dùng nền ảnh để đoán: đổi nền sáng thành nền đỏ làm accuracy trên {N['doi_nen']['so_anh']} ảnh thử giảm từ {pct(dn['goc (trang)']['accuracy'])} xuống {pct(dn['do']['accuracy'])}. Bộ ảnh của SV4 là cách duy nhất để biết mô hình chạy thế nào với quả và nền chưa từng thấy.")
-h("6.2. Chụp thế nào", 2)
-step("Ít nhất 50 ảnh mỗi lớp (Ripe, Rotten, Unripe); nhiều hơn thì tốt hơn. Ghi rõ nếu một lớp khó kiếm.")
-step("Nhiều quả khác nhau, mỗi quả tối đa 3–4 ảnh ở góc khác. Ghi lại số quả của mỗi lớp.")
-step("Ít nhất ba loại nền: nền sáng (giấy trắng, bàn trắng), nền tối, nền tự nhiên (bàn gỗ, rổ, lá cây). Mỗi lớp đều phải có đủ các loại nền, nếu không thì kết quả theo nền không so được.")
-step("Một quả chiếm phần lớn khung hình, đủ sáng, không nhoè. Chụp bằng camera điện thoại bình thường, không chỉnh màu.")
-step("Không lấy ảnh từ Tomato v4 hay Roboflow. Ảnh tải trên mạng thì ghi nguồn và để riêng.")
-step("Nhãn do người chụp quyết định lúc chụp. Quả nào khó phân biệt giữa chín và hỏng thì để vào thư mục riêng tên kho_phan_biet, không đưa vào ba lớp.")
-h("6.3. Xếp thư mục", 2)
-code("""bo_anh_SV4/
-    tat_ca/      Ripe/  Rotten/  Unripe/      <- moi anh
-    nen_sang/    Ripe/  Rotten/  Unripe/      <- ban sao, chia theo nen
-    nen_toi/     Ripe/  Rotten/  Unripe/
-    nen_tu_nhien/Ripe/  Rotten/  Unripe/""")
-para("Mỗi thư mục phải có đủ ba thư mục con Ripe, Rotten, Unripe (để trống cũng được). Ảnh dạng jpg hoặc png, kích thước bất kỳ; công cụ tự co ảnh. Ảnh không vuông nên cắt vuông trước.")
-h("6.4. Chấm", 2)
-code("""cd HaMi_SV2/mo_hinh
-python chay_thu.py --tat_ca --thu_muc DUONG_DAN/bo_anh_SV4/tat_ca      --ghi sv4_tat_ca.csv
-python chay_thu.py --tat_ca --thu_muc DUONG_DAN/bo_anh_SV4/nen_sang    --ghi sv4_nen_sang.csv
-python chay_thu.py --tat_ca --thu_muc DUONG_DAN/bo_anh_SV4/nen_toi     --ghi sv4_nen_toi.csv
-python chay_thu.py --tat_ca --thu_muc DUONG_DAN/bo_anh_SV4/nen_tu_nhien --ghi sv4_nen_tu_nhien.csv""")
-h("6.5. Đọc kết quả và gửi lại", 2)
-bullet("Cột accuracy và ba cột recall trong mỗi file csv là số cần báo cáo. Với ít ảnh, mỗi ảnh sai làm đổi 1–2 điểm phần trăm, nên ghi kèm số ảnh.")
-bullet("Mở file *_anh_sai.csv để xem mô hình sai ở ảnh nào; chọn vài ảnh tiêu biểu đưa vào báo cáo.")
-bullet("Gửi lại cho SV2: các file csv, số ảnh và số quả mỗi lớp, mô tả ngắn cách chụp. Nếu được thì gửi cả bộ ảnh.")
-bullet("Nếu accuracy trên ảnh tự chụp thấp hơn nhiều so với Bảng 2 thì đó là kết quả thật, cứ báo đúng như vậy. Đừng chọn lại ảnh cho đẹp số.")
-
-h("7. Liên hệ khi gặp lỗi")
-bullet("Chạy bước 4 mục 4 không ra đúng con số: gửi SV2 toàn bộ dòng lệnh và phần chữ in ra.")
-bullet("Ứng dụng trên điện thoại không khớp ảnh mẫu: gửi kèm đoạn mã tiền xử lý ảnh.")
-out = os.path.join(HERE, "Nhom09_SV2_HaMi_Huong_dan_cho_SV3_SV4.docx"); doc.save(out); print(out)
+for AI in ("SV3", "SV4"): viet(AI)
+cu = os.path.join(HERE, "Nhom09_SV2_HaMi_Huong_dan_cho_SV3_SV4.docx")
+if os.path.exists(cu): os.remove(cu)
