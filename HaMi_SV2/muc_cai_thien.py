@@ -54,9 +54,9 @@ def them(h, para, bullet, table, caption, tieu_de, bang, muc_con=None):
     para("Cách sửa: giữ nguyên mạng nền, chạy mạng nền int8 trên tập huấn luyện để lấy đặc trưng, rồi huấn luyện lại lớp đầu ra trên các đặc trưng đó. Mô hình cuối vẫn int8 toàn bộ và cùng dung lượng.")
     table(["Cấu hình", "float32", "int8 trước", "int8 sau"],
           [[n, pct(v["test_float_tb"]), pct(v["test_int8_truoc_tb"]), pct(v["test_int8_sau_tb"])] for n, v in
-           (("MobileNetV2 0,35, 96×96", s96), ("MobileNetV2 0,35, 160×160", s160))], [6, 3, 3, 3], size=10.5)
+           (("MobileNetV2 0,35, 96×96", s96), ("MobileNetV2 0,35, 128×128", S.get("V2a035_128")), ("MobileNetV2 0,35, 160×160", s160)) if v and "test_int8_sau_tb" in v], [6, 3, 3, 3], size=10.5)
     caption(f"Bảng {bang + 2}. Accuracy kiểm tra trước và sau khi huấn luyện lại lớp đầu ra (trung bình 3 seed, cách chia theo ảnh)")
-    para(f"Sau khi sửa, số ảnh Ripe bị đoán thành Rotten ở seed 42 còn {c2[0][1]}. Giới hạn: chưa so được với huấn luyện có lượng tử hoá đầy đủ (QAT) vì thư viện không chạy với Keras 3; mới thử trên một kiến trúc; chưa rõ vì sao riêng 96×96 bị nặng. Mô hình sau sửa nằm ở ket_qua/go_loi_int8/V2a035_96/model_int8_sua_lop_dau_ra.tflite, chưa thay cho mô hình đã bàn giao trong mo_hinh/.")
+    para(f"Sau khi sửa, số ảnh Ripe bị đoán thành Rotten ở seed 42 còn {c2[0][1]}. Giới hạn: chưa so được với huấn luyện có lượng tử hoá đầy đủ (QAT) vì thư viện không chạy với Keras 3; mới thử trên một kiến trúc; chưa rõ vì sao riêng 96×96 bị nặng. Các bản đã sửa (đuôi _int8_sua) đã được đưa vào mo_hinh/ung_vien_thiet_bi_bien/ để SV3 đo; mô hình chính trong mo_hinh/ vẫn là C5 chưa sửa.")
 
     h(f"{mc}3. Mô hình nhìn vào quả hay nhìn vào nền", 2)
     cv = N["chi_mau_vien"]

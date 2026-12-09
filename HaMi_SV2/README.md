@@ -86,9 +86,32 @@ Kết quả chính (trung bình 3 seed, tập kiểm tra):
 | C5, chia theo nhóm ảnh gần giống (G) | 96,1% | 95,4% |
 | C5, chia theo cụm (K, khó nhất) | 92,5% | 90,3% |
 | MobileNetV2 0,35 96×96, trước → sau khi sửa lớp đầu ra | 95,8% | 70,6% → 97,0% |
+| MobileNetV2 0,35 128×128, trước → sau khi sửa | 96,9% | 95,0% → 97,5% |
+| MobileNetV2 0,35 160×160, trước → sau khi sửa | 97,9% | 95,4% → 98,1% |
 
 Mô hình có phụ thuộc nền ảnh: đổi nền sáng sang nền đỏ làm accuracy trên 165 ảnh thử từ 98,8% còn 72,1%.
 
-Chưa làm: tập kiểm tra tự chụp, tăng cường nền, so với QAT, chạy cách sửa trên Edge Impulse. Mô hình bàn giao trong `mo_hinh/` chưa đổi.
+Chưa làm: tập kiểm tra tự chụp, tăng cường nền, so với QAT, chạy cách sửa trên Edge Impulse. Mô hình chính trong `mo_hinh/` vẫn là C5 chưa sửa; các bản đã sửa nằm trong `mo_hinh/ung_vien_thiet_bi_bien/` (đuôi `_int8_sua`).
 
 Thư mục `Bài báo khoa học/` (PDF) không đưa lên git.
+
+## Bàn giao cho SV3 và SV4 (09/12)
+
+Đọc `Nhom09_SV2_HaMi_Huong_dan_cho_SV3_SV4.docx`. Mọi thứ cần dùng nằm trong `mo_hinh/`:
+
+| File | Nội dung |
+|---|---|
+| `tomato_mobilenetv2_*.tflite` | Mô hình chính (C5) |
+| `ung_vien_thiet_bi_bien/` | 13 mô hình khác để SV3 đo, kèm `thong_tin.json` |
+| `danh_sach_mo_hinh.csv` | Mọi mô hình: ưu tiên đo, kích thước ảnh, dung lượng, accuracy chấm lại |
+| `chay_thu.py` | Đoán một ảnh, chấm một thư mục ảnh, đo độ trễ |
+| `anh_mau/` + `dap_an.csv` | 12 ảnh mẫu và kết quả đúng, để kiểm tra ứng dụng trên điện thoại |
+| `phieu_do_SV3.csv` | Phiếu để SV3 điền số đo |
+
+```bash
+cd mo_hinh
+python chay_thu.py --mo_hinh tomato_mobilenetv2_int8.tflite --anh anh_mau/Rotten_1.jpg
+python chay_thu.py --tat_ca --thu_muc ../../Dataset_clean/test --ghi ket_qua.csv
+```
+
+`18_ban_giao_sv3_sv4.py` tạo lại toàn bộ gói này.
