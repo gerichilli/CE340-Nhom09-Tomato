@@ -121,6 +121,8 @@ def bang_(ten, dau, dong, rong=None, size=10.5):
         cs = t.add_row().cells
         for i, v in enumerate(row): cs[i].text = ""; cs[i].paragraphs[0].add_run(str(v)).font.size = Pt(size)
     if rong:
+        t.autofit = False
+        for i, w in enumerate(rong): t.columns[i].width = Cm(w)
         for row in t.rows:
             for i, w in enumerate(rong): row.cells[i].width = Cm(w)
     para()
@@ -128,14 +130,24 @@ def bang_(ten, dau, dong, rong=None, size=10.5):
 B = {b["file"]: b for b in bang}; c5 = B["tomato_mobilenetv2_int8.tflite"]; n96 = B["ung_vien_thiet_bi_bien/V2a035_96_int8_sua.tflite"]
 C = json.load(open(os.path.join(KQ, "chia_theo_qua", "ket_qua_huan_luyen.json"))); N = json.load(open(os.path.join(KQ, "grad_cam", "ket_qua.json")))
 def viet(AI):
-    tai_lieu_moi()
+    tai_lieu_moi(); d = 1 if AI == "SV3" else 0   # SV3 co them mot bang o muc 1
     para(f"HƯỚNG DẪN DÙNG MÔ HÌNH CHO {AI}", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=15)
     para("Nhóm 09 – CE340 – Nhận dạng và phân loại quả cà chua · SV2 (Hà Mi) bàn giao", align=WD_ALIGN_PARAGRAPH.CENTER)
 
     h("1. Đọc trước: bạn cần làm gì")
     if AI == "SV3":
-        bullet("đo độ trễ và RAM của các mô hình trong Bảng 2 trên điện thoại, ghi vào mo_hinh/phieu_do_SV3.csv, rồi chọn một mô hình cho ứng dụng.", "Việc của SV3:")
-        bullet("mục 2 và 3 để biết có những mô hình nào và đưa ảnh vào thế nào; mục 4 để chạy thử trên máy tính; mục 5 là phần đo trên điện thoại (5.3 và 5.4 để lấy số đo, 5.5 để thử nhanh bằng camera qua Edge Impulse).", "Thứ tự đọc:")
+        para("Việc của SV3: cho mô hình chạy trên điện thoại Android, đo nó nhanh và tốn bộ nhớ bao nhiêu, rồi chọn một mô hình cho ứng dụng. Làm lần lượt sáu bước trong Bảng 1; mỗi bước ghi rõ xem mục nào và thế nào là xong.")
+        bang_("Sáu bước SV3 cần làm, theo thứ tự", ["Bước", "Làm gì", "Xem mục", "Xong khi"], [
+            ["1", "Lấy repo về, chạy thử mô hình trên máy tính", "4", "Lệnh đoán ảnh mẫu ra Rotten và lệnh chấm ra đúng accuracy ghi ở mục 4"],
+            ["2", "Thử nhanh bằng camera điện thoại qua mã QR (không bắt buộc, không cần cài gì)", "5.5", "Trang trên điện thoại hiện nhãn khi đưa camera vào quả cà chua"],
+            ["3", "Đo độ trễ và RAM của 4 mô hình ưu tiên 1 bằng công cụ benchmark, với 1 luồng và 4 luồng", "5.2, 5.3", "8 dòng ưu tiên 1 trong phieu_do_SV3.csv có số"],
+            ["4", "Đưa mô hình vào ứng dụng Android của nhóm", "3, 5.4", "Ứng dụng đoán được một ảnh bất kỳ"],
+            ["5", "Cho ứng dụng đoán 12 ảnh mẫu, so với đáp án", "5.6", "Khớp 11/12 hoặc 12/12 với mỗi mô hình ưu tiên 1"],
+            ["6", "Chọn một mô hình cho ứng dụng và gửi kết quả cho SV2", "5.7", "Đã gửi phiếu đo và tên mô hình được chọn"],
+        ], [1.3, 7.2, 1.8, 5.7])
+        bullet("Bước 3 chỉ đo tốc độ, dùng số ngẫu nhiên thay ảnh nên chưa cần quan tâm cách đưa ảnh vào. Bước 4 và 5 mới cần mục 3.")
+        bullet("4 mô hình ưu tiên 1 là các dòng có số 1 ở cột đầu Bảng 3. Các mô hình ưu tiên 2 và 3 chỉ đo khi còn thời gian.")
+        bullet("Kẹt ở bước nào thì chụp màn hình lỗi gửi SV2, đừng tự sửa file mô hình.")
     else:
         bullet("lấy một bộ dữ liệu cà chua khác với bộ nhóm đã dùng để huấn luyện, xếp ảnh về ba lớp Ripe, Rotten, Unripe, chấm các mô hình trên bộ đó bằng một lệnh, rồi gửi lại file kết quả.", "Việc của SV4:")
         bullet("mục 2 để biết có những mô hình nào; mục 4 để chạy thử trên máy tính; mục 5 là phần chấm trên bộ dữ liệu khác. Mục 3 chỉ cần khi bạn tự viết mã đọc ảnh.", "Thứ tự đọc:")
@@ -145,7 +157,7 @@ def viet(AI):
         ["ung_vien_thiet_bi_bien/", f"{len(bang) - 2} mô hình khác để so sánh, kèm thong_tin.json"],
         ["labels.txt", "Thứ tự nhãn: Ripe, Rotten, Unripe"],
         ["chay_thu.py", "Công cụ đoán một ảnh, chấm một thư mục ảnh, đo độ trễ trên máy tính"],
-        ["danh_sach_mo_hinh.csv", "Bảng 2 ở dạng file"],
+        ["danh_sach_mo_hinh.csv", f"Bảng {2 + d} ở dạng file"],
         ["anh_mau/ và anh_mau/dap_an.csv", "12 ảnh mẫu và kết quả đúng của từng mô hình ưu tiên 1, để kiểm tra ứng dụng"],
         ["phieu_do_SV3.csv", "Phiếu để SV3 điền số đo trên điện thoại"],
     ], [7.5, 8.5])
@@ -162,11 +174,31 @@ def viet(AI):
 
     h("3. Quy ước đầu vào và đầu ra")
     if AI == "SV4": para("Công cụ chay_thu.py đã làm sẵn mọi bước dưới đây. Bạn chỉ cần đọc mục này nếu tự viết mã để chạy mô hình.")
-    step("Ảnh màu RGB (không phải BGR). Nếu ảnh có kênh alpha thì bỏ kênh alpha.", "Màu:")
-    step("co ảnh về đúng cạnh mô hình cần (96, 128 hoặc 160) bằng kiểu bilinear. Ảnh không vuông thì cắt vuông ở giữa trước khi co.", "Kích thước:")
-    step("giữ giá trị điểm ảnh 0–255. Không chia cho 255, không trừ trung bình. Việc chuẩn hoá đã nằm trong mô hình.", "Giá trị:")
-    step("với mô hình float32, đưa vào số thực 0–255. Với mô hình int8, đưa vào (điểm ảnh − 128) kiểu int8, tức khoảng −128…127.", "Kiểu số:")
-    step("3 số theo thứ tự Ripe, Rotten, Unripe. Với mô hình int8, đầu ra cũng là int8; xác suất = (giá trị + 128) / 256. Nếu chỉ cần nhãn thì lấy vị trí của số lớn nhất, không cần đổi.", "Đầu ra:")
+    else:
+        para("Mô hình nào cũng cần ảnh được chuẩn bị đúng như mục này. Khác nhau là ai làm việc đó:")
+        bullet("chay_thu.py tự chuẩn bị ảnh, bạn không phải làm gì.", "Chạy trên máy tính (bước 1):")
+        bullet("trang web của Edge Impulse tự chuẩn bị ảnh từ camera.", "Quét mã QR (bước 2):")
+        bullet("công cụ không dùng ảnh thật, nên không có gì để chuẩn bị.", "Đo bằng benchmark (bước 3):")
+        bullet("ứng dụng phải tự chuẩn bị ảnh, cho cả ảnh mẫu lẫn ảnh từ camera. Đây là chỗ bạn cần mục này. Đoạn mã mẫu ở 5.4 đã viết theo đúng quy ước dưới đây; đọc mục này để hiểu nó làm gì và biết tìm lỗi ở đâu khi kết quả sai.", "Ứng dụng Android (bước 4 và 5):")
+    para(f"Tóm tắt: đưa vào một ảnh RGB vuông, giá trị 0–255, đúng cạnh của mô hình; nhận về 3 số ứng với Ripe, Rotten, Unripe. Chỗ duy nhất khác nhau giữa mô hình float32 và int8 là kiểu số, xem Bảng {3 + d}.")
+    h("3.1. Chuẩn bị ảnh (giống nhau cho mọi mô hình)", 2)
+    step("dùng ảnh RGB, không phải BGR. Ảnh có kênh alpha thì bỏ kênh alpha.", "Màu:")
+    step("ảnh không vuông thì cắt một hình vuông ở giữa.", "Cắt:")
+    step(f"co về đúng cạnh mô hình cần (96, 128 hoặc 160, xem cột “Ảnh vào” ở Bảng {2 + d}) bằng kiểu bilinear.", "Co:")
+    step("giữ nguyên giá trị điểm ảnh 0–255. Không chia cho 255, không trừ trung bình, vì phần chuẩn hoá đã nằm trong mô hình.", "Giá trị:")
+    h("3.2. Kiểu số đưa vào và nhận ra", 2)
+    bang_("Khác nhau giữa mô hình float32 và mô hình int8", ["", "Mô hình float32", "Mô hình int8 (kể cả bản _sua)"], [
+        ["Đưa vào", "Số thực, giữ nguyên 0–255", "Số nguyên int8 = điểm ảnh − 128 (khoảng −128…127)"],
+        ["Ví dụ điểm ảnh 200", "200.0", "72"],
+        ["Nhận ra", "3 số thực, là xác suất, tổng bằng 1", "3 số nguyên int8"],
+        ["Đổi ra xác suất", "Không cần đổi", "(giá trị + 128) / 256"],
+        ["Ví dụ đầu ra", "0,00 · 0,88 · 0,12", "−128 · 97 · −98, đổi ra 0,00 · 0,88 · 0,12"],
+    ], [3.4, 5.0, 7.6], size=10.5)
+    h("3.3. Đọc kết quả", 2)
+    bullet("3 số theo đúng thứ tự Ripe, Rotten, Unripe (giống labels.txt). Số lớn nhất là lớp mô hình chọn. Ở ví dụ trên, số thứ hai lớn nhất nên kết quả là Rotten.")
+    bullet("Nếu chỉ cần nhãn thì lấy vị trí của số lớn nhất, không cần đổi ra xác suất.")
+    bullet("Mô hình không có lớp “không phải cà chua”: đưa vật gì vào nó cũng chọn một trong ba lớp. Nếu ứng dụng cần, có thể không hiện nhãn khi xác suất lớn nhất dưới một ngưỡng, ví dụ 0,6.")
+    h("3.4. Làm sai thì thấy gì", 2)
     bang_("Lỗi thường gặp và dấu hiệu", ["Làm sai", "Dấu hiệu"], [
         ["Chia ảnh cho 255", "Mô hình gần như luôn đoán một lớp"],
         ["Đưa 0–255 vào mô hình int8 mà không trừ 128", "Kết quả sai nhiều, ảnh sáng bị bão hoà"],
@@ -212,20 +244,22 @@ def viet(AI):
         h("5.5. Cách C: thử nhanh bằng camera qua Edge Impulse (không cần cài gì)", 2)
         para("SV2 đã đưa các mô hình lên Edge Impulse. Cách này cho chạy mô hình bằng camera điện thoại ngay trong trình duyệt, dùng để thử nhanh và làm bản demo dự phòng. Nó không thay cho Cách A và B: không báo RAM, và độ trễ là của trình duyệt chứ không phải của ứng dụng Android.")
         bang_("Hai project trên Edge Impulse", ["Project", "Có gì", "Dùng khi nào"], [
-            ["Tomato-Nhom09-int8-sua", "Ba impulse, mỗi impulse là một bản int8 đã sửa lớp đầu ra: 96×96, 128×128, 160×160 (đúng các file _int8_sua trong Bảng 2)", "Thử camera với mô hình bạn định chọn"],
+            ["Tomato-Nhom09-int8-sua", "Ba impulse, mỗi impulse là một bản int8 đã sửa lớp đầu ra: 96×96, 128×128, 160×160 (đúng các file _int8_sua trong Bảng 3)", "Thử camera với mô hình bạn định chọn"],
             ["Tomato-Nhom09-CE340", "Năm impulse do Edge Impulse huấn luyện: impulse đầu là cấu hình chính 160×160; bốn impulse còn lại là 96×96, 128×128 và hai cấu hình alpha 0,50", "So sánh, hoặc khi cần mô hình do chính Edge Impulse tạo"],
         ], [4.0, 7.5, 4.5])
-        step("Tạo tài khoản Edge Impulse (miễn phí) rồi gửi tên tài khoản cho SV2 để được thêm vào hai project. Bản miễn phí giới hạn số người cộng tác, nên chỉ cần một tài khoản của SV3.")
-        step("Đăng nhập trên máy tính, mở project Tomato-Nhom09-int8-sua. Ở cột bên trái, bấm vào tên impulse để chọn bản 96×96, 128×128 hoặc 160×160.")
-        step("Vào Deployment, kéo xuống mục Run this model. Dùng điện thoại quét mã QR (hoặc bấm Launch in browser để thử bằng webcam máy tính).")
-        step("Trên điện thoại, chờ trang tải mô hình, cho phép dùng camera, rồi đưa camera vào quả cà chua. Trang hiện nhãn và độ tin cậy.")
-        step("Muốn thử mô hình khác thì quay lại bước 2, chọn impulse khác rồi quét lại mã.")
-        bullet("Trong hai project này chỉ xem và chạy thử. Không bấm Retrain, Save impulse, Delete, không tải thêm dữ liệu lên, vì sẽ ghi đè kết quả SV2 đã báo cáo.")
+        step("Xin SV2 mã QR của mô hình muốn thử (mỗi mô hình một mã). Không cần tài khoản Edge Impulse.")
+        step("Mở camera điện thoại, quét mã, mở đường link hiện ra bằng trình duyệt.")
+        step("Chờ trang tải mô hình, cho phép dùng camera, rồi đưa camera vào quả cà chua. Trang hiện nhãn, độ tin cậy và thời gian mỗi lần đoán.")
+        step("Muốn thử mô hình khác thì quét mã của mô hình đó.")
+        bullet("Trang đoán liên tục theo từng khung hình, không có nút chụp rồi dừng. Muốn giữ kết quả thì chụp màn hình.")
+        bullet("Mô hình chỉ biết ba lớp nên đưa vật gì vào nó cũng trả về một trong ba nhãn, kể cả khi không có cà chua. Đây là giới hạn của mô hình, không phải lỗi của trang.")
+        bullet("Mã QR chứa khoá của project. Không đưa mã vào báo cáo, slide hay nhóm chat chung.")
+        bullet("Nếu SV3 muốn tự đổi mô hình và xem số liệu trên Edge Impulse thì tạo tài khoản miễn phí, gửi tên tài khoản cho SV2 để được thêm vào project. Khi đó chỉ xem và chạy thử: không bấm Retrain model, Save impulse, Delete, không tải thêm dữ liệu lên, vì sẽ ghi đè kết quả SV2 đã báo cáo.")
         bullet("Mỗi lần chỉ chạy được một mô hình và cần mạng để tải trang lần đầu.")
-        bullet("SV2 đã kiểm tra trên trang web rằng Edge Impulse chạy đúng ba file đã sửa (chấm 973 ảnh kiểm tra, kết quả sát với máy tính), nhưng chưa quét mã trên điện thoại nào. Nếu trang không chạy, chụp màn hình gửi SV2.")
+        bullet("SV2 đã kiểm tra trên trang web rằng Edge Impulse chạy đúng ba file đã sửa (chấm 973 ảnh kiểm tra, kết quả sát với máy tính), và đã quét thử một mã trên một điện thoại: trang chạy được mà không cần đăng nhập. Nếu trang không chạy trên máy bạn, chụp màn hình gửi SV2.")
         bullet("Ảnh từ camera khác ảnh trong bộ dữ liệu (nền, ánh sáng, khoảng cách). Nên thử với quả thật trên nền sáng, một quả một lần, quả chiếm phần lớn khung hình, giống cách chụp trong bộ dữ liệu; rồi thử thêm nền khác để biết giới hạn.")
         h("5.6. Kiểm tra kết quả đúng trước khi tin số đo", 2)
-        para("Cho ứng dụng đoán 12 ảnh trong anh_mau/ với từng mô hình ưu tiên 1, so cột du_doan trong dap_an.csv. Phải khớp 12/12 hoặc 11/12 (co ảnh trên Android và trên máy tính khác nhau một chút). Nếu khớp ít hơn, xem Bảng 3.")
+        para("Cho ứng dụng đoán 12 ảnh trong anh_mau/ với từng mô hình ưu tiên 1, so cột du_doan trong dap_an.csv. Phải khớp 12/12 hoặc 11/12 (co ảnh trên Android và trên máy tính khác nhau một chút). Nếu khớp ít hơn, xem Bảng 5 (làm sai thì thấy gì).")
         h("5.7. Gửi lại", 2)
         bullet("File phieu_do_SV3.csv đã điền (mỗi mô hình hai dòng: 1 luồng và 4 luồng).")
         bullet("Nếu đã thử Cách C: vài ảnh chụp màn hình điện thoại khi nhận dạng quả thật, ghi kèm mô hình nào và nền gì.")
@@ -244,7 +278,7 @@ def viet(AI):
         step("Ít nhất 50 ảnh mỗi lớp. Nếu bộ lớn thì dùng hết, hoặc lấy ngẫu nhiên một phần. Không chọn ảnh bằng tay.")
         step("Ghi lại: tên bộ, đường dẫn, tác giả, giấy phép, ngày tải, số ảnh mỗi lớp. Báo cáo cần các thông tin này.")
         h("5.3. Đổi nhãn về ba lớp của nhóm", 2)
-        para("Bộ dữ liệu khác thường đặt tên lớp khác. Đổi về ba lớp của nhóm theo Bảng 4. Trường hợp không có trong bảng thì mở ảnh xem rồi quyết định, và ghi lại cách đổi. Nếu bộ dữ liệu có nhiều ảnh của cùng một quả, ghi thêm số quả của mỗi lớp.")
+        para("Bộ dữ liệu khác thường đặt tên lớp khác. Đổi về ba lớp của nhóm theo Bảng 5. Trường hợp không có trong bảng thì mở ảnh xem rồi quyết định, và ghi lại cách đổi. Nếu bộ dữ liệu có nhiều ảnh của cùng một quả, ghi thêm số quả của mỗi lớp.")
         bang_("Đổi nhãn của bộ dữ liệu khác về ba lớp của nhóm", ["Nhãn trong bộ dữ liệu khác", "Xếp vào"], [
             ["ripe, red, mature, fully ripe", "Ripe"],
             ["unripe, green, immature", "Unripe"],
