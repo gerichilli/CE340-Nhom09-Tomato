@@ -8,3 +8,9 @@ __pycache__/
 # bo goc Tomato v4 (tai lai duoc tu Roboflow) va ket qua tren bo du lieu cu
 /Dataset/
 /HaMi_SV2/luu_tru_bo_cu/
+# bai bao khoa hoc (PDF co ban quyen) - khong dua len
+/Bài báo khoa học/
+# file trung gian lon, chay lai script la co
+/HaMi_SV2/ket_qua/chia_theo_qua/dac_trung.npy
+/HaMi_SV2/ket_qua/go_loi_int8/**/*.weights.h5
+*.log

@@ -116,6 +116,10 @@ bullet(f"Kích thước file: float32 {num(f32['size_kb'])} KB, int8 {num(i8['si
 EI = json.load(open(os.path.join(KQ, "edge_impulse", "ket_qua_edge_impulse.json")))
 RS = json.load(open(os.path.join(KQ, "edge_impulse", "thu_kieu_co_anh.json")))
 bullet(f"Cấu hình được chọn đã chạy lại trên Edge Impulse (project Tomato-Nhom09-CE340): tập Testing đạt {pct(EI['testing']['float32']['accuracy'])} với float32 và {pct(EI['testing']['int8']['accuracy'])} với int8 (mục 6).")
+import muc_cai_thien
+for _t in muc_cai_thien.tom_tat():
+    bullet(_t + " (mục 8)")
+
 
 h("2. Dữ liệu dùng để huấn luyện")
 para(f"Bộ Tomato v4 (Roboflow Universe, CC BY 4.0) ở dạng thư mục gồm {num(clean['tong_goc'], 0)} ảnh 224×224 với 3 nhãn Ripe, Rotten, Unripe, mỗi lớp 2.500 ảnh. "
@@ -232,9 +236,12 @@ figure(os.path.join(KQ, "edge_impulse", "ei_model_testing_int8.jpg"), 14, "Hình
 import muc_thiet_bi_bien
 muc_thiet_bi_bien.them(h, para, bullet, table, caption, figure, muc=7, bang=6, hinh=4)
 
-h("8. Hạn chế và việc còn lại")
+muc_cai_thien.them(h, para, bullet, table, caption, "8. Kiểm chứng bổ sung: chia theo nhóm quả, sửa int8 96×96, kiểm tra nền ảnh", bang=8, muc_con="8.")
+
+h("9. Hạn chế và việc còn lại")
 bullet("Tập kiểm tra vẫn cùng nguồn với tập huấn luyện (Tomato v4). Khả năng tổng quát hoá phải chờ kết quả trên bộ dữ liệu độc lập của SV4.")
-bullet("Trong bộ đã làm sạch, cùng một quả chụp ở góc khác vẫn có thể nằm ở cả tập huấn luyện và tập kiểm tra, và nền ảnh lệch theo lớp (mục 2). Chưa rà bằng mắt toàn bộ nhãn.")
+bullet("Các bảng ở mục 5 đến 7 dùng cách chia theo ảnh, trong đó cùng một quả chụp ở góc khác có thể nằm ở cả hai tập; con số thực tế hơn nằm ở mục 8. Mô hình có phụ thuộc nền ảnh (mục 8.3). Chưa rà bằng mắt toàn bộ nhãn.")
+bullet("Cách sửa int8 ở mục 8.2 chưa được chạy trên Edge Impulse và chưa thay cho mô hình đã bàn giao.")
 bullet("RAM và độ trễ trên điện thoại chưa đo (phần của SV3). Độ trễ trong Bảng 3 đo trên máy tính nên không dùng để kết luận cho điện thoại.")
 bullet("Bảy cấu hình ở Bảng 2 mới chạy một seed; khảo sát ở mục 7 chạy 3 seed nhưng chênh lệch dưới 1 điểm vẫn chưa chắc chắn.")
 

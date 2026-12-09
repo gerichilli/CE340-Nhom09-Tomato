@@ -606,7 +606,7 @@ table(["Cách lượng tử hoá", "Giả thuyết được kiểm tra", "Mobile
 caption("Bảng 15. Accuracy trên tập kiểm định với bốn cách lượng tử hoá (seed 42)")
 step("Tăng ảnh hiệu chỉnh từ 300 lên 1.500 không cải thiện. Loại giả thuyết thiếu ảnh hiệu chỉnh.")
 step("Chỉ lượng tử hoá trọng số thì accuracy gần như giữ nguyên. Vậy lỗi không nằm ở trọng số, mà ở các giá trị trung gian (kích hoạt) giữa các lớp.")
-step(f"Cho kích hoạt 16 bit: MobileNetV3 lên lại {pct(_a['kich_hoat_16bit_trong_so_8bit'], 0)}, khớp với giả thuyết trên. Nhưng MobileNetV2 96×96 vẫn chỉ {pct(_b['kich_hoat_16bit_trong_so_8bit'], 0)}, nên với cấu hình này còn nguyên nhân khác mà mình chưa tìm ra.")
+step(f"Cho kích hoạt 16 bit: MobileNetV3 lên lại {pct(_a['kich_hoat_16bit_trong_so_8bit'], 0)}, khớp với giả thuyết trên. Nhưng MobileNetV2 96×96 vẫn chỉ {pct(_b['kich_hoat_16bit_trong_so_8bit'], 0)}, nên với cấu hình này còn nguyên nhân khác; Bước 12 tìm tiếp theo từng tầng và sửa được.")
 nhan("Giới hạn của phần này:", "Chẩn đoán chỉ chạy một seed trên hai cấu hình. Đủ để loại hai giả thuyết, chưa đủ để khẳng định nguyên nhân gốc.")
 tu_kiem([f"Nhớ kết luận chính: {len(_dat)}/12 cấu hình đạt, đều là MobileNetV2; MobileNetV3 Small int8 chỉ {_v3i}.", "Giải thích được vì sao phải chạy nhiều seed.", "Nói được phần nào của chẩn đoán đã chắc và phần nào chưa."])
 
@@ -658,6 +658,18 @@ nhan("Nguyên tắc khi viết phần kết quả:", "")
 bullet("Mỗi con số phải chỉ ra được nó nằm trong file nào của ket_qua/.")
 bullet("Nói rõ số đo trên tập nào (kiểm định hay kiểm tra) và của phiên bản nào (float32 hay int8).")
 bullet("Viết cả phần hạn chế. Một báo cáo nói rõ điểm yếu của dữ liệu đáng tin hơn một báo cáo chỉ có con số đẹp.")
+
+# ============================================================
+import muc_cai_thien
+muc_cai_thien.them(h, para, bullet, table, caption, "Bước 12 – Kiểm chứng bổ sung sau khi đối chiếu với bài báo", bang=18, muc_con="12.")
+nhan("Chạy thế nào:", "Sáu script 12 đến 17, theo thứ tự. Bước 13 và 15 huấn luyện nhiều lần nên mất khoảng một giờ.")
+code("""$P 12_chia_theo_qua.py                         # gom nhóm, ghi chia_G.csv và chia_K.csv
+$P 13_huan_luyen_chia_theo_qua.py              # C5 trên 3 cách chia x 3 seed
+$P 14_go_loi_int8_tung_tang.py V2a035_96       # rồi chạy lại với V2a035_160
+$P 15_sua_int8_96.py V2a035_96 V2a035_160      # huấn luyện lại lớp đầu ra
+$P 16_grad_cam_va_nen.py                       # Grad-CAM, che ảnh, đổi nền
+$P 17_viet_doi_chieu_va_cai_thien.py           # file Word có hình""")
+tu_kiem(["Giải thích được vì sao chia theo ảnh cho con số cao hơn chia theo nhóm quả.", "Nói được lỗi int8 ở 96×96 nằm ở đâu và cách sửa là gì.", "Nêu được hai bằng chứng cho thấy mô hình có dùng nền ảnh."])
 
 # ============================================================
 h("Nếu phải làm lại từ đầu: thứ tự lệnh")
@@ -717,13 +729,13 @@ for k, v in [
     bullet(v, k + ":")
 
 h("Những gì chưa làm và phải nói thật khi báo cáo")
-bullet("Tập kiểm tra cùng nguồn với tập huấn luyện và còn ảnh cùng quả ở hai tập; accuracy thật với quả mới chưa biết, chờ SV4.")
-bullet("Chưa kiểm tra mô hình có dựa vào nền ảnh hay không.")
+bullet("Các bước 5 đến 9 dùng cách chia theo ảnh; con số thực tế hơn ở Bước 12. Vẫn chưa có tập kiểm tra độc lập do nhóm tự chụp (chờ SV4).")
+bullet("Mô hình có dựa vào nền ảnh (Bước 12); chưa huấn luyện lại với tăng cường nền.")
 bullet("Chưa rà toàn bộ nhãn bằng mắt, chưa xem có hệ thống các ảnh bị đoán sai.")
 bullet("Chưa đo RAM và độ trễ trên điện thoại (SV3).")
 bullet("Bảy cấu hình ở Bước 5 mỗi cấu hình chỉ chạy một seed.")
 bullet("Trên Edge Impulse chỉ chạy một cấu hình; chưa chạy 96×96 ở đó để xác nhận hiện tượng int8 tụt.")
-bullet("Chưa tìm ra nguyên nhân gốc vì sao MobileNetV2 0,35 ảnh 96×96 tụt mạnh khi lượng tử hoá.")
+bullet("Đã khoanh được lỗi int8 ở 96×96 vào các tầng đầu và sửa được (Bước 12), nhưng chưa rõ vì sao riêng kích thước này bị nặng; chưa so với QAT.")
 
 out = os.path.join(HERE, "Nhom09_SV2_HaMi_Huong_dan_tung_buoc.docx")
 doc.save(out); print("Da luu:", out)

@@ -1,0 +1,71 @@
+{
+ "val_float": 0.9620123203285421,
+ "val_int8_het": 0.9281314168377823,
+ "so_tang": 72,
+ "giu_float": {
+  "1 tang dau": {
+   "so_tang": 1,
+   "val": 0.9281314168377823
+  },
+  "2 tang dau": {
+   "so_tang": 2,
+   "val": 0.9322381930184805
+  },
+  "3 tang dau": {
+   "so_tang": 3,
+   "val": 0.9301848049281314
+  },
+  "5 tang dau": {
+   "so_tang": 5,
+   "val": 0.9281314168377823
+  },
+  "10 tang dau": {
+   "so_tang": 10,
+   "val": 0.9537987679671458
+  },
+  "20 tang dau": {
+   "so_tang": 20,
+   "val": 0.9640657084188912
+  },
+  "1 tang cuoi": {
+   "so_tang": 1,
+   "val": 0.9281314168377823
+  },
+  "2 tang cuoi": {
+   "so_tang": 2,
+   "val": 0.9271047227926078
+  },
+  "3 tang cuoi": {
+   "so_tang": 3,
+   "val": 0.9281314168377823
+  },
+  "5 tang cuoi": {
+   "so_tang": 5,
+   "val": 0.9291581108829569
+  },
+  "10 tang cuoi": {
+   "so_tang": 10,
+   "val": 0.9219712525667351
+  },
+  "20 tang cuoi": {
+   "so_tang": 20,
+   "val": 0.9271047227926078
+  },
+  "1 tang sai so lon nhat": {
+   "so_tang": 1,
+   "val": 0.9240246406570842
+  },
+  "3 tang sai so lon nhat": {
+   "so_tang": 3,
+   "val": 0.9219712525667351
+  },
+  "5 tang sai so lon nhat": {
+   "so_tang": 5,
+   "val": 0.9188911704312115
+  },
+  "10 tang sai so lon nhat": {
+   "so_tang": 10,
+   "val": 0.9342915811088296
+  }
+ }
+}

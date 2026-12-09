@@ -57,9 +57,38 @@ Môi trường: Python 3.11, TensorFlow 2.16.2 (`~/.venvs/ce340`). Seed cố đ�
 
 - 5 trên 12 cấu hình có bản int8 đạt 90% ở cả 3 seed, tất cả là MobileNetV2.
 - MobileNetV3 Small (cả bản minimalistic): float32 94–98%, int8 chỉ còn 57–76%.
-- MobileNetV2 0,35 ảnh 96×96: int8 67–73% ở cả 3 seed; ảnh 128×128 đạt 94,5% với ít hơn 36% phép tính so với 160×160.
+- MobileNetV2 0,35 ảnh 96×96: int8 67–73% ở cả 3 seed (sửa được lên khoảng 97% bằng cách huấn luyện lại lớp đầu ra, xem mục cuối); ảnh 128×128 đạt 94,5% với ít hơn 36% phép tính so với 160×160.
 - Độ trễ đo trên CPU máy tính và RAM là ước tính; số trên điện thoại do SV3 đo.
 
 ## Cách chọn cấu hình chính
 
 Tiêu chí là accuracy kiểm định của phiên bản yếu hơn (int8). Trong các cấu hình cách điểm cao nhất không quá 1 điểm phần trăm, chọn cấu hình đơn giản nhất (không fine-tune trước). Trên bộ của SV1, C6 (có fine-tune) cao nhất nhưng C5 chỉ kém 0,6 điểm nên C5 được chọn; xem `ket_qua/huan_luyen/cach_chon.json`. Mô hình C6 vẫn có trong `ket_qua/huan_luyen/C6/`.
+
+## Đối chiếu với bài báo và ba cải thiện (09/12)
+
+| File | Việc |
+|---|---|
+| `12_chia_theo_qua.py` | Gom ảnh thành nhóm (cùng quả) bằng đặc trưng ImageNet, ghi hai cách chia mới: G (nhóm ảnh gần giống) và K (theo cụm) |
+| `13_huan_luyen_chia_theo_qua.py` | Huấn luyện lại C5 trên 3 cách chia × 3 seed |
+| `14_go_loi_int8_tung_tang.py` | Đo sai số int8 từng tầng, thử giữ một số tầng ở dạng số thực |
+| `15_sua_int8_96.py` | Sửa bản int8: huấn luyện lại lớp đầu ra trên đặc trưng của mạng nền int8 |
+| `16_grad_cam_va_nen.py` | Grad-CAM, che viền/giữa ảnh, đổi màu nền |
+| `17_viet_doi_chieu_va_cai_thien.py` | Xuất `Nhom09_SV2_HaMi_Doi_chieu_bai_bao_va_cai_thien.docx` |
+
+Kết quả nằm ở `ket_qua/chia_theo_qua/`, `ket_qua/go_loi_int8/`, `ket_qua/grad_cam/`.
+Thứ tự chạy: 12 → 13 → 14 (V2a035_96, V2a035_160) → 15 → 16 → 17, rồi chạy lại 04, 05, 11 để ba file Word cũ lấy số mới (`muc_cai_thien.py` là mục dùng chung).
+
+Kết quả chính (trung bình 3 seed, tập kiểm tra):
+
+| | float32 | int8 |
+|---|---|---|
+| C5, chia theo ảnh (cách đang dùng) | 97,9% | 95,8% |
+| C5, chia theo nhóm ảnh gần giống (G) | 96,1% | 95,4% |
+| C5, chia theo cụm (K, khó nhất) | 92,5% | 90,3% |
+| MobileNetV2 0,35 96×96, trước → sau khi sửa lớp đầu ra | 95,8% | 70,6% → 97,0% |
+
+Mô hình có phụ thuộc nền ảnh: đổi nền sáng sang nền đỏ làm accuracy trên 165 ảnh thử từ 98,8% còn 72,1%.
+
+Chưa làm: tập kiểm tra tự chụp, tăng cường nền, so với QAT, chạy cách sửa trên Edge Impulse. Mô hình bàn giao trong `mo_hinh/` chưa đổi.
+
+Thư mục `Bài báo khoa học/` (PDF) không đưa lên git.

@@ -1,0 +1,140 @@
+{
+ "0.9": {
+  "Ripe": {
+   "so_nhom": 789,
+   "nhom_1_anh": 575,
+   "nhom_lon_nhat": 970,
+   "val_test_co_ban_trong_train": 563,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 1192,
+   "nhom_1_anh": 908,
+   "nhom_lon_nhat": 248,
+   "val_test_co_ban_trong_train": 417,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 890,
+   "nhom_1_anh": 736,
+   "nhom_lon_nhat": 136,
+   "val_test_co_ban_trong_train": 223,
+   "val_test_tong": 477
+  }
+ },
+ "0.85": {
+  "Ripe": {
+   "so_nhom": 178,
+   "nhom_1_anh": 114,
+   "nhom_lon_nhat": 2206,
+   "val_test_co_ban_trong_train": 713,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 545,
+   "nhom_1_anh": 422,
+   "nhom_lon_nhat": 812,
+   "val_test_co_ban_trong_train": 597,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 394,
+   "nhom_1_anh": 298,
+   "nhom_lon_nhat": 569,
+   "val_test_co_ban_trong_train": 377,
+   "val_test_tong": 477
+  }
+ },
+ "0.8": {
+  "Ripe": {
+   "so_nhom": 32,
+   "nhom_1_anh": 20,
+   "nhom_lon_nhat": 2443,
+   "val_test_co_ban_trong_train": 742,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 319,
+   "nhom_1_anh": 259,
+   "nhom_lon_nhat": 1933,
+   "val_test_co_ban_trong_train": 642,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 131,
+   "nhom_1_anh": 98,
+   "nhom_lon_nhat": 1322,
+   "val_test_co_ban_trong_train": 444,
+   "val_test_tong": 477
+  }
+ },
+ "0.75": {
+  "Ripe": {
+   "so_nhom": 2,
+   "nhom_1_anh": 1,
+   "nhom_lon_nhat": 2487,
+   "val_test_co_ban_trong_train": 746,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 169,
+   "nhom_1_anh": 148,
+   "nhom_lon_nhat": 2202,
+   "val_test_co_ban_trong_train": 677,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 26,
+   "nhom_1_anh": 18,
+   "nhom_lon_nhat": 1542,
+   "val_test_co_ban_trong_train": 469,
+   "val_test_tong": 477
+  }
+ },
+ "0.7": {
+  "Ripe": {
+   "so_nhom": 1,
+   "nhom_1_anh": 0,
+   "nhom_lon_nhat": 2488,
+   "val_test_co_ban_trong_train": 746,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 48,
+   "nhom_1_anh": 46,
+   "nhom_lon_nhat": 2366,
+   "val_test_co_ban_trong_train": 709,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 5,
+   "nhom_1_anh": 4,
+   "nhom_lon_nhat": 1587,
+   "val_test_co_ban_trong_train": 474,
+   "val_test_tong": 477
+  }
+ },
+ "0.65": {
+  "Ripe": {
+   "so_nhom": 1,
+   "nhom_1_anh": 0,
+   "nhom_lon_nhat": 2488,
+   "val_test_co_ban_trong_train": 746,
+   "val_test_tong": 746
+  },
+  "Rotten": {
+   "so_nhom": 14,
+   "nhom_1_anh": 13,
+   "nhom_lon_nhat": 2401,
+   "val_test_co_ban_trong_train": 719,
+   "val_test_tong": 724
+  },
+  "Unripe": {
+   "so_nhom": 2,
+   "nhom_1_anh": 1,
+   "nhom_lon_nhat": 1590,
+   "val_test_co_ban_trong_train": 476,
+   "val_test_tong": 477
+  }
+ }
+}

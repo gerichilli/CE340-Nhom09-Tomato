@@ -120,8 +120,11 @@ bullet(f"MobileNetV2 với ảnh 160×160, alpha 0,35 đạt mục tiêu của �
 bullet(f"Với ảnh 96×96 và alpha 0,35 (cấu hình mặc định của Edge Impulse), bản float32 vẫn đạt {_f96} nhưng bản int8 tụt còn {_i96}. Đây là lý do chọn ảnh 160×160.")
 bullet("Lỗi còn lại gần như chỉ nằm ở cặp Ripe và Rotten. Lớp Unripe hầu như không bị nhầm.")
 bullet(f"Bản int8 nhỏ hơn float32 khoảng {num(f32['size_kb'] / i8['size_kb'])}–{num(EIL['float32']['size_kb'] / EIL['int8']['size_kb'])} lần; accuracy kém float32 {_tut_may} điểm phần trăm trên máy tính và {_tut_ei} điểm trên Edge Impulse.")
-bullet("Tập kiểm tra vẫn chứa ảnh của những quả đã có trong tập huấn luyện (chụp góc khác), nên các con số trên cao hơn khả năng thật với quả mới (mục 3.3).")
+bullet("Tập kiểm tra vẫn chứa ảnh của những quả đã có trong tập huấn luyện (chụp góc khác), nên các con số trên cao hơn khả năng thật với quả mới (mục 3.3); mục 8 đo lại bằng cách chia theo nhóm quả.")
 bullet(f"Khảo sát bổ sung cho thiết bị biên (mục 7): trong 12 cấu hình × 3 seed, {len(_dat)} cấu hình có bản int8 đạt 90% ở cả 3 seed, tất cả là MobileNetV2. MobileNetV3 Small float32 đạt {_v3f} nhưng int8 chỉ còn {_v3i}. MobileNetV2 0,35 ảnh 128×128 là lựa chọn nhẹ hơn cấu hình đang dùng mà int8 vẫn đạt {pct(_tb['V2a035_128']['test_int8_tb'], 1)}.")
+import muc_cai_thien
+for _t in muc_cai_thien.tom_tat():
+    bullet(_t + " (mục 8)")
 bullet("Chưa làm: đo RAM và độ trễ trên điện thoại (SV3), đánh giá trên bộ dữ liệu độc lập (SV4), rà nhãn bằng mắt.")
 
 h("2. Nhiệm vụ của SV2 và tình trạng")
@@ -270,26 +273,31 @@ bullet("Các nghiên cứu nhóm đã khảo sát trong đề cương báo 95–
 import muc_thiet_bi_bien
 muc_thiet_bi_bien.them(h, para, lambda t: bullet(t), table, caption, figure, muc=7, bang=8, hinh=5, doc_lai=True)
 
-h("8. Câu hỏi có thể gặp khi báo cáo")
+muc_cai_thien.them(h, para, lambda t: bullet(t), table, caption, "8. Kiểm chứng bổ sung: chia theo nhóm quả, sửa int8 96×96, kiểm tra nền ảnh", bang=10, muc_con="8.")
+_C, _S, _G, _N = muc_cai_thien.so_lieu(); _p1 = muc_cai_thien.pct
+
+h("9. Câu hỏi có thể gặp khi báo cáo")
 for q, a in [
     (f"Vì sao số ảnh giảm từ {num(clean['tong_goc'], 0)} xuống {num(clean['tong_sach'], 0)}?", f"Vì SV1 bỏ {num(clean['tong_goc'] - clean['tong_sach'], 0)} ảnh trùng hoặc gần trùng. Giữ chúng lại sẽ làm kết quả trên tập kiểm tra đẹp giả."),
     ("Vì sao đổi bộ dữ liệu giữa chừng?", "Bộ đầu là mình tự làm sạch để không phải chờ. Khi SV1 giao bộ chính thức, mình kiểm tra lại, thấy hai bộ tương đương về chất lượng, nên chuyển sang bộ của SV1 để cả nhóm dùng chung một bộ, và huấn luyện lại toàn bộ."),
     ("Vì sao không dùng luôn cách chia train/valid/test có sẵn của Roboflow?", "Vì cách chia đó để ảnh trùng và gần trùng nằm ở cả tập huấn luyện và tập kiểm tra."),
-    ("Vì sao chọn ảnh 160×160 mà không phải 96×96 cho nhẹ?", f"Kích thước file hai bên gần như bằng nhau (cùng alpha 0,35). Ở 96×96 bản int8 chỉ còn {_i96}, ở 160×160 là {pct(R['C5']['test_acc_int8'], 0)}."),
+    ("Vì sao chọn ảnh 160×160 mà không phải 96×96 cho nhẹ?", f"Kích thước file hai bên gần như bằng nhau (cùng alpha 0,35). Ở 96×96 bản int8 chỉ còn {_i96}, ở 160×160 là {pct(R['C5']['test_acc_int8'], 0)}. Sau đó mình tìm được cách sửa bản 96×96 (mục 8.2, lên {_p1(_S['V2a035_96']['test_int8_sau_tb'])}), nhưng mô hình đã bàn giao vẫn là 160×160."),
     ("Int8 kém float32 bao nhiêu, có đáng không?", f"Kém {_tut_may} điểm trên máy tính và {_tut_ei} điểm trên Edge Impulse; đổi lại file nhỏ hơn 2,6–2,8 lần và Edge Impulse ước tính RAM giảm từ 1,1 MB xuống 400 KB."),
     ("Dữ liệu lệch lớp thì xử lý thế nào?", "Dùng trọng số lớp (Auto-weight classes trên Edge Impulse). Kết quả cho thấy lớp ít ảnh nhất (Unripe) vẫn có recall cao nhất."),
-    ("Kết quả 97% có chắc dùng được ngoài thực tế không?", "Chưa chắc. Tập kiểm tra cùng nguồn Tomato v4, có ảnh của những quả đã xuất hiện trong tập huấn luyện ở góc chụp khác, và nền ảnh lệch theo lớp. Phải chờ kết quả trên bộ dữ liệu độc lập của SV4 và thử camera thật của SV3."),
+    ("Kết quả 97% có chắc dùng được ngoài thực tế không?", f"Chưa chắc. Khi chia lại để cùng một quả không nằm ở hai tập, float32 còn {_p1(_C['G']['test_float32_tb'])}, và với cách chia khó nhất là {_p1(_C['K']['test_float32_tb'])} (mục 8.1). Mô hình cũng phụ thuộc nền ảnh (mục 8.3). Phải chờ kết quả trên bộ dữ liệu độc lập của SV4 và thử camera thật của SV3."),
+    ("Mô hình nhìn vào quả hay nhìn vào nền?", f"Chủ yếu nhìn vào quả: {_p1(_N['grad_cam']['ti_le_chu_y_o_giua'], 0)} sự chú ý theo Grad-CAM nằm ở vùng giữa ảnh. Nhưng nó vẫn dùng nền: đổi nền sáng sang nền đỏ làm accuracy từ {_p1(_N['doi_nen']['ket_qua']['goc (trang)']['accuracy'])} còn {_p1(_N['doi_nen']['ket_qua']['do']['accuracy'])}."),
     ("Vì sao không dùng MobileNetV3 cho mới hơn?", f"Đã thử MobileNetV3 Small. Bản float32 đạt {_v3f} nhưng bản int8, là bản chạy trên thiết bị biên, chỉ còn {_v3i}. MobileNetV2 giữ được accuracy sau lượng tử hoá."),
-    ("Hướng mới của đề tài so với tài liệu tham khảo là gì?", "Chọn mô hình theo ràng buộc của thiết bị biên: so float32 với int8 trên nhiều kiến trúc, kích thước ảnh và nhiều seed, kèm chi phí tính toán. Các bài trong đề cương chỉ báo accuracy float32 trên máy chủ."),
+    ("Hướng mới của đề tài so với tài liệu tham khảo là gì?", "Chọn mô hình theo ràng buộc của thiết bị biên: so float32 với int8 trên nhiều kiến trúc, kích thước ảnh và nhiều seed, kèm chi phí tính toán. Ngoài ra nhóm khoanh được lỗi int8 ở ảnh 96×96 vào các tầng đầu, chỉ ra lỗi có hướng (Ripe thành Rotten) và sửa được bằng cách chỉ huấn luyện lại lớp đầu ra. Việc MobileNet dễ mất accuracy khi lượng tử hoá thì đã được biết từ trước (Krishnamoorthi 2018; Nagel 2021), nên điểm mới ở mức ứng dụng, không phải phương pháp mới."),
     ("Vì sao phải huấn luyện cả trên máy tính lẫn Edge Impulse?", "Máy tính để thử nhanh nhiều cấu hình và giữ số liệu chi tiết; Edge Impulse là công cụ chính theo đề cương và cho ước tính RAM, flash, độ trễ."),
 ]:
     p = doc.add_paragraph(); p.add_run("Hỏi: " + q).bold = True; p.paragraph_format.space_after = Pt(0)
     para("Đáp: " + a)
 
-h("9. Hạn chế và việc còn lại")
+h("10. Hạn chế và việc còn lại")
 bullet("Tập kiểm tra cùng nguồn với tập huấn luyện; chưa có kết quả trên bộ dữ liệu độc lập (SV4).")
-bullet("Trong bộ đã làm sạch, cùng một quả chụp góc khác vẫn nằm ở cả tập huấn luyện và tập kiểm tra; accuracy vì vậy cao hơn khả năng thật với quả mới. Muốn khắc phục phải chia tập theo từng quả, việc này cần bàn với SV1.")
-bullet("Nền ảnh lệch theo lớp (lớp Ripe không có ảnh nền trắng). Chưa kiểm tra mô hình có dựa vào nền hay không.")
+bullet("Các bảng ở mục 4 đến 7 dùng cách chia theo ảnh nên cao hơn khả năng thật với quả mới. Mục 8.1 đã đo lại bằng cách chia theo nhóm quả, nhưng nhóm được gom bằng độ giống của ảnh chứ không có mã quả; bộ dữ liệu chung của nhóm vẫn là cách chia của SV1.")
+bullet("Nền ảnh lệch theo lớp và mô hình có dựa vào nền (mục 8.3). Chưa huấn luyện lại với tăng cường nền để khắc phục.")
+bullet("Cách sửa int8 96×96 (mục 8.2) chưa so với QAT, chưa chạy trên Edge Impulse, chưa thay cho mô hình đã bàn giao.")
 bullet("Chưa rà bằng mắt toàn bộ nhãn.")
 bullet("Chưa đo RAM, độ trễ trên điện thoại (SV3).")
 bullet("Bảy cấu hình ở Bảng 3 chỉ chạy một seed; khảo sát ở mục 7 chạy 3 seed, chênh lệch dưới 1 điểm giữa các cấu hình vẫn chưa chắc chắn.")
@@ -297,7 +305,7 @@ bullet("Trên Edge Impulse mới chạy một cấu hình (160×160, alpha 0,35)
 bullet("Tập kiểm định trên Edge Impulse do nền tảng tách ngẫu nhiên, không theo nhóm ảnh như trên máy tính.")
 bullet("Trên Edge Impulse chạy cấu hình C5 (không fine-tune); cấu hình C6 có fine-tune chưa chạy ở đó.")
 
-h("10. File nằm ở đâu")
+h("11. File nằm ở đâu")
 table(["File hoặc thư mục (trong Project/)", "Nội dung"], [
     ["Dataset_clean/", "Bộ dữ liệu do SV1 làm sạch, đã chia train / val / test, kèm manifest.csv và summary.json"],
     ["HaMi_SV2/mo_hinh/", "Hai file .tflite huấn luyện trên máy tính + labels.txt"],
@@ -308,7 +316,9 @@ table(["File hoặc thư mục (trong Project/)", "Nội dung"], [
     ["HaMi_SV2/Nhom09_SV2_HaMi_Phan_huan_luyen.docx", "Phần huấn luyện viết theo kiểu báo cáo, có nội dung điền báo cáo tuần"],
     ["HaMi_SV2/mo_hinh/ung_vien_thiet_bi_bien/", "Bốn mô hình ứng viên cho SV3 đo trên điện thoại + thong_tin.json"],
     ["HaMi_SV2/ket_qua/thiet_bi_bien/", "Số liệu 36 lần huấn luyện, bảng tổng hợp, hai đồ thị, kết quả chẩn đoán int8"],
-    ["HaMi_SV2/01…09_*.py", "Các script để chạy lại từng bước"],
+    ["HaMi_SV2/ket_qua/chia_theo_qua/, go_loi_int8/, grad_cam/", "Kết quả của mục 8: cách chia theo nhóm quả, gỡ lỗi và sửa int8, Grad-CAM và đổi nền"],
+    ["HaMi_SV2/Nhom09_SV2_HaMi_Doi_chieu_bai_bao_va_cai_thien.docx", "Đối chiếu với bài báo và ba cải thiện, có hình"],
+    ["HaMi_SV2/01…17_*.py", "Các script để chạy lại từng bước"],
     ["Edge Impulse: project Tomato-Nhom09-CE340", "Dữ liệu, impulse, mô hình đã huấn luyện"],
 ], [8.2, 8.0], size=10.5)
 para("Lưu ý: file HaMi_SV2/.env chứa API key của project Edge Impulse, không gửi file này cho người khác và không đưa lên GitHub.", italic=True)
