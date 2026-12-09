@@ -1,0 +1,104 @@
+{
+ "ghi_chu": "Nam cau hinh ban giao cho SV3, huan luyen tren Edge Impulse (moi cau hinh mot impulse, impulse 1 giu nguyen tu 30/11). ei.test_*: so Edge Impulse bao tren 973 anh Testing (du doan duoi 0,6 tinh la sai). may_lai: file tflite tai tu Edge Impulse cham lai tren may (bilinear, argmax).",
+ "ngay": "2026-12-09",
+ "project": "Tomato-Nhom09-CE340",
+ "project_id": 1177209,
+ "n_test": 973,
+ "cai_dat": "ảnh RGB co kiểu squash, Transfer Learning (Images), không có lớp Dense cuối, dropout 0,1, 20 epoch và 10 epoch tinh chỉnh do Edge Impulse tự thêm, learning rate 0,0005, tăng cường dữ liệu, tự cân trọng số lớp, tách 20% làm tập kiểm định",
+ "cau_hinh": [
+  {
+   "ma": "V2a035_160",
+   "impulse": 1,
+   "alpha": 0.35,
+   "anh": 160,
+   "mo_hinh_ei": "MobileNetV2 160x160 0.35",
+   "gan_dung": null,
+   "ei": {
+    "val_f32": 0.9918,
+    "val_int8": 0.962,
+    "test_f32": 0.9733,
+    "test_int8": 0.9455
+   },
+   "may_lai": {
+    "f32": 0.9774,
+    "int8": 0.9692
+   }
+  },
+  {
+   "ma": "V2a035_128",
+   "impulse": 4,
+   "alpha": 0.35,
+   "anh": 128,
+   "mo_hinh_ei": "MobileNetV2 160x160 0.35, anh vao 128",
+   "gan_dung": "trong so 160x160",
+   "ei": {
+    "val_f32": 0.9792,
+    "val_int8": 0.9565,
+    "test_f32": 0.9733,
+    "test_int8": 0.9455
+   },
+   "may_lai": {
+    "f32": 0.962,
+    "int8": 0.9589
+   }
+  },
+  {
+   "ma": "V2a035_96",
+   "impulse": 2,
+   "alpha": 0.35,
+   "anh": 96,
+   "mo_hinh_ei": "MobileNetV2 96x96 0.35",
+   "gan_dung": null,
+   "ei": {
+    "val_f32": 0.9828,
+    "val_int8": 0.6966,
+    "test_f32": 0.9661,
+    "test_int8": 0.6536
+   },
+   "may_lai": {
+    "f32": 0.9599,
+    "int8": 0.6578
+   }
+  },
+  {
+   "ma": "V2a050_160",
+   "impulse": 3,
+   "alpha": 0.5,
+   "anh": 160,
+   "mo_hinh_ei": "MobileNetV2 160x160 0.5",
+   "gan_dung": null,
+   "ei": {
+    "val_f32": 0.9864,
+    "val_int8": 0.9601,
+    "test_f32": 0.9805,
+    "test_int8": 0.9455
+   },
+   "may_lai": {
+    "f32": 0.9846,
+    "int8": 0.9651
+   }
+  },
+  {
+   "ma": "V2a050_96",
+   "impulse": 5,
+   "alpha": 0.5,
+   "anh": 96,
+   "mo_hinh_ei": "MobileNetV2 160x160 0.5, anh vao 96",
+   "gan_dung": "trong so 160x160",
+   "ei": {
+    "val_f32": 0.9855,
+    "val_int8": 0.9665,
+    "test_f32": 0.9815,
+    "test_int8": 0.9445
+   },
+   "may_lai": {
+    "f32": 0.9733,
+    "int8": 0.9435
+   }
+  }
+ ],
+ "nhan_xet": [
+  "Bốn cấu hình còn lại có bản int8 trên 90% ở cả hai bên: Edge Impulse báo khoảng 94,5% cho cả bốn, máy tính 93,6%–97,8%. Kết luận rằng chỉ riêng 96×96 với alpha 0,35 không dùng được ở dạng int8 giống nhau trên hai công cụ.",
+  "Thứ hạng giữa bốn cấu hình đạt thì không giống nhau. Trên máy tính, alpha 0,50 ảnh 160×160 có int8 cao nhất (97,8%); trên Edge Impulse bản int8 của nó (94,5% theo Edge Impulse, 96,5% khi chấm lại trên máy) không hơn các cấu hình khác. Mỗi cấu hình trên Edge Impulse chỉ chạy một lần, nên chưa nói được chênh lệch này do công cụ hay do ngẫu nhiên."
+ ]
+}

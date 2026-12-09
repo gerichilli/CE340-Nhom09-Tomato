@@ -116,7 +116,8 @@ bullet(f"Kích thước file: float32 {num(f32['size_kb'])} KB, int8 {num(i8['si
 EI = json.load(open(os.path.join(KQ, "edge_impulse", "ket_qua_edge_impulse.json")))
 RS = json.load(open(os.path.join(KQ, "edge_impulse", "thu_kieu_co_anh.json")))
 bullet(f"Cấu hình được chọn đã chạy lại trên Edge Impulse (project Tomato-Nhom09-CE340): tập Testing đạt {pct(EI['testing']['float32']['accuracy'])} với float32 và {pct(EI['testing']['int8']['accuracy'])} với int8 (mục 6).")
-import muc_cai_thien
+import muc_cai_thien, muc_edge_impulse
+bullet(muc_edge_impulse.tom_tat() + " (Phụ lục C)")
 for _t in muc_cai_thien.tom_tat():
     bullet(_t + " (mục 8)")
 
@@ -181,7 +182,7 @@ NHAN_XET_CAU_HINH = [
     f"Tăng kích thước ảnh lên 160×160 (C5, C6) thì int8 chỉ còn kém float32 {num(100 * (float(R['C5']['test_acc_f32']) - float(R['C5']['test_acc_int8'])))} và {num(100 * (float(R['C6']['test_acc_f32']) - float(R['C6']['test_acc_int8'])))} điểm phần trăm. Tăng alpha lên 0,5 ở ảnh 96×96 (C7) cũng giữ được int8 ở {pct(R['C7']['test_acc_int8'], 1)} nhưng file lớn hơn khoảng 1,5 lần.",
     "Kích thước ảnh đầu vào vì vậy là tham số quyết định với bản int8 trên bộ dữ liệu này. Nguyên nhân chính xác chưa được kiểm chứng; nhóm đã loại trừ lỗi công cụ (các phép tích chập đã lượng tử theo kênh, BatchNorm đã gộp, đổi cách chuẩn hoá đầu vào, số ảnh hiệu chỉnh và kiểu lớp đầu ra đều cho kết quả tương tự).",
     f"Tiêu chí chọn là accuracy kiểm định của phiên bản yếu hơn (int8). {CC['diem_cao_nhat']} có điểm cao nhất ({pct(CC['diem'][CC['diem_cao_nhat']], 1)}), {B} thấp hơn {num(100 * (CC['diem'][CC['diem_cao_nhat']] - CC['diem'][B]))} điểm ({pct(CC['diem'][B], 1)}). "
-    f"Chênh lệch dưới 1 điểm nằm trong dao động giữa các seed (mục 7), nên trong các cấu hình cách điểm cao nhất không quá 1 điểm, nhóm chọn cấu hình đơn giản nhất là {B}: không cần fine-tune, huấn luyện nhanh gấp đôi và chạy được nguyên như vậy trên Edge Impulse. Mô hình C6 vẫn được lưu trong ket_qua/huan_luyen/C6.",
+    f"Chênh lệch dưới 1 điểm nằm trong dao động giữa các seed (mục 7), nên trong các cấu hình cách điểm cao nhất không quá 1 điểm, nhóm chọn cấu hình đơn giản nhất là {B}: không cần fine-tune và huấn luyện nhanh gấp đôi. Mô hình C6 vẫn được lưu trong ket_qua/huan_luyen/C6.",
 ]
 for s in NHAN_XET_CAU_HINH:
     bullet(s)
@@ -241,7 +242,7 @@ muc_cai_thien.them(h, para, bullet, table, caption, "8. Kiểm chứng bổ sung
 h("9. Hạn chế và việc còn lại")
 bullet("Tập kiểm tra vẫn cùng nguồn với tập huấn luyện (Tomato v4). Khả năng tổng quát hoá phải chờ kết quả trên bộ dữ liệu độc lập của SV4.")
 bullet("Các bảng ở mục 5 đến 7 dùng cách chia theo ảnh, trong đó cùng một quả chụp ở góc khác có thể nằm ở cả hai tập; con số thực tế hơn nằm ở mục 8. Mô hình có phụ thuộc nền ảnh (mục 8.3). Chưa rà bằng mắt toàn bộ nhãn.")
-bullet("Cách sửa int8 ở mục 8.2 chưa được chạy trên Edge Impulse và chưa thay cho mô hình đã bàn giao.")
+bullet("Cách sửa int8 ở mục 8.2 không làm được trong luồng huấn luyện của Edge Impulse; ba file đã sửa được tải lên đó để chấm lại (Phụ lục C). Mô hình chính đã bàn giao vẫn là bản chưa sửa.")
 bullet("RAM và độ trễ trên điện thoại chưa đo (phần của SV3). Độ trễ trong Bảng 3 đo trên máy tính nên không dùng để kết luận cho điện thoại.")
 bullet("Bảy cấu hình ở Bảng 2 mới chạy một seed; khảo sát ở mục 7 chạy 3 seed nhưng chênh lệch dưới 1 điểm vẫn chưa chắc chắn.")
 
@@ -267,6 +268,9 @@ bullet(f"Chọn cấu hình {B}; xuất hai phiên bản float32 ({num(f32['size
 bullet("Bàn giao: hai file .tflite và labels.txt cho SV3 (chạy trên điện thoại), file dự đoán từng ảnh của tập kiểm tra cho SV4 (đánh giá).")
 bullet(f"Khảo sát bổ sung cho thiết bị biên: 12 cấu hình (MobileNetV2, MobileNetV3 Small; ảnh 96, 128, 160) × 3 seed. Chỉ MobileNetV2 giữ được accuracy sau khi lượng tử hoá int8; MobileNetV3 Small int8 tụt còn {_v3i}. Đã giao 4 mô hình ứng viên cho SV3 đo trên điện thoại.")
 bullet(f"Đã chạy lại cấu hình này trên Edge Impulse với bộ dữ liệu mới: Testing đạt {pct(EI['testing']['float32']['accuracy'])} (float32) và {pct(EI['testing']['int8']['accuracy'])} (int8).")
+
+import muc_edge_impulse
+muc_edge_impulse.them(h, para, bullet, table, caption, "Phụ lục C. Vai trò của Edge Impulse và đối chiếu với máy tính", bang="C")
 
 out = os.path.join(HERE, "Nhom09_SV2_HaMi_Phan_huan_luyen.docx")
 doc.save(out)

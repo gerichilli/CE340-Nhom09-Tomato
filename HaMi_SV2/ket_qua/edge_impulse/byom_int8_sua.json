@@ -1,0 +1,10 @@
+{
+ "ghi_chu": "Ba ban int8 da sua lop dau ra (buoc 15) tai len Edge Impulse theo kieu Bring Your Own Model, project rieng Tomato-Nhom09-int8-sua (id 1188040), moi ban mot impulse. Cai dat: input Image, pixels 0..255, resize Squash, output Classification, nhan Ripe/Rotten/Unripe, khong them softmax. Cham bang Model testing cua Edge Impulse tren 973 anh Dataset_clean/test tai len muc Testing. acc_edge_impulse: so Edge Impulse bao (du doan duoi nguong 0,6 tinh la uncertain = sai). acc_argmax: tinh lai tu xac suat Edge Impulse tra ve, lay lop lon nhat. RAM, ROM, do tre la uoc tinh cua Edge Impulse cho Cortex-M4F 80 MHz, khong phai dien thoai.",
+ "ngay": "2026-12-09",
+ "project": "Tomato-Nhom09-int8-sua", "project_id": 1188040, "n_test": 973,
+ "mo_hinh": {
+  "V2a035_96_int8_sua":  {"impulse_id": 1, "anh": 96,  "acc_edge_impulse": 0.9609, "acc_argmax": 0.9692, "uncertain": 12, "ram_kb": 362.2, "rom_kb": 716.6, "ram_kb_eon": 348.3, "rom_kb_eon": 559.0, "ms_cortex_m4f": 563},
+  "V2a035_128_int8_sua": {"impulse_id": 3, "anh": 128, "acc_edge_impulse": 0.9681, "acc_argmax": 0.9702, "uncertain": 9,  "ram_kb": 570.4, "rom_kb": 716.8, "ram_kb_eon": 521.8, "rom_kb_eon": 559.0, "ms_cortex_m4f": 982},
+  "V2a035_160_int8_sua": {"impulse_id": 4, "anh": 160, "acc_edge_impulse": 0.9794, "acc_argmax": 0.9825, "uncertain": 5,  "ram_kb": 837.7, "rom_kb": 716.8, "ram_kb_eon": 744.6, "rom_kb_eon": 559.1, "ms_cortex_m4f": 1458}
+ }
+}

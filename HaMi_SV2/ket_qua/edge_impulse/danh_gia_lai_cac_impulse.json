@@ -1,0 +1,99 @@
+{
+ "ghi_chu": "Accuracy cua file tflite tai tu Edge Impulse, cham tren may: co anh bilinear, lay lop co xac suat lon nhat (argmax). acc_kieu_EI: du doan duoi 0,6 tinh la sai.",
+ "v2a035_96": {
+  "float32": {
+   "anh": 96,
+   "kb": 1679.9,
+   "accuracy": 0.9599,
+   "acc_kieu_EI": 0.9496,
+   "recall": {
+    "Ripe": 0.9946,
+    "Rotten": 0.9061,
+    "Unripe": 0.9874
+   }
+  },
+  "int8": {
+   "anh": 96,
+   "kb": 629.1,
+   "accuracy": 0.6578,
+   "acc_kieu_EI": 0.6413,
+   "recall": {
+    "Ripe": 0.5389,
+    "Rotten": 0.7431,
+    "Unripe": 0.7143
+   }
+  }
+ },
+ "v2a050_160": {
+  "float32": {
+   "anh": 160,
+   "kb": 3050.1,
+   "accuracy": 0.9846,
+   "acc_kieu_EI": 0.9825,
+   "recall": {
+    "Ripe": 0.9893,
+    "Rotten": 0.9724,
+    "Unripe": 0.9958
+   }
+  },
+  "int8": {
+   "anh": 160,
+   "kb": 1030.5,
+   "accuracy": 0.9651,
+   "acc_kieu_EI": 0.9568,
+   "recall": {
+    "Ripe": 0.933,
+    "Rotten": 0.9834,
+    "Unripe": 0.9874
+   }
+  }
+ },
+ "v2a035_128_gandung": {
+  "float32": {
+   "anh": 128,
+   "kb": 1784.9,
+   "accuracy": 0.962,
+   "acc_kieu_EI": 0.9568,
+   "recall": {
+    "Ripe": 0.992,
+    "Rotten": 0.9116,
+    "Unripe": 0.9916
+   }
+  },
+  "int8": {
+   "anh": 128,
+   "kb": 655.3,
+   "accuracy": 0.9589,
+   "acc_kieu_EI": 0.9538,
+   "recall": {
+    "Ripe": 0.9517,
+    "Rotten": 0.953,
+    "Unripe": 0.979
+   }
+  }
+ },
+ "v2a050_96_gandung": {
+  "float32": {
+   "anh": 96,
+   "kb": 2810.1,
+   "accuracy": 0.9733,
+   "acc_kieu_EI": 0.9671,
+   "recall": {
+    "Ripe": 0.9946,
+    "Rotten": 0.9392,
+    "Unripe": 0.9916
+   }
+  },
+  "int8": {
+   "anh": 96,
+   "kb": 970.5,
+   "accuracy": 0.9435,
+   "acc_kieu_EI": 0.9342,
+   "recall": {
+    "Ripe": 0.9491,
+    "Rotten": 0.9033,
+    "Unripe": 0.9958
+   }
+  }
+ }
+}

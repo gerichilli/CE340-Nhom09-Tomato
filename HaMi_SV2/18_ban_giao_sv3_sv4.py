@@ -135,7 +135,7 @@ def viet(AI):
     h("1. Đọc trước: bạn cần làm gì")
     if AI == "SV3":
         bullet("đo độ trễ và RAM của các mô hình trong Bảng 2 trên điện thoại, ghi vào mo_hinh/phieu_do_SV3.csv, rồi chọn một mô hình cho ứng dụng.", "Việc của SV3:")
-        bullet("mục 2 và 3 để biết có những mô hình nào và đưa ảnh vào thế nào; mục 4 để chạy thử trên máy tính; mục 5 là phần đo trên điện thoại.", "Thứ tự đọc:")
+        bullet("mục 2 và 3 để biết có những mô hình nào và đưa ảnh vào thế nào; mục 4 để chạy thử trên máy tính; mục 5 là phần đo trên điện thoại (5.3 và 5.4 để lấy số đo, 5.5 để thử nhanh bằng camera qua Edge Impulse).", "Thứ tự đọc:")
     else:
         bullet("lấy một bộ dữ liệu cà chua khác với bộ nhóm đã dùng để huấn luyện, xếp ảnh về ba lớp Ripe, Rotten, Unripe, chấm các mô hình trên bộ đó bằng một lệnh, rồi gửi lại file kết quả.", "Việc của SV4:")
         bullet("mục 2 để biết có những mô hình nào; mục 4 để chạy thử trên máy tính; mục 5 là phần chấm trên bộ dữ liệu khác. Mục 3 chỉ cần khi bạn tự viết mã đọc ảnh.", "Thứ tự đọc:")
@@ -209,10 +209,26 @@ def viet(AI):
         para("Đoạn mã Kotlin dưới đây dùng thư viện org.tensorflow:tensorflow-lite. Mã viết theo đúng quy ước ở mục 3 nhưng SV2 chưa biên dịch và chạy thử trên điện thoại, SV3 cần kiểm tra bằng 12 ảnh mẫu.")
         code('// build.gradle:  implementation "org.tensorflow:tensorflow-lite:2.16.1"\nval opt = Interpreter.Options().apply { setNumThreads(1) }\nval tflite = Interpreter(loadModelFile("tomato_mobilenetv2_int8.tflite"), opt)\nval size = tflite.getInputTensor(0).shape()[1]   // 96, 128 hoac 160\nval laInt8 = tflite.getInputTensor(0).dataType() == DataType.INT8\n\nfun tienXuLy(bmp: Bitmap): ByteBuffer {\n    // true = co anh kieu bilinear\n    val b = Bitmap.createScaledBitmap(bmp, size, size, true)\n    val px = IntArray(size * size)\n    b.getPixels(px, 0, size, 0, 0, size, size)\n    val soByte = size * size * 3 * (if (laInt8) 1 else 4)\n    val buf = ByteBuffer.allocateDirect(soByte)\n    buf.order(ByteOrder.nativeOrder())\n    for (p in px) {\n        val r = (p shr 16) and 0xFF\n        val g = (p shr 8) and 0xFF\n        val bl = p and 0xFF\n        if (laInt8) {\n            buf.put((r - 128).toByte())\n            buf.put((g - 128).toByte())\n            buf.put((bl - 128).toByte())\n        } else {\n            buf.putFloat(r.toFloat())\n            buf.putFloat(g.toFloat())\n            buf.putFloat(bl.toFloat())\n        }\n    }\n    buf.rewind(); return buf\n}\n\n// tra ve 0 = Ripe, 1 = Rotten, 2 = Unripe\nfun doan(bmp: Bitmap): Int {\n    val vao = tienXuLy(bmp)\n    return if (laInt8) {\n        val ra = Array(1) { ByteArray(3) }\n        tflite.run(vao, ra)\n        ra[0].indices.maxByOrNull { ra[0][it] }!!\n    } else {\n        val ra = Array(1) { FloatArray(3) }\n        tflite.run(vao, ra)\n        ra[0].indices.maxByOrNull { ra[0][it] }!!\n    }\n}\n\n// do do tre: 10 luot lam nong, 50 luot do, lay trung vi\n// (voi mo hinh float32 thi doi ByteArray thanh FloatArray)\nval vao = tienXuLy(anhBatKy)\nval ra = Array(1) { ByteArray(3) }\nrepeat(10) { vao.rewind(); tflite.run(vao, ra) }\nval ms = (1..50).map {\n    vao.rewind()\n    val t = SystemClock.elapsedRealtimeNanos()\n    tflite.run(vao, ra)\n    (SystemClock.elapsedRealtimeNanos() - t) / 1e6\n}.sorted()\nLog.d("DoTre", "trung vi ${ms[25]} ms, p90 ${ms[45]} ms")')
         para("RAM: đọc Debug.getNativeHeapAllocatedSize() trước khi tạo Interpreter và sau khi chạy vài lượt, lấy hiệu; hoặc xem trong Android Studio Profiler.")
-        h("5.5. Kiểm tra kết quả đúng trước khi tin số đo", 2)
+        h("5.5. Cách C: thử nhanh bằng camera qua Edge Impulse (không cần cài gì)", 2)
+        para("SV2 đã đưa các mô hình lên Edge Impulse. Cách này cho chạy mô hình bằng camera điện thoại ngay trong trình duyệt, dùng để thử nhanh và làm bản demo dự phòng. Nó không thay cho Cách A và B: không báo RAM, và độ trễ là của trình duyệt chứ không phải của ứng dụng Android.")
+        bang_("Hai project trên Edge Impulse", ["Project", "Có gì", "Dùng khi nào"], [
+            ["Tomato-Nhom09-int8-sua", "Ba impulse, mỗi impulse là một bản int8 đã sửa lớp đầu ra: 96×96, 128×128, 160×160 (đúng các file _int8_sua trong Bảng 2)", "Thử camera với mô hình bạn định chọn"],
+            ["Tomato-Nhom09-CE340", "Năm impulse do Edge Impulse huấn luyện: impulse đầu là cấu hình chính 160×160; bốn impulse còn lại là 96×96, 128×128 và hai cấu hình alpha 0,50", "So sánh, hoặc khi cần mô hình do chính Edge Impulse tạo"],
+        ], [4.0, 7.5, 4.5])
+        step("Tạo tài khoản Edge Impulse (miễn phí) rồi gửi tên tài khoản cho SV2 để được thêm vào hai project. Bản miễn phí giới hạn số người cộng tác, nên chỉ cần một tài khoản của SV3.")
+        step("Đăng nhập trên máy tính, mở project Tomato-Nhom09-int8-sua. Ở cột bên trái, bấm vào tên impulse để chọn bản 96×96, 128×128 hoặc 160×160.")
+        step("Vào Deployment, kéo xuống mục Run this model. Dùng điện thoại quét mã QR (hoặc bấm Launch in browser để thử bằng webcam máy tính).")
+        step("Trên điện thoại, chờ trang tải mô hình, cho phép dùng camera, rồi đưa camera vào quả cà chua. Trang hiện nhãn và độ tin cậy.")
+        step("Muốn thử mô hình khác thì quay lại bước 2, chọn impulse khác rồi quét lại mã.")
+        bullet("Trong hai project này chỉ xem và chạy thử. Không bấm Retrain, Save impulse, Delete, không tải thêm dữ liệu lên, vì sẽ ghi đè kết quả SV2 đã báo cáo.")
+        bullet("Mỗi lần chỉ chạy được một mô hình và cần mạng để tải trang lần đầu.")
+        bullet("SV2 đã kiểm tra trên trang web rằng Edge Impulse chạy đúng ba file đã sửa (chấm 973 ảnh kiểm tra, kết quả sát với máy tính), nhưng chưa quét mã trên điện thoại nào. Nếu trang không chạy, chụp màn hình gửi SV2.")
+        bullet("Ảnh từ camera khác ảnh trong bộ dữ liệu (nền, ánh sáng, khoảng cách). Nên thử với quả thật trên nền sáng, một quả một lần, quả chiếm phần lớn khung hình, giống cách chụp trong bộ dữ liệu; rồi thử thêm nền khác để biết giới hạn.")
+        h("5.6. Kiểm tra kết quả đúng trước khi tin số đo", 2)
         para("Cho ứng dụng đoán 12 ảnh trong anh_mau/ với từng mô hình ưu tiên 1, so cột du_doan trong dap_an.csv. Phải khớp 12/12 hoặc 11/12 (co ảnh trên Android và trên máy tính khác nhau một chút). Nếu khớp ít hơn, xem Bảng 3.")
-        h("5.6. Gửi lại", 2)
+        h("5.7. Gửi lại", 2)
         bullet("File phieu_do_SV3.csv đã điền (mỗi mô hình hai dòng: 1 luồng và 4 luồng).")
+        bullet("Nếu đã thử Cách C: vài ảnh chụp màn hình điện thoại khi nhận dạng quả thật, ghi kèm mô hình nào và nền gì.")
         bullet(f"Mô hình bạn chọn cho ứng dụng và lý do. Gợi ý: bản 96×96 đã sửa ({pct(n96['test_accuracy'])}) cần ít phép tính hơn mô hình chính khoảng {so(c5['mac_trieu'] / n96['mac_trieu'])} lần; nếu trên điện thoại nó nhanh hơn rõ thì đáng chọn.")
 
     else:
@@ -251,6 +267,9 @@ def viet(AI):
         bullet("Gửi lại cho SV2: hai file csv, thông tin bộ dữ liệu ở bước 6 mục 5.2, cách đổi nhãn đã dùng và số ảnh bị để vào kho_phan_biet.")
         bullet("Bộ dữ liệu này chỉ dùng để chấm. Không đưa ảnh của nó vào huấn luyện hay dùng nó để chỉnh mô hình, vì khi đó nó không còn độc lập.")
         bullet("Nếu accuracy thấp hơn nhiều so với Bảng 2 thì đó là kết quả thật, cứ báo đúng như vậy. Đừng lọc lại ảnh cho đẹp số.")
+        h("5.7. Về Edge Impulse", 2)
+        para("SV2 có hai project trên Edge Impulse (Tomato-Nhom09-CE340 và Tomato-Nhom09-int8-sua) chứa các mô hình và 973 ảnh kiểm tra của nhóm. Phần của SV4 không cần đến chúng: lệnh ở mục 5.5 chấm đúng các file mô hình đó trên máy tính. "
+             "Không tải bộ dữ liệu khác vào hai project này, vì mục Testing ở đó đang giữ kết quả đã báo cáo. Nếu nhóm muốn có thêm con số do Edge Impulse chấm trên bộ dữ liệu khác, báo SV2 để tạo một project riêng.")
     h("6. Liên hệ khi gặp lỗi")
     bullet("Chạy bước 4 mục 4 không ra đúng con số: gửi SV2 toàn bộ dòng lệnh và phần chữ in ra.")
     if AI == "SV3": bullet("Ứng dụng trên điện thoại không khớp ảnh mẫu: gửi kèm đoạn mã tiền xử lý ảnh.")

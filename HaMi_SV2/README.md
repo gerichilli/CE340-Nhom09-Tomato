@@ -11,6 +11,7 @@ Thư mục này chứa toàn bộ phần huấn luyện mô hình (Nội dung 3 
 | `01_thong_ke_du_lieu.py` | Đọc `summary.json` và `manifest.csv` của SV1, ghi thống kê bộ dữ liệu vào `ket_qua/du_lieu/` |
 | `02_huan_luyen_mobilenetv2.py` | Huấn luyện 7 cấu hình MobileNetV2, xuất float32 + int8 (TFLite), đánh giá |
 | `03_tai_len_edge_impulse.py` | Tải bộ dữ liệu sạch lên Edge Impulse (cần API key của project; key này không xoá được dữ liệu cũ, phải xoá trong Dashboard → Danger zone trước) |
+| `03c_cham_lai_cac_impulse.py` | Chấm lại trên máy các file `.tflite` của 4 impulse thêm ngày 09/12 (96, 128, alpha 0,50) |
 | `03b_cham_lai_mo_hinh_edge_impulse.py` | Chấm lại trên máy hai file `.tflite` tải từ Edge Impulse, với 5 kiểu co ảnh |
 | `04_viet_bao_cao.py` | Tạo file Word phần huấn luyện từ các số liệu trong `ket_qua/` |
 | `05_viet_file_doc_lai.py` | Tạo file Word đọc lại: cách làm, kết quả, phân tích |
@@ -23,7 +24,8 @@ Thư mục này chứa toàn bộ phần huấn luyện mô hình (Nội dung 3 
 | `muc_thiet_bi_bien.py` | Mục khảo sát thiết bị biên dùng chung cho hai file Word |
 | `ket_qua/thiet_bi_bien/` | Số liệu 36 lần huấn luyện, `tong_hop.csv`, hai đồ thị, `chan_doan_int8.json` |
 | `mo_hinh/ung_vien_thiet_bi_bien/` | Bốn mô hình ứng viên (float32 + int8) cho SV3 đo trên điện thoại, kèm `thong_tin.json` |
-| `ket_qua/edge_impulse/` | Kết quả và 2 file `.tflite` từ Edge Impulse (project Tomato-Nhom09-CE340) |
+| `ket_qua/edge_impulse/` | Kết quả và các file `.tflite` từ Edge Impulse: cấu hình chính (`ei_mobilenetv2_160_*`), bốn impulse thêm ngày 09/12 (`ei_v2a*`), `doi_chieu_cau_hinh.json`, `byom_int8_sua.json` |
+| `muc_edge_impulse.py` | Mục "Vai trò của Edge Impulse và đối chiếu với máy tính", dùng chung cho ba file báo cáo |
 | `.env` | API key Edge Impulse – không chia sẻ |
 | `../Dataset_clean/` | Bộ dữ liệu 3 lớp do SV1 làm sạch và chia tập 70/15/15 (bộ gốc giữ nguyên) |
 | `ket_qua/du_lieu/` | Thống kê số ảnh trước và sau làm sạch |
@@ -91,9 +93,20 @@ Kết quả chính (trung bình 3 seed, tập kiểm tra):
 
 Mô hình có phụ thuộc nền ảnh: đổi nền sáng sang nền đỏ làm accuracy trên 165 ảnh thử từ 98,8% còn 72,1%.
 
-Chưa làm: chấm trên bộ dữ liệu cà chua khác (SV4), tăng cường nền, so với QAT, chạy cách sửa trên Edge Impulse. Mô hình chính trong `mo_hinh/` vẫn là C5 chưa sửa; các bản đã sửa nằm trong `mo_hinh/ung_vien_thiet_bi_bien/` (đuôi `_int8_sua`).
+Chưa làm: chấm trên bộ dữ liệu cà chua khác (SV4), tăng cường nền, so với QAT. Mô hình chính trong `mo_hinh/` vẫn là C5 chưa sửa; các bản đã sửa nằm trong `mo_hinh/ung_vien_thiet_bi_bien/` (đuôi `_int8_sua`).
 
 Thư mục `Bài báo khoa học/` (PDF) không đưa lên git.
+
+## Edge Impulse (bổ sung 09/12)
+
+Máy tính dùng để thử nhiều cấu hình, nhiều seed và phân tích; Edge Impulse dùng để huấn luyện lại các cấu hình đã chọn và kiểm chứng chéo. Hai project, không project nào ghi đè lên kết quả cũ:
+
+| Project | Nội dung |
+|---|---|
+| `Tomato-Nhom09-CE340` | Impulse #1 là cấu hình chính (giữ nguyên từ 30/11). Thêm 4 impulse: alpha 0,35 96×96; alpha 0,50 160×160; alpha 0,35 128×128 (gần đúng); alpha 0,50 96×96 (gần đúng). Edge Impulse không có trọng số cho 128 và cho alpha 0,50 ở 96, nên hai impulse gần đúng dùng trọng số 160×160 |
+| `Tomato-Nhom09-int8-sua` | Ba bản `_int8_sua` (96, 128, 160) tải lên kiểu Bring Your Own Model, mỗi bản một impulse; 973 ảnh kiểm tra ở mục Testing. Trang Deployment có mã QR để chạy bằng camera điện thoại (chưa thử trên điện thoại) |
+
+Số liệu: `ket_qua/edge_impulse/doi_chieu_cau_hinh.json` và `byom_int8_sua.json`; bảng nằm ở cuối ba file báo cáo. SV3 cần được thêm vào hai project (Dashboard → Collaborators) mới dùng được.
 
 ## Bàn giao cho SV3 và SV4 (09/12)
 

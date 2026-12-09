@@ -430,7 +430,7 @@ step("Điểm của một cấu hình là accuracy kiểm định của phiên b
 step("Trong các cấu hình cách điểm cao nhất không quá 1 điểm phần trăm, chọn cấu hình đơn giản nhất: không fine-tune, rồi file nhỏ hơn, rồi huấn luyện nhanh hơn. "
      "Vì chênh lệch dưới 1 điểm nhỏ hơn dao động khi chỉ đổi seed (Bước 9), nên không đủ căn cứ nói cấu hình này hơn cấu hình kia.")
 para(f"Áp dụng: {CC['diem_cao_nhat']} có điểm cao nhất, {pct(CC['diem'][CC['diem_cao_nhat']], 1)}. {B} được {pct(CC['diem'][B], 1)}, kém {num(100 * (CC['diem'][CC['diem_cao_nhat']] - CC['diem'][B]))} điểm, nằm trong khoảng 1 điểm. "
-     f"{B} không fine-tune nên đơn giản hơn, huấn luyện nhanh gấp đôi, và chạy được nguyên như vậy trên Edge Impulse bản miễn phí. Vì vậy {B} được chọn. "
+     f"{B} không fine-tune nên đơn giản hơn và huấn luyện nhanh gấp đôi. Vì vậy {B} được chọn. "
      "Quyết định này được ghi trong ket_qua/huan_luyen/cach_chon.json. Mô hình C6 vẫn còn trong ket_qua/huan_luyen/C6/ nếu nhóm muốn dùng.")
 nhan("Kết quả phải thấy:", "Script chép hai file của cấu hình được chọn vào mo_hinh/ với tên tomato_mobilenetv2_float32.tflite và tomato_mobilenetv2_int8.tflite, kèm labels.txt và cau_hinh_duoc_chon.json.")
 nhan("Điều mình chưa giải thích được:", "Vì sao ảnh 96×96 với alpha 0,35 lại nhạy với lượng tử hoá đến vậy. Bước 9 thu hẹp được nguyên nhân nhưng chưa tới gốc. Khi bị hỏi, nói thẳng là chưa xác định được.")
@@ -673,6 +673,9 @@ $P 17_viet_doi_chieu_va_cai_thien.py           # file Word có hình""")
 tu_kiem(["Giải thích được vì sao chia theo ảnh cho con số cao hơn chia theo nhóm quả.", "Nói được lỗi int8 ở 96×96 nằm ở đâu và cách sửa là gì.", "Nêu được hai bằng chứng cho thấy mô hình có dùng nền ảnh."])
 
 # ============================================================
+import muc_edge_impulse
+muc_edge_impulse.them(h, para, bullet, table, caption, "Bước 13 – Huấn luyện lại các cấu hình đã chọn trên Edge Impulse và tải bản int8 đã sửa lên", bang="E")
+
 h("Nếu phải làm lại từ đầu: thứ tự lệnh")
 code("""cd Project/HaMi_SV2
 P=~/.venvs/ce340/bin/python
@@ -735,7 +738,7 @@ bullet("Mô hình có dựa vào nền ảnh (Bước 12); chưa huấn luyện 
 bullet("Chưa rà toàn bộ nhãn bằng mắt, chưa xem có hệ thống các ảnh bị đoán sai.")
 bullet("Chưa đo RAM và độ trễ trên điện thoại (SV3).")
 bullet("Bảy cấu hình ở Bước 5 mỗi cấu hình chỉ chạy một seed.")
-bullet("Trên Edge Impulse chỉ chạy một cấu hình; chưa chạy 96×96 ở đó để xác nhận hiện tượng int8 tụt.")
+bullet("Trên Edge Impulse mỗi cấu hình chỉ chạy một lần; hai trong năm cấu hình là gần đúng (Bước 13).")
 bullet("Đã khoanh được lỗi int8 ở 96×96 vào các tầng đầu và sửa được (Bước 12), nhưng chưa rõ vì sao riêng kích thước này bị nặng; chưa so với QAT.")
 
 out = os.path.join(HERE, "Nhom09_SV2_HaMi_Huong_dan_tung_buoc.docx")
