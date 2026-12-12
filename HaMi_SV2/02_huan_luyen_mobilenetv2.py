@@ -23,8 +23,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "..", "Dataset_clean")
-OUT = os.path.join(HERE, "ket_qua", "huan_luyen")
+DATA = os.path.join(HERE, "..", os.environ.get("DS", "Dataset_clean"))
+OUT = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "huan_luyen")
 CLASSES = ["Ripe", "Rotten", "Unripe"]
 SPLIT_DIR = {"valid": "val"}      # bo du lieu SV1 lam sach dat ten thu muc kiem dinh la "val"
 SEED = 42
@@ -50,7 +50,9 @@ def load_split(split, size):
         for f in sorted(os.listdir(d)):
             if f.startswith("."):
                 continue
-            xs.append(np.asarray(Image.open(os.path.join(d, f)).convert("RGB").resize((size, size), Image.BILINEAR)))
+            im = Image.open(os.path.join(d, f)).convert("RGB")
+            w, h = im.size; c = min(w, h); l, t = (w - c) // 2, (h - c) // 2      # cat vuong o giua (anh vuong thi khong doi)
+            xs.append(np.asarray(im.crop((l, t, l + c, t + c)).resize((size, size), Image.BILINEAR)))
             ys.append(ci); names.append(f"{cl}/{f}")
     return np.stack(xs).astype(np.uint8), np.array(ys), names
 
@@ -239,7 +241,7 @@ if __name__ == "__main__":
                        [round(r[k]["test"]["macro_f1"], 4) for k in ("float32", "int8")] +
                        [r[k]["size_kb"] for k in ("float32", "int8")] + [r[k]["latency_ms_mac_1thread"] for k in ("float32", "int8")] +
                        [round(r["train_seconds"] / 60, 1), "x" if r is best else ""])
-    md = os.path.join(HERE, "mo_hinh"); os.makedirs(md, exist_ok=True)
+    md = os.path.join(HERE, os.environ.get("MH", "mo_hinh")); os.makedirs(md, exist_ok=True)
     for kind in ("float32", "int8"):
         shutil.copy2(os.path.join(OUT, best["name"], f"model_{kind}.tflite"), os.path.join(md, f"tomato_mobilenetv2_{kind}.tflite"))
     open(os.path.join(md, "labels.txt"), "w").write("\n".join(CLASSES) + "\n")

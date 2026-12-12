@@ -1,0 +1,184 @@
+{
+ "test_goc": {
+  "accuracy": 0.9691444600280504,
+  "recall": {
+   "Ripe": 0.9538784067085954,
+   "Rotten": 0.9682875264270613,
+   "Unripe": 0.9852941176470589
+  }
+ },
+ "chi_mau_vien": {
+  "accuracy": 0.6633941093969145,
+  "recall": {
+   "Ripe": 0.6226415094339622,
+   "Rotten": 0.547568710359408,
+   "Unripe": 0.819327731092437
+  },
+  "doan_bua_lop_dong_nhat": 0.3345021037868163
+ },
+ "grad_cam": {
+  "ti_le_chu_y_o_giua": 0.5792782306671143,
+  "neu_trai_deu": 0.36,
+  "theo_lop": {
+   "Ripe": 0.634408712387085,
+   "Rotten": 0.5434013605117798,
+   "Unripe": 0.5596827268600464
+  },
+  "ti_le_anh_chu_y_chu_yeu_o_vien": 0.043478260869565216,
+  "anh_sai": 0.4695957899093628,
+  "anh_dung": 0.5827702879905701
+ },
+ "che": {
+  "che_vien_trang": {
+   "accuracy": 0.782608695652174,
+   "recall": {
+    "Ripe": 0.5345911949685535,
+    "Rotten": 0.9619450317124736,
+    "Unripe": 0.8529411764705882
+   }
+  },
+  "che_giua_trang": {
+   "accuracy": 0.5392706872370266,
+   "recall": {
+    "Ripe": 0.13626834381551362,
+    "Rotten": 0.6659619450317125,
+    "Unripe": 0.8172268907563025
+   },
+   "du_doan": {
+    "Ripe": 114,
+    "Rotten": 650,
+    "Unripe": 662
+   }
+  },
+  "che_vien_den": {
+   "accuracy": 0.7468443197755961,
+   "recall": {
+    "Ripe": 0.5953878406708596,
+    "Rotten": 0.9640591966173362,
+    "Unripe": 0.6827731092436975
+   }
+  },
+  "che_giua_den": {
+   "accuracy": 0.5357643758765779,
+   "recall": {
+    "Ripe": 0.5974842767295597,
+    "Rotten": 0.6659619450317125,
+    "Unripe": 0.3445378151260504
+   },
+   "du_doan": {
+    "Ripe": 540,
+    "Rotten": 711,
+    "Unripe": 175
+   }
+  },
+  "che_vien_xam": {
+   "accuracy": 0.8436185133239832,
+   "recall": {
+    "Ripe": 0.7169811320754716,
+    "Rotten": 0.9302325581395349,
+    "Unripe": 0.884453781512605
+   }
+  },
+  "che_giua_xam": {
+   "accuracy": 0.6661991584852734,
+   "recall": {
+    "Ripe": 0.6289308176100629,
+    "Rotten": 0.427061310782241,
+    "Unripe": 0.9411764705882353
+   },
+   "du_doan": {
+    "Ripe": 491,
+    "Rotten": 294,
+    "Unripe": 641
+   }
+  }
+ },
+ "doi_nen": {
+  "so_anh": 157,
+  "theo_lop": {
+   "Ripe": 31,
+   "Rotten": 52,
+   "Unripe": 74
+  },
+  "ket_qua": {
+   "goc (trang)": {
+    "accuracy": 0.9872611464968153,
+    "recall": {
+     "Ripe": 0.967741935483871,
+     "Rotten": 0.9807692307692307,
+     "Unripe": 1.0
+    },
+    "du_doan": {
+     "Ripe": 30,
+     "Rotten": 52,
+     "Unripe": 75
+    }
+   },
+   "den": {
+    "accuracy": 0.6751592356687898,
+    "recall": {
+     "Ripe": 0.4838709677419355,
+     "Rotten": 1.0,
+     "Unripe": 0.527027027027027
+    },
+    "du_doan": {
+     "Ripe": 15,
+     "Rotten": 103,
+     "Unripe": 39
+    }
+   },
+   "xam": {
+    "accuracy": 0.9426751592356688,
+    "recall": {
+     "Ripe": 0.9032258064516129,
+     "Rotten": 0.9807692307692307,
+     "Unripe": 0.9324324324324325
+    },
+    "du_doan": {
+     "Ripe": 28,
+     "Rotten": 59,
+     "Unripe": 70
+    }
+   },
+   "go nau": {
+    "accuracy": 0.7898089171974523,
+    "recall": {
+     "Ripe": 0.6774193548387096,
+     "Rotten": 1.0,
+     "Unripe": 0.6891891891891891
+    },
+    "du_doan": {
+     "Ripe": 21,
+     "Rotten": 85,
+     "Unripe": 51
+    }
+   },
+   "xanh la": {
+    "accuracy": 0.9044585987261147,
+    "recall": {
+     "Ripe": 0.9354838709677419,
+     "Rotten": 1.0,
+     "Unripe": 0.8243243243243243
+    },
+    "du_doan": {
+     "Ripe": 30,
+     "Rotten": 66,
+     "Unripe": 61
+    }
+   },
+   "do": {
+    "accuracy": 0.4713375796178344,
+    "recall": {
+     "Ripe": 0.4838709677419355,
+     "Rotten": 1.0,
+     "Unripe": 0.0945945945945946
+    },
+    "du_doan": {
+     "Ripe": 16,
+     "Rotten": 134,
+     "Unripe": 7
+    }
+   }
+  }
+ }
+}

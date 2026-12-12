@@ -2,7 +2,7 @@
 dung chung cho 04, 05 va 11.  Doc so tu ket_qua/{chia_theo_qua, go_loi_int8, grad_cam} (do 12-16 tao ra)."""
 import os, json
 
-HERE = os.path.dirname(os.path.abspath(__file__)); KQ = os.path.join(HERE, "ket_qua")
+HERE = os.path.dirname(os.path.abspath(__file__)); KQ = os.path.join(HERE, os.environ.get("KQ", "ket_qua"))
 
 
 def pct(x, d=1):

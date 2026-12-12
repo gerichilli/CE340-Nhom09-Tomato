@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def nap(ten, f):
     s = importlib.util.spec_from_file_location(ten, os.path.join(HERE, f)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 b2 = nap("b2", "02_huan_luyen_mobilenetv2.py")
-OUT = os.path.join(HERE, "ket_qua", "chia_theo_qua")
+OUT = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "chia_theo_qua")
 SIZE, ALPHA, LR, EPOCHS, SEEDS = 160, 0.35, 5e-4, 20, [42, 1, 2]
 KQ = os.path.join(OUT, "ket_qua_huan_luyen.json")
 

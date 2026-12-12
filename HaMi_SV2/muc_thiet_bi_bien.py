@@ -3,7 +3,7 @@ Doc so lieu tu ket_qua/thiet_bi_bien/tong_hop.json va chan_doan_int8.json (do 06
 import os, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TB = os.path.join(HERE, "ket_qua", "thiet_bi_bien")
+TB = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "thiet_bi_bien")
 
 
 def pct(x, d=1):
@@ -16,7 +16,7 @@ def num(x, d=1):
 
 def them(h, para, bullet, table, caption, figure, muc, bang, hinh, doc_lai=False):
     """muc: so muc (vd 7); bang, hinh: so bang / hinh dau tien duoc dung."""
-    n_test = json.load(open(os.path.join(HERE, "mo_hinh", "cau_hinh_duoc_chon.json")))["n_test"]
+    n_test = json.load(open(os.path.join(HERE, os.environ.get("MH", "mo_hinh"), "cau_hinh_duoc_chon.json")))["n_test"]
     rows = json.load(open(os.path.join(TB, "tong_hop.json")))
     R = {r["cau_hinh"]: r for r in rows}
     CD = json.load(open(os.path.join(TB, "chan_doan_int8.json")))

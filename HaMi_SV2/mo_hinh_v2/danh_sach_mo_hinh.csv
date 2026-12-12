@@ -1,0 +1,15 @@
+file,cau_hinh,uu_tien_do,vai_tro,anh_vao,kieu,kb,mac_trieu,ram_kb_uoc_tinh,test_accuracy,recall_Ripe,recall_Rotten,recall_Unripe,ms_may_tinh_1_luong
+tomato_mobilenetv2_int8.tflite,V2a035_160,1,"Mô hình chính (C5), int8",160,int8,628.9,29.6,607.5,0.9572,0.9119,0.9767,0.9832,0.506
+tomato_mobilenetv2_float32.tflite,V2a035_160,1,"Mô hình chính (C5), float32",160,float32,1638.3,29.6,2430.2,0.9712,0.956,0.9683,0.9895,0.842
+ung_vien_thiet_bi_bien/V2a035_96_int8_sua.tflite,V2a035_96,1,"Nhẹ nhất, int8 đã sửa lớp đầu ra",96,int8,628.3,10.7,220.5,0.9488,0.9078,0.9493,0.9895,0.191
+ung_vien_thiet_bi_bien/V2a035_96_float32.tflite,V2a035_96,2,"Nhẹ nhất, float32 (để so với int8)",96,float32,1637.6,10.7,882.2,0.9544,0.9182,0.9598,0.9853,0.313
+ung_vien_thiet_bi_bien/V2a035_128_int8_sua.tflite,V2a035_128,2,"Mức giữa, int8 đã sửa lớp đầu ra",128,int8,628.5,19.0,390.0,0.9684,0.9581,0.9556,0.9916,0.322
+ung_vien_thiet_bi_bien/V2a035_128_int8.tflite,V2a035_128,2,"Mức giữa, int8",128,int8,628.5,19.0,390.0,0.9397,0.9623,0.9027,0.9538,0.321
+ung_vien_thiet_bi_bien/V2a035_128_float32.tflite,V2a035_128,3,"Mức giữa, float32",128,float32,1637.8,19.0,1560.2,0.967,0.9706,0.9471,0.9832,0.534
+ung_vien_thiet_bi_bien/V2a035_160_int8_sua.tflite,V2a035_160,1,"Như C5, int8 đã sửa lớp đầu ra",160,int8,628.5,29.6,607.5,0.9734,0.9539,0.9704,0.9958,0.506
+ung_vien_thiet_bi_bien/V2a035_160_int8.tflite,V2a035_160,3,"Như C5 (lần huấn luyện khác), int8",160,int8,628.5,29.6,607.5,0.9488,0.891,0.9831,0.9727,0.506
+ung_vien_thiet_bi_bien/V2a035_160_float32.tflite,V2a035_160,3,"Như C5 (lần huấn luyện khác), float32",160,float32,1637.8,29.6,2430.2,0.9684,0.9539,0.9683,0.9832,0.842
+ung_vien_thiet_bi_bien/V2a050_96_int8.tflite,V2a050_96,2,"Alpha 0,50 ảnh nhỏ, int8",96,int8,969.7,17.6,220.5,0.9341,0.9497,0.8584,0.9937,0.251
+ung_vien_thiet_bi_bien/V2a050_96_float32.tflite,V2a050_96,3,"Alpha 0,50 ảnh nhỏ, float32",96,float32,2767.7,17.6,882.2,0.967,0.9581,0.9535,0.9895,0.496
+ung_vien_thiet_bi_bien/V2a050_160_int8.tflite,V2a050_160,2,"Chính xác nhất, nặng nhất, int8",160,int8,969.9,48.9,607.5,0.9691,0.9623,0.9577,0.9874,0.667
+ung_vien_thiet_bi_bien/V2a050_160_float32.tflite,V2a050_160,3,"Chính xác nhất, nặng nhất, float32",160,float32,2767.9,48.9,2430.2,0.9684,0.9497,0.9662,0.9895,1.338

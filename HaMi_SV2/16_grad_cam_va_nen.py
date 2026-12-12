@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def nap(ten, f):
     s = importlib.util.spec_from_file_location(ten, os.path.join(HERE, f)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 g14 = nap("g14", "14_go_loi_int8_tung_tang.py"); b2 = g14.b2
-OUT = os.path.join(HERE, "ket_qua", "grad_cam"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "grad_cam"); os.makedirs(OUT, exist_ok=True)
 CL = b2.CLASSES; S = 160; V = int(S * 0.2)          # vien = 20% moi canh -> vung giua chiem 36% dien tich
 K = {}
 

@@ -1,0 +1,140 @@
+{
+ "0.9": {
+  "Ripe": {
+   "so_nhom": 1339,
+   "nhom_1_anh": 1103,
+   "nhom_lon_nhat": 970,
+   "val_test_co_ban_trong_train": 607,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 1336,
+   "nhom_1_anh": 999,
+   "nhom_lon_nhat": 250,
+   "val_test_co_ban_trong_train": 591,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 2430,
+   "nhom_1_anh": 2236,
+   "nhom_lon_nhat": 136,
+   "val_test_co_ban_trong_train": 240,
+   "val_test_tong": 951
+  }
+ },
+ "0.85": {
+  "Ripe": {
+   "so_nhom": 676,
+   "nhom_1_anh": 599,
+   "nhom_lon_nhat": 2206,
+   "val_test_co_ban_trong_train": 761,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 585,
+   "nhom_1_anh": 457,
+   "nhom_lon_nhat": 812,
+   "val_test_co_ban_trong_train": 809,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 1832,
+   "nhom_1_anh": 1641,
+   "nhom_lon_nhat": 569,
+   "val_test_co_ban_trong_train": 394,
+   "val_test_tong": 951
+  }
+ },
+ "0.8": {
+  "Ripe": {
+   "so_nhom": 466,
+   "nhom_1_anh": 423,
+   "nhom_lon_nhat": 2547,
+   "val_test_co_ban_trong_train": 806,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 348,
+   "nhom_1_anh": 283,
+   "nhom_lon_nhat": 2633,
+   "val_test_co_ban_trong_train": 858,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 1051,
+   "nhom_1_anh": 937,
+   "nhom_lon_nhat": 1323,
+   "val_test_co_ban_trong_train": 621,
+   "val_test_tong": 951
+  }
+ },
+ "0.75": {
+  "Ripe": {
+   "so_nhom": 196,
+   "nhom_1_anh": 181,
+   "nhom_lon_nhat": 2949,
+   "val_test_co_ban_trong_train": 881,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 184,
+   "nhom_1_anh": 162,
+   "nhom_lon_nhat": 2943,
+   "val_test_co_ban_trong_train": 898,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 324,
+   "nhom_1_anh": 298,
+   "nhom_lon_nhat": 2804,
+   "val_test_co_ban_trong_train": 849,
+   "val_test_tong": 951
+  }
+ },
+ "0.7": {
+  "Ripe": {
+   "so_nhom": 35,
+   "nhom_1_anh": 32,
+   "nhom_lon_nhat": 3137,
+   "val_test_co_ban_trong_train": 940,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 58,
+   "nhom_1_anh": 56,
+   "nhom_lon_nhat": 3116,
+   "val_test_co_ban_trong_train": 933,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 49,
+   "nhom_1_anh": 48,
+   "nhom_lon_nhat": 3126,
+   "val_test_co_ban_trong_train": 934,
+   "val_test_tong": 951
+  }
+ },
+ "0.65": {
+  "Ripe": {
+   "so_nhom": 7,
+   "nhom_1_anh": 6,
+   "nhom_lon_nhat": 3168,
+   "val_test_co_ban_trong_train": 951,
+   "val_test_tong": 954
+  },
+  "Rotten": {
+   "so_nhom": 22,
+   "nhom_1_anh": 21,
+   "nhom_lon_nhat": 3153,
+   "val_test_co_ban_trong_train": 945,
+   "val_test_tong": 949
+  },
+  "Unripe": {
+   "so_nhom": 8,
+   "nhom_1_anh": 7,
+   "nhom_lon_nhat": 3167,
+   "val_test_co_ban_trong_train": 950,
+   "val_test_tong": 951
+  }
+ }
+}

@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def nap(ten, f):
     s = importlib.util.spec_from_file_location(ten, os.path.join(HERE, f)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 k6 = nap("k6", "06_khao_sat_thiet_bi_bien.py"); b2 = k6.b2
-KQ = os.path.join(HERE, "ket_qua", "go_loi_int8", "sua_lop_dau_ra.json")
+KQ = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "go_loi_int8", "sua_lop_dau_ra.json")
 SEEDS = [42, 1, 2]; SO_BAN_TANG_CUONG = 2
 
 
@@ -80,7 +80,7 @@ for ten in (sys.argv[1:] or ["V2a035_96", "V2a035_160"]):
         r["val_float_sau"] = float((model.predict(xva.astype(np.float32), verbose=0).argmax(1) == yva).mean())
         r["kb"] = round(len(d) / 1024, 1)
         if seed == 42:
-            out = os.path.join(HERE, "ket_qua", "go_loi_int8", ten); os.makedirs(out, exist_ok=True)
+            out = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "go_loi_int8", ten); os.makedirs(out, exist_ok=True)
             open(os.path.join(out, "model_int8_sua_lop_dau_ra.tflite"), "wb").write(d)
         kq.setdefault(ten, {})[str(seed)] = r
         print(ten, seed, {k: round(v, 4) for k, v in r.items() if not k.startswith("cm")}, flush=True)

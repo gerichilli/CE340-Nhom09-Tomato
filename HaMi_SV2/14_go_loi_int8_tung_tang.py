@@ -25,7 +25,7 @@ SEED = 42
 
 def mo_hinh(ten):
     """Huan luyen (hoac nap lai) mo hinh Keras cua cau hinh `ten`. Tra ve model, du lieu."""
-    cfg = k6.CONFIGS[ten]; size = cfg["size"]; out = os.path.join(HERE, "ket_qua", "go_loi_int8", ten); os.makedirs(out, exist_ok=True)
+    cfg = k6.CONFIGS[ten]; size = cfg["size"]; out = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "go_loi_int8", ten); os.makedirs(out, exist_ok=True)
     xtr, ytr, _ = b2.load_split("train", size); xva, yva, _ = b2.load_split("valid", size)
     p = os.path.join(out, "mo_hinh.weights.h5")
     tf.keras.backend.clear_session(); tf.keras.utils.set_random_seed(SEED); b2.SEED = SEED

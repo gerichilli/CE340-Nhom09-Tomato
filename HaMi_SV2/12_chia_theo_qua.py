@@ -21,8 +21,8 @@ from PIL import Image
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "..", "Dataset_clean")
-OUT = os.path.join(HERE, "ket_qua", "chia_theo_qua"); os.makedirs(OUT, exist_ok=True)
+DATA = os.path.join(HERE, "..", os.environ.get("DS", "Dataset_clean"))
+OUT = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), "chia_theo_qua"); os.makedirs(OUT, exist_ok=True)
 CLASSES = ["Ripe", "Rotten", "Unripe"]
 SEED = 42
 KHOANG_CACH = float(os.environ.get("KHOANG_CACH", "0.20"))   # nhom gon: anh trong nhom giong nhau trung binh >= 0.80

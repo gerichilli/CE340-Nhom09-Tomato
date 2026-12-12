@@ -1,0 +1,1949 @@
+{
+ "V2a035_96": {
+  "size": 96,
+  "n_train": 6668,
+  "n_val": 1428,
+  "n_test": 1426,
+  "val_loss_tot_nhat": 0.11807598173618317,
+  "moi": {
+   "float32": {
+    "kb": 1637.6,
+    "val_accuracy": 0.957983193277311,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.9537166900420757,
+     "Ripe": {
+      "n": 477,
+      "dung": 434,
+      "doan_thanh": {
+       "Ripe": 434,
+       "Rotten": 39,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 454,
+      "doan_thanh": {
+       "Ripe": 15,
+       "Rotten": 454,
+       "Unripe": 4
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 472,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 1,
+       "Unripe": 472
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.9512605042016806,
+     "Ripe": {
+      "n": 160,
+      "dung": 138,
+      "doan_thanh": {
+       "Ripe": 138,
+       "Rotten": 18,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 163,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 163,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 265,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 0,
+       "Unripe": 265
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.9387755102040817,
+     "Ripe": {
+      "n": 37,
+      "dung": 34,
+      "doan_thanh": {
+       "Ripe": 34,
+       "Rotten": 2,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 28,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 28,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.9537223340040242,
+     "Ripe": {
+      "n": 123,
+      "dung": 104,
+      "doan_thanh": {
+       "Ripe": 104,
+       "Rotten": 16,
+       "Unripe": 3
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 135,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 135,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 235,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 0,
+       "Unripe": 235
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.9620535714285714,
+     "Ripe": {
+      "n": 105,
+      "dung": 93,
+      "doan_thanh": {
+       "Ripe": 93,
+       "Rotten": 8,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 103,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 103,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 235,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 235
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9183673469387755,
+     "Ripe": {
+      "n": 55,
+      "dung": 45,
+      "doan_thanh": {
+       "Ripe": 45,
+       "Rotten": 10,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 60,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 60,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    }
+   },
+   "int8": {
+    "kb": 628.3,
+    "val_accuracy": 0.7212885154061625,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.7054698457223001,
+     "Ripe": {
+      "n": 477,
+      "dung": 229,
+      "doan_thanh": {
+       "Ripe": 229,
+       "Rotten": 247,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 460,
+      "doan_thanh": {
+       "Ripe": 12,
+       "Rotten": 460,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 317,
+      "doan_thanh": {
+       "Ripe": 47,
+       "Rotten": 112,
+       "Unripe": 317
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.7579831932773109,
+     "Ripe": {
+      "n": 160,
+      "dung": 81,
+      "doan_thanh": {
+       "Ripe": 81,
+       "Rotten": 78,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 164,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 164,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 206,
+      "doan_thanh": {
+       "Ripe": 22,
+       "Rotten": 40,
+       "Unripe": 206
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.6632653061224489,
+     "Ripe": {
+      "n": 37,
+      "dung": 15,
+      "doan_thanh": {
+       "Ripe": 15,
+       "Rotten": 22,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 29,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 21,
+      "doan_thanh": {
+       "Ripe": 6,
+       "Rotten": 3,
+       "Unripe": 21
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.7766599597585513,
+     "Ripe": {
+      "n": 123,
+      "dung": 66,
+      "doan_thanh": {
+       "Ripe": 66,
+       "Rotten": 56,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 135,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 135,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 185,
+      "doan_thanh": {
+       "Ripe": 16,
+       "Rotten": 37,
+       "Unripe": 185
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.7767857142857143,
+     "Ripe": {
+      "n": 105,
+      "dung": 58,
+      "doan_thanh": {
+       "Ripe": 58,
+       "Rotten": 46,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 104,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 104,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 186,
+      "doan_thanh": {
+       "Ripe": 20,
+       "Rotten": 31,
+       "Unripe": 186
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.7006802721088435,
+     "Ripe": {
+      "n": 55,
+      "dung": 23,
+      "doan_thanh": {
+       "Ripe": 23,
+       "Rotten": 32,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 60,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 60,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 20,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 9,
+       "Unripe": 20
+      }
+     }
+    }
+   },
+   "int8_sua": {
+    "kb": 628.3,
+    "val_accuracy": 0.9621848739495799,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.9551192145862553,
+     "Ripe": {
+      "n": 477,
+      "dung": 441,
+      "doan_thanh": {
+       "Ripe": 441,
+       "Rotten": 32,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 451,
+      "doan_thanh": {
+       "Ripe": 18,
+       "Rotten": 451,
+       "Unripe": 4
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 470,
+      "doan_thanh": {
+       "Ripe": 5,
+       "Rotten": 1,
+       "Unripe": 470
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.9563025210084034,
+     "Ripe": {
+      "n": 160,
+      "dung": 145,
+      "doan_thanh": {
+       "Ripe": 145,
+       "Rotten": 11,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 162,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 162,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 262,
+      "doan_thanh": {
+       "Ripe": 5,
+       "Rotten": 1,
+       "Unripe": 262
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.9387755102040817,
+     "Ripe": {
+      "n": 37,
+      "dung": 34,
+      "doan_thanh": {
+       "Ripe": 34,
+       "Rotten": 1,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 29,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 29
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.959758551307847,
+     "Ripe": {
+      "n": 123,
+      "dung": 111,
+      "doan_thanh": {
+       "Ripe": 111,
+       "Rotten": 10,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 133,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 133,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 233,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 1,
+       "Unripe": 233
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.9620535714285714,
+     "Ripe": {
+      "n": 105,
+      "dung": 97,
+      "doan_thanh": {
+       "Ripe": 97,
+       "Rotten": 4,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 102,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 102,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 232,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 1,
+       "Unripe": 232
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9387755102040817,
+     "Ripe": {
+      "n": 55,
+      "dung": 48,
+      "doan_thanh": {
+       "Ripe": 48,
+       "Rotten": 7,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 60,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 60,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    }
+   }
+  },
+  "cu": {
+   "float32": {
+    "sach": {
+     "n": 595,
+     "accuracy": 0.7899159663865546,
+     "Ripe": {
+      "n": 160,
+      "dung": 69,
+      "doan_thanh": {
+       "Ripe": 69,
+       "Rotten": 80,
+       "Unripe": 11
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 152,
+      "doan_thanh": {
+       "Ripe": 9,
+       "Rotten": 152,
+       "Unripe": 6
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 249,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 17,
+       "Unripe": 249
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.6326530612244898,
+     "Ripe": {
+      "n": 37,
+      "dung": 4,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 26,
+       "Unripe": 7
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 29,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 1,
+       "Unripe": 29
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.8209255533199196,
+     "Ripe": {
+      "n": 123,
+      "dung": 65,
+      "doan_thanh": {
+       "Ripe": 65,
+       "Rotten": 54,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 123,
+      "doan_thanh": {
+       "Ripe": 8,
+       "Rotten": 123,
+       "Unripe": 5
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 220,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 16,
+       "Unripe": 220
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.734375,
+     "Ripe": {
+      "n": 105,
+      "dung": 19,
+      "doan_thanh": {
+       "Ripe": 19,
+       "Rotten": 75,
+       "Unripe": 11
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 91,
+      "doan_thanh": {
+       "Ripe": 9,
+       "Rotten": 91,
+       "Unripe": 6
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 219,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 17,
+       "Unripe": 219
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9591836734693877,
+     "Ripe": {
+      "n": 55,
+      "dung": 50,
+      "doan_thanh": {
+       "Ripe": 50,
+       "Rotten": 5,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    }
+   },
+   "int8_sua": {
+    "sach": {
+     "n": 595,
+     "accuracy": 0.7226890756302521,
+     "Ripe": {
+      "n": 160,
+      "dung": 80,
+      "doan_thanh": {
+       "Ripe": 80,
+       "Rotten": 76,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 132,
+      "doan_thanh": {
+       "Ripe": 24,
+       "Rotten": 132,
+       "Unripe": 11
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 218,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 48,
+       "Unripe": 218
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.6836734693877551,
+     "Ripe": {
+      "n": 37,
+      "dung": 12,
+      "doan_thanh": {
+       "Ripe": 12,
+       "Rotten": 23,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 28,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 28,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 27,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 3,
+       "Unripe": 27
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.7303822937625755,
+     "Ripe": {
+      "n": 123,
+      "dung": 68,
+      "doan_thanh": {
+       "Ripe": 68,
+       "Rotten": 53,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 104,
+      "doan_thanh": {
+       "Ripe": 22,
+       "Rotten": 104,
+       "Unripe": 10
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 191,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 45,
+       "Unripe": 191
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.6450892857142857,
+     "Ripe": {
+      "n": 105,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 30,
+       "Rotten": 71,
+       "Unripe": 4
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 72,
+      "doan_thanh": {
+       "Ripe": 24,
+       "Rotten": 72,
+       "Unripe": 10
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 187,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 48,
+       "Unripe": 187
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9591836734693877,
+     "Ripe": {
+      "n": 55,
+      "dung": 50,
+      "doan_thanh": {
+       "Ripe": 50,
+       "Rotten": 5,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 60,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 60,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 31,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 31
+      }
+     }
+    }
+   }
+  }
+ },
+ "V2a035_160": {
+  "size": 160,
+  "n_train": 6668,
+  "n_val": 1428,
+  "n_test": 1426,
+  "val_loss_tot_nhat": 0.07216896116733551,
+  "moi": {
+   "float32": {
+    "kb": 1637.8,
+    "val_accuracy": 0.9719887955182073,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.9719495091164095,
+     "Ripe": {
+      "n": 477,
+      "dung": 459,
+      "doan_thanh": {
+       "Ripe": 459,
+       "Rotten": 15,
+       "Unripe": 3
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 457,
+      "doan_thanh": {
+       "Ripe": 11,
+       "Rotten": 457,
+       "Unripe": 5
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 470,
+      "doan_thanh": {
+       "Ripe": 6,
+       "Rotten": 0,
+       "Unripe": 470
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.973109243697479,
+     "Ripe": {
+      "n": 160,
+      "dung": 152,
+      "doan_thanh": {
+       "Ripe": 152,
+       "Rotten": 5,
+       "Unripe": 3
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 164,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 164,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 263,
+      "doan_thanh": {
+       "Ripe": 5,
+       "Rotten": 0,
+       "Unripe": 263
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.9489795918367347,
+     "Ripe": {
+      "n": 37,
+      "dung": 33,
+      "doan_thanh": {
+       "Ripe": 33,
+       "Rotten": 2,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 30,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.9778672032193159,
+     "Ripe": {
+      "n": 123,
+      "dung": 119,
+      "doan_thanh": {
+       "Ripe": 119,
+       "Rotten": 3,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 134,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 134,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 233,
+      "doan_thanh": {
+       "Ripe": 5,
+       "Rotten": 0,
+       "Unripe": 233
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.9709821428571429,
+     "Ripe": {
+      "n": 105,
+      "dung": 99,
+      "doan_thanh": {
+       "Ripe": 99,
+       "Rotten": 3,
+       "Unripe": 3
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 103,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 103,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 233,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 0,
+       "Unripe": 233
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9795918367346939,
+     "Ripe": {
+      "n": 55,
+      "dung": 53,
+      "doan_thanh": {
+       "Ripe": 53,
+       "Rotten": 2,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    }
+   },
+   "int8": {
+    "kb": 628.5,
+    "val_accuracy": 0.9607843137254902,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.9642356241234221,
+     "Ripe": {
+      "n": 477,
+      "dung": 446,
+      "doan_thanh": {
+       "Ripe": 446,
+       "Rotten": 29,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 463,
+      "doan_thanh": {
+       "Ripe": 7,
+       "Rotten": 463,
+       "Unripe": 3
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 466,
+      "doan_thanh": {
+       "Ripe": 9,
+       "Rotten": 1,
+       "Unripe": 466
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.9613445378151261,
+     "Ripe": {
+      "n": 160,
+      "dung": 149,
+      "doan_thanh": {
+       "Ripe": 149,
+       "Rotten": 9,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 163,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 163,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 260,
+      "doan_thanh": {
+       "Ripe": 8,
+       "Rotten": 0,
+       "Unripe": 260
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.9387755102040817,
+     "Ripe": {
+      "n": 37,
+      "dung": 35,
+      "doan_thanh": {
+       "Ripe": 35,
+       "Rotten": 1,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 29,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 28,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 28
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.96579476861167,
+     "Ripe": {
+      "n": 123,
+      "dung": 114,
+      "doan_thanh": {
+       "Ripe": 114,
+       "Rotten": 8,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 134,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 134,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 232,
+      "doan_thanh": {
+       "Ripe": 6,
+       "Rotten": 0,
+       "Unripe": 232
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.9665178571428571,
+     "Ripe": {
+      "n": 105,
+      "dung": 100,
+      "doan_thanh": {
+       "Ripe": 100,
+       "Rotten": 3,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 102,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 102,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 231,
+      "doan_thanh": {
+       "Ripe": 6,
+       "Rotten": 0,
+       "Unripe": 231
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9455782312925171,
+     "Ripe": {
+      "n": 55,
+      "dung": 49,
+      "doan_thanh": {
+       "Ripe": 49,
+       "Rotten": 6,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 29
+      }
+     }
+    }
+   },
+   "int8_sua": {
+    "kb": 628.5,
+    "val_accuracy": 0.9789915966386554,
+    "tat_ca_test_v2": {
+     "n": 1426,
+     "accuracy": 0.9747545582047685,
+     "Ripe": {
+      "n": 477,
+      "dung": 458,
+      "doan_thanh": {
+       "Ripe": 458,
+       "Rotten": 17,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 473,
+      "dung": 460,
+      "doan_thanh": {
+       "Ripe": 12,
+       "Rotten": 460,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 476,
+      "dung": 472,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 0,
+       "Unripe": 472
+      }
+     }
+    },
+    "sach": {
+     "n": 595,
+     "accuracy": 0.9747899159663865,
+     "Ripe": {
+      "n": 160,
+      "dung": 151,
+      "doan_thanh": {
+       "Ripe": 151,
+       "Rotten": 7,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 164,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 164,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 265,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 0,
+       "Unripe": 265
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.9693877551020408,
+     "Ripe": {
+      "n": 37,
+      "dung": 35,
+      "doan_thanh": {
+       "Ripe": 35,
+       "Rotten": 1,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 30,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.9758551307847082,
+     "Ripe": {
+      "n": 123,
+      "dung": 116,
+      "doan_thanh": {
+       "Ripe": 116,
+       "Rotten": 6,
+       "Unripe": 1
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 134,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 134,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 235,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 0,
+       "Unripe": 235
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.9754464285714286,
+     "Ripe": {
+      "n": 105,
+      "dung": 99,
+      "doan_thanh": {
+       "Ripe": 99,
+       "Rotten": 4,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 103,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 103,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 235,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 235
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9727891156462585,
+     "Ripe": {
+      "n": 55,
+      "dung": 52,
+      "doan_thanh": {
+       "Ripe": 52,
+       "Rotten": 3,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    }
+   }
+  },
+  "cu": {
+   "float32": {
+    "sach": {
+     "n": 595,
+     "accuracy": 0.8739495798319328,
+     "Ripe": {
+      "n": 160,
+      "dung": 102,
+      "doan_thanh": {
+       "Ripe": 102,
+       "Rotten": 41,
+       "Unripe": 17
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 161,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 161,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 257,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 7,
+       "Unripe": 257
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.8163265306122449,
+     "Ripe": {
+      "n": 37,
+      "dung": 21,
+      "doan_thanh": {
+       "Ripe": 21,
+       "Rotten": 9,
+       "Unripe": 7
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 29,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.8853118712273642,
+     "Ripe": {
+      "n": 123,
+      "dung": 81,
+      "doan_thanh": {
+       "Ripe": 81,
+       "Rotten": 32,
+       "Unripe": 10
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 132,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 132,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 227,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 7,
+       "Unripe": 227
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.8415178571428571,
+     "Ripe": {
+      "n": 105,
+      "dung": 49,
+      "doan_thanh": {
+       "Ripe": 49,
+       "Rotten": 39,
+       "Unripe": 17
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 100,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 100,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 228,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 7,
+       "Unripe": 228
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9727891156462585,
+     "Ripe": {
+      "n": 55,
+      "dung": 53,
+      "doan_thanh": {
+       "Ripe": 53,
+       "Rotten": 2,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 29
+      }
+     }
+    }
+   },
+   "int8": {
+    "sach": {
+     "n": 595,
+     "accuracy": 0.8722689075630252,
+     "Ripe": {
+      "n": 160,
+      "dung": 108,
+      "doan_thanh": {
+       "Ripe": 108,
+       "Rotten": 43,
+       "Unripe": 9
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 161,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 161,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 250,
+      "doan_thanh": {
+       "Ripe": 9,
+       "Rotten": 9,
+       "Unripe": 250
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.826530612244898,
+     "Ripe": {
+      "n": 37,
+      "dung": 25,
+      "doan_thanh": {
+       "Ripe": 25,
+       "Rotten": 10,
+       "Unripe": 2
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 28,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 28,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 28,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 28
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.8812877263581489,
+     "Ripe": {
+      "n": 123,
+      "dung": 83,
+      "doan_thanh": {
+       "Ripe": 83,
+       "Rotten": 33,
+       "Unripe": 7
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 133,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 133,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 222,
+      "doan_thanh": {
+       "Ripe": 7,
+       "Rotten": 9,
+       "Unripe": 222
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.8392857142857143,
+     "Ripe": {
+      "n": 105,
+      "dung": 55,
+      "doan_thanh": {
+       "Ripe": 55,
+       "Rotten": 41,
+       "Unripe": 9
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 100,
+      "doan_thanh": {
+       "Ripe": 4,
+       "Rotten": 100,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 221,
+      "doan_thanh": {
+       "Ripe": 7,
+       "Rotten": 9,
+       "Unripe": 221
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9727891156462585,
+     "Ripe": {
+      "n": 55,
+      "dung": 53,
+      "doan_thanh": {
+       "Ripe": 53,
+       "Rotten": 2,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 2,
+       "Rotten": 0,
+       "Unripe": 29
+      }
+     }
+    }
+   },
+   "int8_sua": {
+    "sach": {
+     "n": 595,
+     "accuracy": 0.8571428571428571,
+     "Ripe": {
+      "n": 160,
+      "dung": 86,
+      "doan_thanh": {
+       "Ripe": 86,
+       "Rotten": 60,
+       "Unripe": 14
+      }
+     },
+     "Rotten": {
+      "n": 167,
+      "dung": 161,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 161,
+       "Unripe": 3
+      }
+     },
+     "Unripe": {
+      "n": 268,
+      "dung": 263,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 4,
+       "Unripe": 263
+      }
+     }
+    },
+    "sach_nen_toi": {
+     "n": 98,
+     "accuracy": 0.7142857142857143,
+     "Ripe": {
+      "n": 37,
+      "dung": 11,
+      "doan_thanh": {
+       "Ripe": 11,
+       "Rotten": 21,
+       "Unripe": 5
+      }
+     },
+     "Rotten": {
+      "n": 31,
+      "dung": 29,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 29,
+       "Unripe": 2
+      }
+     },
+     "Unripe": {
+      "n": 30,
+      "dung": 30,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 30
+      }
+     }
+    },
+    "sach_nen_khong_toi": {
+     "n": 497,
+     "accuracy": 0.8853118712273642,
+     "Ripe": {
+      "n": 123,
+      "dung": 75,
+      "doan_thanh": {
+       "Ripe": 75,
+       "Rotten": 39,
+       "Unripe": 9
+      }
+     },
+     "Rotten": {
+      "n": 136,
+      "dung": 132,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 132,
+       "Unripe": 1
+      }
+     },
+     "Unripe": {
+      "n": 238,
+      "dung": 233,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 4,
+       "Unripe": 233
+      }
+     }
+    },
+    "sach_anh_moi_bo_sung": {
+     "n": 448,
+     "accuracy": 0.8147321428571429,
+     "Ripe": {
+      "n": 105,
+      "dung": 33,
+      "doan_thanh": {
+       "Ripe": 33,
+       "Rotten": 58,
+       "Unripe": 14
+      }
+     },
+     "Rotten": {
+      "n": 106,
+      "dung": 100,
+      "doan_thanh": {
+       "Ripe": 3,
+       "Rotten": 100,
+       "Unripe": 3
+      }
+     },
+     "Unripe": {
+      "n": 237,
+      "dung": 232,
+      "doan_thanh": {
+       "Ripe": 1,
+       "Rotten": 4,
+       "Unripe": 232
+      }
+     }
+    },
+    "sach_anh_test_cu": {
+     "n": 147,
+     "accuracy": 0.9863945578231292,
+     "Ripe": {
+      "n": 55,
+      "dung": 53,
+      "doan_thanh": {
+       "Ripe": 53,
+       "Rotten": 2,
+       "Unripe": 0
+      }
+     },
+     "Rotten": {
+      "n": 61,
+      "dung": 61,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 61,
+       "Unripe": 0
+      }
+     },
+     "Unripe": {
+      "n": 31,
+      "dung": 31,
+      "doan_thanh": {
+       "Ripe": 0,
+       "Rotten": 0,
+       "Unripe": 31
+      }
+     }
+    }
+   }
+  }
+ }
+}

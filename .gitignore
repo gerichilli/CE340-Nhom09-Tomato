@@ -14,3 +14,7 @@ __pycache__/
 /HaMi_SV2/ket_qua/chia_theo_qua/dac_trung.npy
 /HaMi_SV2/ket_qua/go_loi_int8/**/*.weights.h5
 *.log
+# ban v2: file zip goc cua bo du lieu va file trung gian lon
+/Dataset v2*.zip
+/HaMi_SV2/ket_qua_v2/chia_theo_qua/dac_trung.npy
+/HaMi_SV2/ket_qua_v2/go_loi_int8/**/*.weights.h5

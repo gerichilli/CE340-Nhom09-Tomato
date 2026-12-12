@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("b2", os.path.join(HERE, "02_huan_luyen_mobilenetv2.py"))
 b2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(b2)      # dung lai ham cua buoc 2
 
-OUT = os.path.join(HERE, "ket_qua", os.environ.get("OUT_DIR", "thiet_bi_bien"))
+OUT = os.path.join(HERE, os.environ.get("KQ", "ket_qua"), os.environ.get("OUT_DIR", "thiet_bi_bien"))
 CLASSES = b2.CLASSES
 SEEDS = [42, 1, 2]
 SIZES = [96, 128, 160]

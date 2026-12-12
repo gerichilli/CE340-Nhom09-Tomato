@@ -1,0 +1,48 @@
+{
+ "n_sach": 595,
+ "n_toi": 37,
+ "dong": [
+  {
+   "file": "tomato_mobilenetv2_int8.tflite",
+   "nhan": "Mô hình chính, int8",
+   "cu": {
+    "acc": 0.8689075630252101,
+    "toi": 26,
+    "toi_thanh_rotten": 10
+   },
+   "moi": {
+    "acc": 0.957983193277311,
+    "toi": 33,
+    "toi_thanh_rotten": 3
+   }
+  },
+  {
+   "file": "ung_vien_thiet_bi_bien/V2a035_160_int8_sua.tflite",
+   "nhan": "160×160, int8 đã sửa",
+   "cu": {
+    "acc": 0.8571428571428571,
+    "toi": 11,
+    "toi_thanh_rotten": 21
+   },
+   "moi": {
+    "acc": 0.9781512605042016,
+    "toi": 35,
+    "toi_thanh_rotten": 1
+   }
+  },
+  {
+   "file": "ung_vien_thiet_bi_bien/V2a035_96_int8_sua.tflite",
+   "nhan": "96×96, int8 đã sửa",
+   "cu": {
+    "acc": 0.7226890756302521,
+    "toi": 12,
+    "toi_thanh_rotten": 23
+   },
+   "moi": {
+    "acc": 0.9495798319327731,
+    "toi": 34,
+    "toi_thanh_rotten": 1
+   }
+  }
+ ]
+}

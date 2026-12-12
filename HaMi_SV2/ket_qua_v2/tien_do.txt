@@ -1,0 +1,16 @@
+== 02 bat dau 13:20
+   ma thoat 0 13:41
+== 06 bat dau 13:41
+   ma thoat 0 15:15
+== 15 bat dau 15:15
+   ma thoat 0 15:45
+== 14 bat dau 15:45
+   ma thoat 0 15:48
+== 16 bat dau 15:48
+   ma thoat 0 15:53
+== 07 bat dau 15:53
+   ma thoat 0 15:59
+== 12 bat dau 15:59
+   ma thoat 0 16:01
+== 13 bat dau 16:01
+   ma thoat 0 16:35
