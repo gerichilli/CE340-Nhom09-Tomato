@@ -29,6 +29,7 @@ GC_CU = J(HERE, "ket_qua", "grad_cam", "ket_qua.json")
 SO = {s: {c: len([f for f in os.listdir(os.path.join(DS, s, c)) if not f.startswith(".")]) for c in CLASSES} for s in ("train", "val", "test")}
 NTR, NVA, NTE = (sum(SO[s].values()) for s in ("train", "val", "test"))
 R = {r["cau_hinh"]: r for r in rows}; B = CC["duoc_chon"]
+ND = J(KQ, "kiem_tra_nen_den", "ket_qua.json")
 TG = [l.strip() for l in open(os.path.join(KQ, "tien_do.txt")) if l.strip()]
 
 
@@ -138,7 +139,26 @@ para("Tài liệu này là phần nối tiếp của file Nhom09_SV2_HaMi_Huong_
      "Nó chỉ trả lời: SV1 gửi bộ dữ liệu mới thì chạy lại những gì, theo thứ tự nào, và các con số mới nói lên điều gì.")
 para("Mỗi bước vẫn theo khuôn của bản v1: Làm gì, Vì sao, Làm thế nào, Kết quả phải thấy, Đọc kết quả, Lỗi hay gặp. "
      "Các lệnh trong khung xám gõ trong Terminal, đứng ở thư mục Project/HaMi_SV2. "
-     "Mọi con số lấy từ thư mục ket_qua_v2/ và mo_hinh_v2/.")
+     "Mọi con số lấy từ thư mục ket_qua_v2/ và mo_hinh_v2/. Số trong ngoặc vuông, ví dụ [3], chỉ tài liệu ở mục Nguồn tham khảo cuối file.")
+
+h("Kết quả chính, đọc trong hai phút", 2)
+_c5 = {r["cau_hinh"]: r for r in rows}[CC["duoc_chon"]]
+bullet(f"{so(NTR + NVA + NTE)} ảnh, ba lớp bằng nhau; train / val / test là {so(NTR)} / {so(NVA)} / {so(NTE)}.", "Dữ liệu v2:")
+bullet(f"cấu hình {CC['duoc_chon']} (MobileNetV2, ảnh 160×160, α 0,35, không fine-tune), giống bản v1. Trên test: float32 {pct(_c5['test_acc_f32'])}, int8 {pct(_c5['test_acc_int8'])}, file int8 nặng {_c5['kb_int8'].replace('.', ',')} KB.", "Mô hình chính:")
+bullet(f"trên {GB['n_sach']} ảnh mô hình cũ chưa thấy, bản int8 tăng từ {pct(GB['dong'][0]['cu']['acc'], 1)} lên {pct(GB['dong'][0]['moi']['acc'], 1)} (bước 8).", "So với v1:")
+bullet(f"khi chia lại dữ liệu để ảnh gần trùng không nằm ở cả train lẫn test, float32 còn {pct(CQ['K']['test_float32_tb'])} (bước 7). Con số 97% vì vậy là con số lạc quan.", "Giới hạn thứ nhất:")
+bullet(f"mô hình vẫn dựa một phần vào nền. Quả nhỏ trên nền đen dễ bị đoán thành Rotten; khung đen không có quả cũng ra Rotten {pct(ND['mau/den']['v2_int8'][1], 0)} (bước 6 và 11). Chưa có cách sửa.", "Giới hạn thứ hai:")
+bullet("hai bản có đuôi _sua chạy đúng trên máy tính nhưng SV3 báo sai trên Android, chưa rõ nguyên nhân (bước 5). Ứng dụng dùng bản không có đuôi _sua.", "Việc còn treo:")
+
+h("Vài từ dùng trong tài liệu", 2)
+bullet("phần MobileNetV2 đã học sẵn trên ImageNet, biến một ảnh thành một dãy số mô tả ảnh. Dãy số đó gọi là đặc trưng.", "Mạng nền, đặc trưng:")
+bullet("vài lớp nhỏ đặt sau mạng nền, đọc đặc trưng và cho ra ba xác suất Ripe, Rotten, Unripe. Đây là phần nhóm tự huấn luyện.", "Lớp đầu ra:")
+bullet("hệ số độ rộng của MobileNet. α nhỏ thì mạng ít kênh hơn, file nhẹ hơn và thường kém chính xác hơn.", "α (alpha):")
+bullet("sau khi huấn luyện lớp đầu ra, mở khoá thêm một phần mạng nền và huấn luyện tiếp với tốc độ học nhỏ.", "Fine-tune:")
+bullet("số khởi tạo cho phần ngẫu nhiên (trọng số ban đầu, thứ tự ảnh). Đổi seed là huấn luyện lại một lần khác với cùng cấu hình.", "Seed:")
+bullet("float32 lưu mỗi trọng số bằng số thực 32 bit. int8 lưu bằng số nguyên 8 bit, file nhỏ hơn nhiều (ở đây 629 KB so với 1.638 KB) và chạy được trên vi điều khiển, nhưng có thể mất độ chính xác.", "float32, int8:")
+bullet("cách tô màu lên ảnh để thấy vùng nào ảnh hưởng nhiều nhất tới dự đoán của mô hình [7].", "Grad-CAM:")
+bullet("cách đoán không cần huấn luyện: tìm ảnh train giống ảnh đang xét nhất rồi lấy nhãn của nó.", "1-NN:")
 
 h("Điều khác bản v1 cần nhớ", 2)
 bullet("các script cũ (02, 06, 07, 12–16) không sửa nội dung. Chúng đọc ba biến môi trường DS, KQ, MH để biết lấy dữ liệu ở đâu và ghi kết quả ra đâu. "
@@ -159,7 +179,8 @@ table(["Bước", "Làm gì", "Script", "Sản phẩm"], [
     ["8", "So mô hình mới với mô hình cũ", "19", "ket_qua_v2/so_voi_ban_cu/"],
     ["9", "Đóng gói bàn giao, viết hướng dẫn", "18", "mo_hinh_v2/, hai file hướng dẫn SV3, SV4"],
     ["10", "Đưa lên GitHub", "git", "Nhánh sv2-dataset-v2"],
-], [1.3, 5.8, 3.0, 6.4], size=10.5, ten="Mười bước của lần huấn luyện lại")
+    ["11", "Kiểm tra lỗi nền đen trên file bàn giao", "23", "ket_qua_v2/kiem_tra_nen_den/"],
+], [1.3, 5.8, 3.0, 6.4], size=10.5, ten="Mười một bước của lần huấn luyện lại (bước 11 làm thêm sau ngày 13/12)")
 
 # ============================================================
 h("Bước 1. Nhận và kiểm tra bộ dữ liệu v2")
@@ -199,17 +220,17 @@ tu_kiem(["Lệnh echo $DS $KQ $MH in ra: Dataset_v2 ket_qua_v2 mo_hinh_v2."])
 
 # ============================================================
 h("Bước 3. Huấn luyện 7 cấu hình và chọn 1")
-nhan("Làm gì:", "Chạy lại script 02 với đúng 7 cấu hình C1–C7 của bản v1, trên bộ v2.")
+nhan("Làm gì:", "Chạy lại script 02 với đúng 7 cấu hình C1–C7 của bản v1, trên bộ v2. Bảy cấu hình khác nhau ở kích thước ảnh, α, tốc độ học, số epoch và có fine-tune hay không. Kiến trúc là MobileNetV2 [1].")
 nhan("Vì sao:", "Giữ nguyên cấu hình thì mới so được v1 với v2: khác biệt về kết quả là do dữ liệu, không phải do đổi cách huấn luyện.")
 nhan("Làm thế nào:", "")
 code("$P 02_huan_luyen_mobilenetv2.py")
 a, b_ = tg("02")
 nhan("Kết quả phải thấy:", f"Lần chạy ngày 12/12 bắt đầu {a}, xong {b_}. Trong ket_qua_v2/huan_luyen/ có 7 thư mục C1–C7, file tong_hop.csv và cach_chon.json. "
      "Trong mo_hinh_v2/ có tomato_mobilenetv2_float32.tflite và tomato_mobilenetv2_int8.tflite.")
-table(["Cấu hình", "Ảnh", "α", "Fine-tune", "Val float32", "Test float32", "Test int8", "Chọn"],
-      [[r["cau_hinh"], r["anh"], r["alpha"].replace(".", ","), "có" if r["fine_tune"] != "0" else "không",
+table(["Cấu hình", "Ảnh", "α", "Tốc độ học", "Epoch", "Fine-tune", "Val float32", "Test float32", "Test int8", "Chọn"],
+      [[r["cau_hinh"], r["anh"], r["alpha"].replace(".", ","), r["lr"].replace(".", ","), r["epoch"], "có" if r["fine_tune"] != "0" else "không",
         pct(r["val_acc_f32"]), pct(r["test_acc_f32"]), pct(r["test_acc_int8"]), "✔" if r["chon"] else ""] for r in rows],
-      [2, 1.4, 1.4, 2, 2.6, 2.6, 2.4, 1.4], size=10.5, ten=f"Bảy cấu hình trên bộ v2 (tập test {so(NTE)} ảnh)")
+      [1.8, 1.1, 1.1, 1.8, 1.3, 1.7, 2.1, 2.1, 1.9, 1.2], size=10, ten=f"Bảy cấu hình trên bộ v2 (tập test {so(NTE)} ảnh)")
 c5, c6 = R[B], R[CC["diem_cao_nhat"]]
 _cl = f"{abs(float(CC['diem'][CC['diem_cao_nhat']]) - float(CC['diem'][B])) * 100:.2f}".replace(".", ",")
 nhan("Đọc kết quả:", f"Quy tắc chọn giống bản v1: lấy điểm val của bản int8, các cấu hình cách nhau không quá 1 điểm phần trăm thì coi như ngang, và chọn cấu hình đơn giản hơn. "
@@ -223,7 +244,7 @@ tu_kiem([f"tong_hop.csv có 7 dòng, dòng {B} có dấu x ở cột chon.", "mo
 
 # ============================================================
 h("Bước 4. Khảo sát 12 cấu hình cho thiết bị biên")
-nhan("Làm gì:", "Chạy lại script 06: MobileNetV2 (α 0,35 và 0,50) và MobileNetV3 (Small, Small-minimalistic), ảnh 96, 128, 160, mỗi cấu hình 3 seed.")
+nhan("Làm gì:", "Chạy lại script 06: MobileNetV2 (α 0,35 và 0,50) và MobileNetV3 (Small, Small-minimalistic), ảnh 96, 128, 160, mỗi cấu hình 3 seed. MobileNetV3 là kiến trúc ra sau, thiết kế cho điện thoại [2].")
 nhan("Vì sao:", "Một lần huấn luyện có thể may rủi. Ba seed cho biết kết quả dao động bao nhiêu, và cho SV3 nhiều mô hình nặng nhẹ khác nhau để đo trên điện thoại.")
 nhan("Làm thế nào:", "")
 code("$P 06_khao_sat_thiet_bi_bien.py")
@@ -241,8 +262,14 @@ tu_kiem(["tong_hop.csv có 12 dòng, cột so_seed đều là 3."])
 # ============================================================
 h("Bước 5. Sửa bản int8")
 nhan("Làm gì:", "Huấn luyện lại riêng lớp đầu ra trên đặc trưng do chính mạng nền int8 tạo ra (script 15). Script 14 (cho cấu hình ảnh 96) và 07 (cho ảnh 96 và MobileNetV3) chạy kèm để ghi lại lỗi nằm ở đâu.")
-nhan("Vì sao:", "Khi chuyển sang int8, đặc trưng của mạng nền bị lệch có hướng: ảnh Ripe bị đoán thành Rotten. Lớp đầu ra học lại trên đặc trưng đã lệch thì bù được sai lệch đó. "
-     "Mô hình sau khi sửa vẫn 100% int8, cùng kích thước, cùng tốc độ.")
+_c96 = SUA["V2a035_96"]["42"]["cm_truoc"]; _s96 = SUA["V2a035_96"]["42"]["cm_sau"]
+nhan("Vì sao:", "Chuyển sang int8 là làm tròn mọi con số trong mạng về 256 mức [3], [4]. Mạng càng nhỏ và ảnh càng nhỏ thì sai số làm tròn càng dễ làm đặc trưng lệch đi [5]. "
+     "Lớp đầu ra được huấn luyện trên đặc trưng float32, nên khi nhận đặc trưng đã lệch thì nó đoán sai theo một hướng cố định, không phải sai ngẫu nhiên.")
+nhan("", f"Ví dụ với ảnh 96×96 (seed 42): trong {sum(_c96[0])} ảnh Ripe của tập test, bản int8 đoán {_c96[0][1]} ảnh thành Rotten và chỉ đúng {_c96[0][0]} ảnh. "
+     f"Cách sửa: giữ nguyên mạng nền int8, cho nó chạy trên ảnh train để lấy đặc trưng đã lệch, rồi huấn luyện lại riêng lớp đầu ra trên chính các đặc trưng đó. "
+     f"Sau khi sửa, số ảnh Ripe bị đoán thành Rotten còn {_s96[0][1]} và số đúng là {_s96[0][0]}. Mô hình sau khi sửa vẫn 100% int8, cùng kích thước, cùng tốc độ.")
+nhan("", "Hướng sai không giống nhau ở mọi cấu hình: ảnh 96 và 160 sai chủ yếu là Ripe thành Rotten, ảnh 128 thì Rotten thành Ripe nhiều hơn. "
+     "Cách sửa này do nhóm ghép từ ý sửa sai lệch sau lượng tử hoá trong [5], [6], không lấy nguyên từ bài nào. Nó không phải là huấn luyện có tính tới lượng tử hoá (QAT) như trong [3], vì mạng nền không được huấn luyện lại.")
 nhan("Làm thế nào:", "")
 code("""$P 15_sua_int8_96.py V2a035_96 V2a035_128 V2a035_160
 $P 14_go_loi_int8_tung_tang.py
@@ -260,29 +287,38 @@ tu_kiem(["sua_lop_dau_ra.json có đủ ba cấu hình 96, 128, 160.", "Bản in
 
 # ============================================================
 h("Bước 6. Mô hình nhìn vào quả hay nhìn vào nền")
-nhan("Làm gì:", "Chạy script 16: Grad-CAM, che viền / che giữa ảnh, và thay nền nhân tạo cho các ảnh test nền trắng.")
+nhan("Làm gì:", "Chạy script 16: Grad-CAM [7], [8], che viền / che giữa ảnh, và thay nền nhân tạo cho các ảnh test nền trắng. "
+     "Chuyện mô hình phân loại ảnh dựa vào nền thay vì vật thể là hiện tượng đã được ghi nhận [9].")
 nhan("Vì sao:", "Lý do có bộ v2 là lỗi nền tối. Phải đo xem sau khi thêm dữ liệu, mô hình còn dựa vào nền hay không.")
 nhan("Làm thế nào:", "")
 code("$P 16_grad_cam_va_nen.py")
 nhan("Kết quả phải thấy:", "ket_qua_v2/grad_cam/ket_qua.json và hai ảnh grad_cam_mau.jpg, doi_nen_mau.jpg.")
+nhan("Chú ý:", "Script 16 không đo file bàn giao. Nó tự huấn luyện một mô hình riêng cùng cấu hình 160×160, α 0,35 và lấy trọng số ở epoch cuối, rồi đo trên mô hình đó. "
+     "Vì vậy các con số của bước này là của mô hình riêng đó, không phải của tomato_mobilenetv2_int8.tflite. Con số đo trên chính file bàn giao nằm ở bước 11.")
 dn, dn_cu = GC["doi_nen"]["ket_qua"], GC_CU["doi_nen"]["ket_qua"]
 TEN_NEN = {"goc (trang)": "Gốc (trắng)", "den": "Đen", "xam": "Xám", "go nau": "Gỗ nâu", "xanh la": "Xanh lá", "do": "Đỏ"}
 table(["Nền", "v1", "v2", "v2: Ripe", "v2: Rotten", "v2: Unripe"],
       [[TEN_NEN.get(k, k), pct(dn_cu[k]["accuracy"], 1) if k in dn_cu else "–", pct(v["accuracy"], 1)] + [pct(v["recall"][c], 0) for c in CLASSES] for k, v in dn.items()],
-      [3, 2.4, 2.4, 2.6, 2.6, 2.6], ten=f"Accuracy khi thay nền cho {GC['doi_nen']['so_anh']} ảnh test nền trắng của bộ v2 (cột v1 đo trên ảnh nền trắng của test cũ)")
-figure(os.path.join(KQ, "grad_cam", "doi_nen_mau.jpg"), 15, "Hình 2. Ví dụ ảnh thay nền và dự đoán của mô hình v2")
+      [3, 2.4, 2.4, 2.6, 2.6, 2.6], ten=f"Accuracy khi thay nền cho {GC['doi_nen']['so_anh']} ảnh test nền trắng của bộ v2, đo trên mô hình riêng của script 16 (cột v1 đo trên ảnh nền trắng của test cũ)")
+figure(os.path.join(KQ, "grad_cam", "doi_nen_mau.jpg"), 15, "Hình 2. Ví dụ ảnh thay nền và dự đoán của mô hình riêng của script 16")
 nhan("Đọc kết quả:", f"Trên nền gốc mô hình đúng {pct(dn['goc (trang)']['accuracy'], 1)}. Thay sang nền đen còn {pct(dn['den']['accuracy'], 1)}, nền đỏ còn {pct(dn['do']['accuracy'], 1)}. "
      f"Trên nền đen và nền đỏ, lớp Rotten đúng 100% vì mô hình dồn dự đoán về Rotten. Chỉ dùng màu viền ảnh đã đoán đúng nhãn {pct(GC['chi_mau_vien']['accuracy'], 0)} "
      f"(đoán bừa là {pct(GC['chi_mau_vien']['doan_bua_lop_dong_nhat'], 0)}), tức bản thân dữ liệu vẫn để lộ nhãn qua nền.")
+_g = GC["grad_cam"]
+nhan("", f"Grad-CAM: trung bình {pct(_g['ti_le_chu_y_o_giua'], 0)} phần chú ý nằm ở vùng giữa ảnh, nơi thường có quả (nếu chú ý trải đều thì con số này là {pct(_g['neu_trai_deu'], 0)}). "
+     "Mô hình có nhìn vào quả, nhưng không chỉ nhìn vào quả.")
 nhan("", "Kết luận: thêm ảnh nền tối chưa làm mô hình bỏ được thói quen dựa vào nền. Đây là hạn chế chính còn lại và phải ghi rõ trong báo cáo.")
-nhan("Lỗi hay gặp:", "Cột v1 và cột v2 đo trên hai nhóm ảnh khác nhau, nên chỉ đọc là xu hướng, không phải so sánh chặt. "
-     "Nền ở đây là nền nhân tạo dán vào; chưa có bộ ảnh chụp thật trên nền đen để chấm.")
+nhan("Lỗi hay gặp:", "Lấy con số nền đen ở bảng trên làm con số của mô hình bàn giao (xem mục Chú ý). "
+     "Cột v1 và cột v2 đo trên hai nhóm ảnh khác nhau, nên chỉ đọc là xu hướng, không phải so sánh chặt. "
+     "Cách thay nền của script 16 chỉ thay các điểm ảnh trắng tinh, nên quanh quả còn sót mảng nền cũ và bóng đổ; ảnh thay nền vì vậy không giống ảnh chụp thật trên nền đen. "
+     "Chưa có bộ ảnh chụp thật trên nền đen để chấm.")
 tu_kiem(["ket_qua.json có mục doi_nen với 6 loại nền."])
 
 # ============================================================
 h("Bước 7. Kiểm tra cách chia dữ liệu")
 nhan("Làm gì:", "Chạy script 12 (gom các ảnh gần giống nhau thành nhóm rồi chia lại theo nhóm) và 13 (huấn luyện trên từng cách chia).")
-nhan("Vì sao:", "Bộ dữ liệu có nhiều ảnh gần trùng (cùng một quả, khác góc chụp hoặc đã tăng cường). Nếu ảnh gần trùng rơi vào cả train lẫn test thì điểm test cao giả.")
+nhan("Vì sao:", "Bộ dữ liệu có nhiều ảnh gần trùng (cùng một quả, khác góc chụp hoặc đã tăng cường). Nếu ảnh gần trùng rơi vào cả train lẫn test thì điểm test cao giả. "
+     "Hiện tượng này gọi là rò rỉ dữ liệu [10]; bài [11] chia tập theo quả để tránh nó. Phép kiểm 1-NN là nhóm tự thêm để đo mức rò rỉ.")
 nhan("Làm thế nào:", "")
 code("""$P 12_chia_theo_qua.py
 $P 13_huan_luyen_chia_theo_qua.py""")
@@ -293,6 +329,8 @@ table(["Cách chia", "Train / val / test", "Test float32", "Test int8", "1-NN tr
 nhan("Đọc kết quả:", f"Cột 1-NN là điểm của cách đoán thô nhất: tìm ảnh train giống nhất rồi lấy nhãn của nó. Với cách chia của SV1, cách thô này đã đạt {pct(CQ['CU']['1nn_test'], 1)}, "
      f"nghĩa là hầu hết ảnh test có ảnh gần giống trong train. Khi chia theo nhóm rộng, mô hình còn {pct(CQ['K']['test_float32_tb'])} (float32) và {pct(CQ['K']['test_int8_tb'])} (int8). "
      "Con số này gần với khả năng thật trên quả chưa từng thấy hơn con số 97%.")
+nhan("", f"Dòng đầu của bảng ({pct(CQ['CU']['test_float32_tb'])} và {pct(CQ['CU']['test_int8_tb'])}) khác con số của C5 ở bước 3 ({pct(c5['test_acc_f32'])} và {pct(c5['test_acc_int8'])}) "
+     "vì bảng này là trung bình 3 lần huấn luyện với 3 seed, còn bước 3 là một lần huấn luyện. Hai con số không mâu thuẫn; chênh lệch cho thấy mức dao động giữa các lần chạy.")
 nhan("Lỗi hay gặp:", "Lấy con số của cách chia theo nhóm thay cho con số chính. Nhóm vẫn báo cáo theo cách chia của SV1 (để cả nhóm dùng chung một tập test), và ghi con số chia theo nhóm như một giới hạn.")
 tu_kiem(["ket_qua_huan_luyen.json có ba mục CU, G, K."])
 
@@ -309,6 +347,8 @@ table(["Mô hình", "Cũ", "Mới", f"Ripe nền tối đúng: cũ → mới (tr
 d0 = GB["dong"][0]
 nhan("Đọc kết quả:", f"Mô hình chính int8 tăng từ {pct(d0['cu']['acc'], 1)} lên {pct(d0['moi']['acc'], 1)}. Trong {GB['n_toi']} ảnh quả chín nền tối, số ảnh bị đoán thành Rotten giảm từ {d0['cu']['toi_thanh_rotten']} xuống {d0['moi']['toi_thanh_rotten']}. "
      "Lỗi nền tối trên ảnh của bộ dữ liệu đã giảm rõ.")
+nhan("", f"“Nền tối” ở bước này tính theo script 19: trung vị độ sáng của viền ảnh dưới 85 (thang 0–255). Tiêu chí này lỏng nên ra {GB['n_toi']} ảnh Ripe. "
+     f"Bước 11 dùng tiêu chí chặt hơn (viền gần như đen hẳn) nên cả tập test chỉ có {ND['dem/Dataset_v2/test']['den'][0]} ảnh Ripe nền đen. Khi đọc hai bước phải nhớ hai con số này đếm theo hai cách.")
 nhan("Lỗi hay gặp:", f"Đọc bảng này là “đã hết lỗi nền tối”. Trong {GB['n_sach']} ảnh so sánh có 448 ảnh cùng nguồn với ảnh mới thêm vào train, nên mô hình mới có lợi thế. "
      "Kết hợp với bước 6: mô hình tốt hơn trên kiểu nền tối có trong bộ dữ liệu, nhưng vẫn sai khi gặp nền lạ.")
 tu_kiem([f"goi_ban_giao.json ghi n_sach = {GB['n_sach']}, n_toi = {GB['n_toi']}."])
@@ -336,17 +376,43 @@ h("Bước 10. Đưa lên GitHub")
 nhan("Làm gì:", "Commit kết quả v2 lên một nhánh riêng, không đụng nhánh main.")
 nhan("Làm thế nào:", "")
 code("""git checkout -b sv2-dataset-v2
-git add -A
+git add HaMi_SV2
 git status          # xem lai truoc khi commit
 git commit -m "SV2: huan luyen lai tren bo du lieu v2"
 git push -u origin sv2-dataset-v2""")
-nhan("Lỗi hay gặp:", "Đẩy nhầm file không nên đẩy. Trước khi commit, đọc git status và chắc rằng không có file .env (chứa khoá Edge Impulse), file zip dữ liệu, "
+nhan("Lỗi hay gặp:", "Đẩy nhầm file không nên đẩy. Dùng git add HaMi_SV2 thay cho git add -A để không gom nhầm file ở thư mục khác. Trước khi commit, đọc git status và chắc rằng không có file .env (chứa khoá Edge Impulse), file zip dữ liệu, "
      "thư mục bài báo, và các file .npy, .h5 lớn. Các thứ này đã nằm trong .gitignore. Kho của nhóm phải để ở chế độ riêng tư.")
 tu_kiem(["git status sạch sau khi push.", "Trên GitHub thấy nhánh sv2-dataset-v2, nhánh main không đổi."])
 
 # ============================================================
+h("Bước 11. Kiểm tra lỗi nền đen trên chính file bàn giao")
+nhan("Làm gì:", "Chạy script 23. Nó nạp thẳng các file .tflite trong mo_hinh_v2/ (và mô hình v1 trong mo_hinh/) rồi đo năm việc: đếm ảnh theo kiểu nền, chấm test theo kiểu nền, "
+     "đưa vào khung một màu không có quả, thu nhỏ quả trên ảnh nền đen thật, và thay nền trắng sang đen.")
+nhan("Vì sao:", "Sau khi bàn giao, SV4 thử APK và thấy quả cà chua trên nền đen vẫn hay bị đoán thành hỏng, dù bước 8 cho thấy lỗi đã giảm. Bước 6 đo trên một mô hình riêng nên không trả lời được cho file bàn giao.")
+nhan("Làm thế nào:", "Script này không cần biến môi trường.")
+code("$P 23_kiem_tra_nen_den.py")
+nhan("Kết quả phải thấy:", "ket_qua_v2/kiem_tra_nen_den/ket_qua.json.")
+_d = ND["dem/Dataset_v2/train"]
+table(["Kiểu nền (train v2)", "Ripe", "Rotten", "Unripe"], [["Đen", *_d["den"]], ["Trắng", *_d["trang"]], ["Khác", *[so(v) for v in _d["khac"]]]],
+      [5, 3, 3, 3], ten="Số ảnh train v2 theo kiểu nền (đen: viền ảnh có trung vị max(R,G,B) dưới 50; trắng: trung vị min(R,G,B) trên 200)")
+_tl = [("1.0", "100% (ảnh gốc)"), ("0.8", "80%"), ("0.6", "60%"), ("0.45", "45%"), ("0.3", "30%")]
+_nl = ND["thu_nho_den/v2_int8/1.0"]["n_lop"]
+table(["Cạnh quả so với khung", "Accuracy", "Ripe đúng", "Rotten đúng", "Unripe đúng", "Số ảnh bị đoán là Rotten"],
+      [[t, pct(ND[f"thu_nho_den/v2_int8/{k}"]["acc"], 1)] + [pct(v, 0) for v in ND[f"thu_nho_den/v2_int8/{k}"]["recall"]] + [ND[f"thu_nho_den/v2_int8/{k}"]["du_doan"][1]] for k, t in _tl],
+      [4, 2.2, 2.2, 2.4, 2.4, 3.3], size=10.5, ten=f"Thu nhỏ quả trên {sum(_nl)} ảnh test nền đen thật ({_nl[0]} Ripe, {_nl[1]} Rotten, {_nl[2]} Unripe), mô hình chính int8")
+_kd = ND["mau/den"]; _dn = ND["doi_nen/v2_int8/den"]; _dg = ND["doi_nen/v2_int8/trang goc"]
+nhan("Đọc kết quả:", f"Có ba điều. Một: ảnh nền đen trong train lệch lớp, Ripe chỉ có {_d['den'][0]} ảnh trong khi Rotten có {_d['den'][1]} và Unripe có {_d['den'][2]}, nên mô hình học được rằng nền đen thường đi với quả hỏng. "
+     f"Hai: đưa vào một khung đen hoàn toàn không có quả, mô hình chính int8 trả lời Rotten với xác suất {pct(_kd['v2_int8'][1], 0)}. "
+     f"Ba: khi quả đầy khung, mô hình đúng {pct(ND['thu_nho_den/v2_int8/1.0']['acc'], 1)}; quả càng nhỏ thì càng sai và sai về phía Rotten, tới mức quả chiếm 30% cạnh khung thì Ripe chỉ còn đúng {pct(ND['thu_nho_den/v2_int8/0.3']['recall'][0], 0)}.")
+nhan("", f"Phép thay nền trắng sang đen trên file bàn giao: từ {pct(_dg['acc'], 1)} xuống {pct(_dn['acc'], 1)} (Ripe đúng {pct(_dn['recall'][0], 0)}). Con số này khác 67,5% ở bước 6 vì bước 6 đo một mô hình khác.")
+nhan("", "Kết luận: lỗi trên APK có nguyên nhân rõ. Khi chụp bằng điện thoại, quả thường nhỏ hơn trong khung so với ảnh của bộ dữ liệu, và phần nền đen chiếm nhiều diện tích kéo dự đoán về Rotten. Đây là một trường hợp của hiện tượng mô hình dựa vào nền đã nêu trong [9].")
+nhan("Lỗi hay gặp:", f"Kết luận quá mạnh từ {_nl[0]} ảnh Ripe nền đen: sai một ảnh đã là 10 điểm phần trăm. Ảnh thu nhỏ là ảnh ghép (thêm viền đen quanh ảnh thật), chưa phải ảnh chụp bằng điện thoại. "
+     "Tập test chỉ có rất ít ảnh Ripe nền đen, đó cũng là lý do con số 97% không để lộ lỗi này.")
+tu_kiem(["ket_qua.json có các mục dem/, test/, mau/, thu_nho_den/, doi_nen/."])
+
+# ============================================================
 h("Chạy lại toàn bộ bằng một lần gõ")
-para("Khi SV1 gửi bộ dữ liệu mới nữa, đặt nó vào Project/Dataset_v3 (không ghi đè Dataset_v2), đổi ba biến cho khớp rồi chạy chuỗi dưới đây. Trên máy đã dùng, cả chuỗi mất khoảng 3 giờ 15 phút.")
+para("Khi SV1 gửi bộ dữ liệu mới nữa, đặt nó vào Project/Dataset_v3 (không ghi đè Dataset_v2), đổi ba biến cho khớp rồi chạy chuỗi dưới đây. Trên máy đã dùng, từ script 02 tới script 13 mất khoảng 3 giờ 15 phút; chưa tính các script 19, 18, 23.")
 code("""export DS=Dataset_v2 KQ=ket_qua_v2 MH=mo_hinh_v2
 P=~/.venvs/ce340/bin/python
 $P 02_huan_luyen_mobilenetv2.py
@@ -359,14 +425,36 @@ $P 12_chia_theo_qua.py
 $P 13_huan_luyen_chia_theo_qua.py
 $P 19_huan_luyen_dataset_v2.py V2a035_96 V2a035_160
 $P 18_ban_giao_sv3_sv4.py
+$P 23_kiem_tra_nen_den.py
 $P 21_viet_huong_dan_tung_buoc_v2.py""")
-para("Script 19 đang ghi cứng tên Dataset_v2 và ket_qua_v2; với một bộ dữ liệu mới nữa thì phải sửa tên trong script đó. Các script còn lại đọc ba biến môi trường.", italic=True)
+para("Script 19 và 23 đang ghi cứng tên Dataset_v2 và ket_qua_v2; với một bộ dữ liệu mới nữa thì phải sửa tên trong các script đó. Các script còn lại đọc ba biến môi trường.", italic=True)
 
 h("Những việc chưa làm trong lần v2")
 bullet("chưa đưa mô hình v2 lên Edge Impulse.")
 bullet("chưa chạy lại script 01 (thống kê dữ liệu) cho bộ v2; bảng số ảnh ở bước 1 đếm trực tiếp từ thư mục.")
 bullet("chưa viết lại các báo cáo của bản v1 (script 04, 05, 10, 17) theo số v2.")
 bullet("chưa có bộ ảnh chụp thật trên nền đen để chấm; lỗi hai bản _sua trên điện thoại chưa rõ nguyên nhân.")
+bullet("chưa có cách sửa lỗi nền đen. Hướng có thể thử là huấn luyện với ảnh quả ở nhiều kích thước và trên nhiều kiểu nền, để nền không còn giúp đoán nhãn [9]; việc này chưa làm.")
+bullet("Grad-CAM ở script 16 tính trên xác suất sau softmax; cách chuẩn trong [7] là tính trên điểm trước softmax. Đã đo lại riêng, kết luận không đổi, nhưng script chưa sửa.")
+
+h("Nguồn tham khảo")
+para("Số liệu trong tài liệu là do nhóm tự chạy. Các phương pháp dưới đây lấy từ tài liệu đã công bố. Bài có ghi “thư mục bài báo” là bài nhóm đã lưu trong thư mục Bài báo khoa học; "
+     "ba bài [1], [7], [9] chưa có trong thư mục đó, thông tin lấy từ trang arXiv của bài.")
+for i, x in enumerate([
+    "Sandler M., Howard A., Zhu M., Zhmoginov A., Chen L.-C. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR, tr. 4510–4520. arXiv:1801.04381. Dùng ở bước 3, 4.",
+    "Howard A. và cộng sự (2019). Searching for MobileNetV3. ICCV. Thư mục bài báo, số 12. Dùng ở bước 4.",
+    "Jacob B. và cộng sự (2018). Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference. CVPR. Thư mục bài báo, số 11. Dùng ở bước 5.",
+    "Krishnamoorthi R. (2018). Quantizing deep convolutional networks for efficient inference: A whitepaper. arXiv:1806.08342. Thư mục bài báo, số 08. Dùng ở bước 5.",
+    "Nagel M. và cộng sự (2021). A White Paper on Neural Network Quantization. arXiv:2106.08295. Thư mục bài báo, số 09. Dùng ở bước 5 (quy trình gỡ lỗi từng tầng).",
+    "Nagel M. và cộng sự (2019). Data-Free Quantization Through Weight Equalization and Bias Correction. ICCV. Thư mục bài báo, số 10. Dùng ở bước 5.",
+    "Selvaraju R. R., Cogswell M., Das A., Vedantam R., Parikh D., Batra D. (2017). Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization. ICCV. arXiv:1610.02391. Dùng ở bước 6.",
+    "Quach L.-D. và cộng sự (2023). Explainable Deep Learning Models With Gradient-Weighted Class Activation Mapping for Smart Agriculture. IEEE Access. Thư mục bài báo, số 02. Dùng ở bước 6.",
+    "Xiao K., Engstrom L., Ilyas A., Madry A. (2020). Noise or Signal: The Role of Image Backgrounds in Object Recognition. arXiv:2006.09994. Dùng ở bước 6, 11.",
+    "Kapoor S., Narayanan A. (2023). Leakage and the Reproducibility Crisis in Machine-Learning-Based Science. Patterns. Thư mục bài báo, số 13. Dùng ở bước 7.",
+    "Waseem M. và cộng sự (2025). Automated Tomato Maturity Estimation Using an Optimized Residual Model with Pruning and Quantization Techniques. arXiv:2503.10940. Thư mục bài báo, số 03. Dùng ở bước 7.",
+], 1):
+    p = doc.add_paragraph(); p.add_run(f"[{i}] ").bold = True; p.add_run(x); p.paragraph_format.space_after = Pt(4); p.paragraph_format.left_indent = Cm(0.8); p.paragraph_format.first_line_indent = Cm(-0.8)
+para("Phần mềm: TensorFlow 2.16 và TensorFlow Lite (huấn luyện, chuyển đổi int8), Keras 3, NumPy, SciPy, Pillow, python-docx.", italic=True)
 
 out = os.path.join(HERE, "Nhom09_SV2_HaMi_Huong_dan_tung_buoc_v2.docx")
 doc.save(out); print("Da luu:", out)
